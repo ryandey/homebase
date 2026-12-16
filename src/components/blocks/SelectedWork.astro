@@ -79,7 +79,10 @@ const count = String(projects.length).padStart(2, "0");
 
 {
 	projects.length > 0 ? (
-		<section class="work frame" aria-labelledby={headingId}>
+		<section
+			class="work frame section-edge section-band"
+			aria-labelledby={headingId}
+		>
 			<div class="work__head">
 				<h2 class="work__heading" id={headingId}>
 					{value.heading} <span class="work__count">({count})</span>
@@ -121,7 +124,10 @@ const count = String(projects.length).padStart(2, "0");
 			</ol>
 		</section>
 	) : (
-		<section class="work frame work--empty" aria-labelledby={emptyHeadingId}>
+		<section
+			class="work frame work--empty section-edge section-band"
+			aria-labelledby={emptyHeadingId}
+		>
 			<div class="work__head">
 				<h2 class="work__heading" id={emptyHeadingId}>
 					{value.heading}
@@ -154,6 +160,10 @@ const count = String(projects.length).padStart(2, "0");
 }
 
 <style>
+	.work {
+		padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+	}
+
 	.work__head {
 		display: flex;
 		flex-wrap: wrap;

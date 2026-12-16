@@ -21,7 +21,14 @@ const support =
 const isHero = index === 0;
 ---
 
-<section class:list={["intro", "frame", "atmosphere-dots", isHero && "intro--hero"]}>
+<section
+	class:list={[
+		"intro",
+		"frame",
+		"atmosphere-dots",
+		isHero && "intro--hero",
+	]}
+>
 	<div class="intro__inner">
 		<Heading class="intro__statement motion-fade-up">
 			{

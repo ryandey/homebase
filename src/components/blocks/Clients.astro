@@ -14,7 +14,7 @@ const clients = [
 
 {
 	clients.length > 0 && (
-		<section class="frame" aria-labelledby={headingId}>
+		<section class="frame section-edge" aria-labelledby={headingId}>
 			<div class="clients">
 				<h2 class="clients__heading" id={headingId}>
 					{value.heading}
@@ -34,6 +34,7 @@ const clients = [
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--spacing-md);
+		padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 	}
 
 	.clients__heading {
