@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/*
+  Tailwind 4 is available for utilities alongside EmDash theme tokens.
+  Prefer design tokens in theme.css for brand DNA; use utilities sparingly.
+*/

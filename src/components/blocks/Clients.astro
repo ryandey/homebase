@@ -1,0 +1,81 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+
+type ClientsBlock = Extract<PageLayoutBlock, { _type: "portfolio_clients" }>;
+type Props = BlockComponentProps<ClientsBlock>;
+
+const { value, blockKey } = Astro.props;
+const headingId = `${encodeURIComponent(blockKey)}-heading`;
+const clients = [
+	...new Set(value.clients.map((client) => client.name.trim()).filter(Boolean)),
+];
+---
+
+{
+	clients.length > 0 && (
+		<section class="frame" aria-labelledby={headingId}>
+			<div class="clients">
+				<h2 class="clients__heading" id={headingId}>
+					{value.heading}
+				</h2>
+				<ul class="clients__list" role="list">
+					{clients.map((client) => (
+						<li>{client}</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.clients {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--spacing-md);
+	}
+
+	.clients__heading {
+		font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+		font-weight: var(--font-weight-display);
+		line-height: var(--leading-tight);
+	}
+
+	.clients__list {
+		list-style: none;
+		font-size: var(--font-size-2xl);
+		font-weight: var(--font-weight-heading);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-tight);
+		overflow-wrap: anywhere;
+	}
+
+	.clients__list li {
+		display: inline-block;
+		max-width: 100%;
+		margin-inline-end: 0.25em;
+	}
+
+	.clients__list li:not(:last-child)::after {
+		content: "\00a0/";
+		content: "\00a0/" / "";
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 768px) {
+		.clients {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--gutter);
+			align-items: baseline;
+		}
+
+		.clients__heading {
+			grid-column: 1 / span 3;
+		}
+
+		.clients__list {
+			grid-column: 4 / -1;
+		}
+	}
+</style>
