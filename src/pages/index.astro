@@ -138,16 +138,16 @@ const showContent = Boolean(
 </Base>
 
 <style>
-	/*
-	  Section rhythm comes from frame-flush .section-edge / .section-band
-	  (bleed to .site-frame), not from floating mid-layout HRs.
-	*/
 	.home-layout > :global(*) {
-		margin-block-start: 0;
+		margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 	}
 
 	.home-body {
 		--prose-media-column: 1 / -1;
+		margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+	}
+
+	.home-layout > :global(:first-child) {
 		margin-block-start: 0;
 	}
 </style>
