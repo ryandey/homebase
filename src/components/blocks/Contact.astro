@@ -9,7 +9,6 @@ type Props = BlockComponentProps<ContactBlock>;
 
 const { value, index } = Astro.props;
 const Heading = index === 0 ? "h1" : "h2";
-const label = value.label?.trim();
 const intro = value.intro?.trim();
 const email = value.email.trim();
 const emailLabel = value.email_label?.trim();
@@ -38,7 +37,6 @@ const headingAfter =
 
 <section class="frame contact" id="contact">
 	<header class="contact__head">
-		{label && <p class="label contact__label">{label}</p>}
 		<Heading class="contact__title">
 			{
 				touchIndex >= 0 ? (
@@ -133,11 +131,6 @@ const headingAfter =
 		text-align: center;
 	}
 
-	.contact__label {
-		text-transform: none;
-		letter-spacing: 0.01em;
-	}
-
 	.contact__title {
 		max-width: 14ch;
 		font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
@@ -218,8 +211,7 @@ const headingAfter =
 		display: grid;
 		gap: var(--spacing-sm);
 		align-content: start;
-		padding-block: var(--spacing-lg);
-		border-block-start: 1px solid var(--color-border);
+		padding-block: var(--spacing-md);
 		font-size: var(--font-size-md);
 		line-height: var(--leading-normal);
 	}
@@ -262,15 +254,6 @@ const headingAfter =
 		.contact__details {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			column-gap: var(--gutter);
-			border-block-start: 1px solid var(--color-border);
-		}
-
-		.contact__detail {
-			border-block-start: 0;
-		}
-
-		.contact__detail:nth-child(n + 4) {
-			border-block-start: 1px solid var(--color-border);
 		}
 	}
 

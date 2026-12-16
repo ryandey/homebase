@@ -16,7 +16,7 @@ const clients = [
 	clients.length > 0 && (
 		<section class="frame" aria-labelledby={headingId}>
 			<div class="clients">
-				<h2 class="label clients__heading" id={headingId}>
+				<h2 class="clients__heading" id={headingId}>
 					{value.heading}
 				</h2>
 				<ul class="clients__list" role="list">
@@ -34,8 +34,12 @@ const clients = [
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--spacing-md);
-		padding-block-start: var(--spacing-md);
-		border-block-start: 1px solid var(--color-border);
+	}
+
+	.clients__heading {
+		font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+		font-weight: var(--font-weight-display);
+		line-height: var(--leading-tight);
 	}
 
 	.clients__list {
@@ -47,7 +51,6 @@ const clients = [
 		overflow-wrap: anywhere;
 	}
 
-	/* Inline blocks keep each name, and the slash after it, on one line */
 	.clients__list li {
 		display: inline-block;
 		max-width: 100%;
@@ -67,16 +70,8 @@ const clients = [
 			align-items: baseline;
 		}
 
-		/*
-		 * The heading shares the first baseline of the large text beside it;
-		 * lifting it by the difference in cap heights lines up their tops.
-		 */
 		.clients__heading {
 			grid-column: 1 / span 3;
-			position: relative;
-			inset-block-start: calc(
-				(var(--font-size-label) - var(--font-size-2xl)) * 0.7
-			);
 		}
 
 		.clients__list {

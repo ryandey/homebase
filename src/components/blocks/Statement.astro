@@ -7,7 +7,6 @@ type StatementBlock = Extract<PageLayoutBlock, { _type: "portfolio_statement" }>
 type Props = BlockComponentProps<StatementBlock>;
 
 const { value, index } = Astro.props;
-const label = value.label?.trim();
 const Heading = index === 0 ? "h1" : "h2";
 const raw = value.text.trim();
 const brandName = "Ryan Dey";
@@ -24,8 +23,7 @@ const isHero = index === 0;
 
 <section class:list={["intro", "frame", "atmosphere-dots", isHero && "intro--hero"]}>
 	<div class="intro__inner">
-		{label && <p class="label intro__label motion-fade-up">{label}</p>}
-		<Heading class="intro__statement motion-fade-up-delay">
+		<Heading class="intro__statement motion-fade-up">
 			{
 				brandIndex >= 0 ? (
 					<>
@@ -53,12 +51,6 @@ const isHero = index === 0;
 </section>
 
 <style>
-	.intro {
-		border-block-end: 1px solid var(--color-border);
-		margin-inline: calc(var(--page-margin) * -1);
-		padding-inline: var(--page-margin);
-	}
-
 	.intro--hero {
 		padding-block: clamp(4.5rem, 3rem + 10vw, 9rem);
 		text-align: center;
@@ -71,12 +63,6 @@ const isHero = index === 0;
 		gap: var(--spacing-lg);
 		max-width: 48rem;
 		margin-inline: auto;
-	}
-
-	.intro__label {
-		text-transform: none;
-		letter-spacing: 0.01em;
-		font-size: var(--font-size-sm);
 	}
 
 	.intro__statement {
