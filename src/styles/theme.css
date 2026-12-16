@@ -1,0 +1,194 @@
+/*
+  Ryan Dey portfolio — theme overrides (EmDash tokens live in tokens.css).
+  Visual DNA from prior homebase (v3/v4): Instrument typography, indigo brand,
+  framed layout, dotted hero atmosphere, pop-shadow CTAs.
+*/
+
+:root {
+	/* Brand — prior site primary ~oklch(50.46% 0.2082 274.19) */
+	--color-brand: light-dark(
+		oklch(50.46% 0.2082 274.19),
+		oklch(58% 0.19 274.19)
+	);
+	--color-on-brand: light-dark(
+		oklch(98.53% 0.0029 84.56),
+		oklch(98.53% 0.0029 84.56)
+	);
+	--color-brand-ring: color-mix(in oklab, oklch(50.46% 0.2082 274.19) 25%, transparent);
+
+	/* Surfaces — warm off-white / deep indigo-tinted dark */
+	--color-bg: light-dark(
+		oklch(98.53% 0.0029 84.56),
+		oklch(10.95% 0.0395 272.48)
+	);
+	--color-surface: light-dark(
+		oklch(99% 0.002 84),
+		oklch(14% 0.035 272)
+	);
+	--color-fill: light-dark(
+		oklch(94% 0.008 274),
+		oklch(18% 0.04 272)
+	);
+	--color-text: light-dark(
+		oklch(23.44% 0.0458 280.43),
+		oklch(98.53% 0.0029 84.56)
+	);
+	--color-text-secondary: light-dark(
+		oklch(40% 0.03 280),
+		oklch(85% 0.02 84)
+	);
+	--color-muted: light-dark(
+		oklch(55.6% 0.02 280),
+		oklch(70.8% 0.02 274)
+	);
+	--color-border: light-dark(
+		oklch(92.2% 0.01 274),
+		oklch(23.44% 0.0458 280.43)
+	);
+	--color-border-strong: light-dark(
+		oklch(80% 0.02 274),
+		oklch(35% 0.05 274)
+	);
+
+	/* Typography roles — faces loaded in astro.config.mjs */
+	--font-heading: var(--font-serif, ui-serif, Georgia, serif);
+	--font-body: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+	--font-label: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+	--font-weight-heading: 400;
+	--font-weight-display: 400;
+	--font-weight-wordmark: 400;
+	--tracking-display: -0.02em;
+	--tracking-tight: -0.015em;
+	--tracking-label: 0.02em;
+	--radius: 0.625rem;
+	--radius-full: 0.375rem; /* avoid pill look */
+
+	/* Pop shadows (prior portfolio DNA) */
+	--shadow-pop: 4px 4px 0 0 oklch(50.46% 0.2082 274.19);
+	--shadow-pop-dark: 4px 4px 0 0 oklch(42% 0.2082 274.19);
+	--dot-grid-light: oklch(90% 0.01 274);
+	--dot-grid-dark: oklch(18% 0.04 272);
+}
+
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-brand: oklch(50.46% 0.2082 274.19);
+		--color-on-brand: oklch(98.53% 0.0029 84.56);
+		--color-bg: oklch(98.53% 0.0029 84.56);
+		--color-surface: oklch(99% 0.002 84);
+		--color-fill: oklch(94% 0.008 274);
+		--color-text: oklch(23.44% 0.0458 280.43);
+		--color-text-secondary: oklch(40% 0.03 280);
+		--color-muted: oklch(55.6% 0.02 280);
+		--color-border: oklch(92.2% 0.01 274);
+		--color-border-strong: oklch(80% 0.02 274);
+	}
+}
+
+/* Framed page shell (prior md:border-x rhythm) */
+.site-frame {
+	width: 100%;
+	max-width: var(--frame-width);
+	margin-inline: auto;
+	border-inline: 1px solid var(--color-border);
+	min-height: 100%;
+}
+
+@media (max-width: 767px) {
+	.site-frame {
+		border-inline: 0;
+	}
+}
+
+/* Dotted atmosphere — use on hero/statement sections */
+.atmosphere-dots {
+	background-image: radial-gradient(
+		var(--dot-grid-light) 1px,
+		transparent 1px
+	);
+	background-size: 16px 16px;
+}
+
+:root.dark .atmosphere-dots,
+:root:not(.light):where([data-theme="dark"]) .atmosphere-dots {
+	background-image: radial-gradient(var(--dot-grid-dark) 1px, transparent 1px);
+}
+
+@supports (color: light-dark(#000, #fff)) {
+	.atmosphere-dots {
+		background-image: radial-gradient(
+			light-dark(var(--dot-grid-light), var(--dot-grid-dark)) 1px,
+			transparent 1px
+		);
+	}
+}
+
+/* Brand accent in display copy */
+.text-brand {
+	color: var(--color-brand);
+}
+
+/* Pop-shadow CTAs — refine EmDash .btn away from full pills */
+.btn {
+	border-radius: var(--radius);
+	box-shadow: none;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast),
+		color var(--transition-fast),
+		box-shadow var(--transition-fast),
+		translate var(--transition-fast);
+}
+
+.btn:is(:hover, :focus-visible) {
+	box-shadow: var(--shadow-pop);
+	translate: -1px -1px;
+}
+
+:root.dark .btn:is(:hover, :focus-visible) {
+	box-shadow: var(--shadow-pop-dark);
+}
+
+.btn--ghost:is(:hover, :focus-visible) {
+	box-shadow: var(--shadow-pop);
+	border-color: var(--color-brand);
+}
+
+/* Header brand with dual logos */
+.site-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.site-brand__mark {
+	width: 1.875rem;
+	height: 1.875rem;
+	flex: none;
+}
+
+.site-brand__mark--light {
+	display: none;
+}
+
+:root.dark .site-brand__mark--light {
+	display: block;
+}
+
+:root.dark .site-brand__mark--dark {
+	display: none;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+	:root:not(.light):not(.dark) .site-brand__mark--light {
+		display: none;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not(.light):not(.dark) .site-brand__mark--light {
+			display: block;
+		}
+		:root:not(.light):not(.dark) .site-brand__mark--dark {
+			display: none;
+		}
+	}
+}

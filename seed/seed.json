@@ -1,0 +1,505 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Ryan Dey Portfolio",
+		"description": "Software engineer portfolio \u2014 EmDash Cloudflare scaffold customized for Ryan Dey",
+		"author": "Ryan Dey"
+	},
+	"settings": {
+		"title": "Ryan Dey",
+		"tagline": "Full-stack software engineer specializing in accessible, well-crafted interfaces.",
+		"seo": {
+			"titleSeparator": "|"
+		},
+		"social": {
+			"linkedin": "https://linkedin.com/in/ryanpdey",
+			"github": "https://github.com/ryandey",
+			"twitter": "https://x.com/ryanpdey",
+			"instagram": "https://instagram.com/ryanpdey"
+		}
+	},
+	"blockTypes": [
+		{
+			"slug": "portfolio_statement",
+			"label": "Statement",
+			"description": "A large statement with an optional small label beside it. As the first block, it is the page heading. Line breaks are kept.",
+			"icon": "quotes",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "Statement",
+							"type": "text",
+							"required": true,
+							"validation": {
+								"maxLength": 160
+							}
+						},
+						{
+							"slug": "label",
+							"label": "Small label",
+							"type": "string",
+							"validation": {
+								"maxLength": 40
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_selected_work",
+			"label": "Selected work",
+			"description": "Projects with Feature on home page switched on, newest first and up to 12, or the six newest when none are.",
+			"icon": "grid-four",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Selected work",
+							"validation": {
+								"maxLength": 40
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_clients",
+			"label": "Clients",
+			"description": "A line of client names",
+			"icon": "handshake",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Clients",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "clients",
+							"label": "Clients",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 40,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Name",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_contact",
+			"label": "Contact details",
+			"description": "A heading, an introduction, a large email link and studio details, followed by the social profiles from Settings. As the first block, it is the page heading.",
+			"icon": "envelope-simple",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Get in touch",
+							"validation": {
+								"maxLength": 80
+							}
+						},
+						{
+							"slug": "label",
+							"label": "Small label",
+							"type": "string",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text",
+							"validation": {
+								"maxLength": 400
+							}
+						},
+						{
+							"slug": "email",
+							"label": "Email address",
+							"type": "string",
+							"required": true,
+							"validation": {
+								"maxLength": 254,
+								"pattern": "^[^\\s@:/]+@[^\\s@:/]+\\.[^\\s@:/]+$"
+							}
+						},
+						{
+							"slug": "email_label",
+							"label": "Label above the email in the details",
+							"type": "string",
+							"defaultValue": "Email",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "details",
+							"label": "Studio details",
+							"type": "repeater",
+							"validation": {
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "text",
+										"label": "Text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "note",
+										"label": "Note (smaller, below the text)",
+										"type": "string"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"description": "Case studies, listed at /work. Switch on Feature on home page to show a project in Selected work.",
+			"icon": "briefcase",
+			"sortOrder": 1,
+			"admin": {
+				"listColumns": [
+					"client",
+					"year",
+					"featured"
+				]
+			},
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/work/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Cover image",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text",
+					"searchable": true,
+					"validation": {
+						"maxLength": 200
+					}
+				},
+				{
+					"slug": "client",
+					"label": "Client",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "year",
+					"label": "Year",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "url",
+					"label": "Website",
+					"type": "url",
+					"validation": {
+						"pattern": "^https?://"
+					}
+				},
+				{
+					"slug": "featured",
+					"label": "Feature on home page",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "gallery",
+					"label": "Gallery",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 24,
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "caption",
+								"label": "Caption",
+								"type": "string"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"description": "About, Contact, the home page (slug home, shown at /) and any other page, each at /{slug}.",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "layout",
+					"label": "Layout",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"portfolio_statement",
+							"portfolio_selected_work",
+							"portfolio_clients",
+							"portfolio_contact"
+						],
+						"maxItems": 20
+					}
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "typescript",
+					"label": "TypeScript"
+				},
+				{
+					"slug": "react",
+					"label": "React"
+				},
+				{
+					"slug": "ai",
+					"label": "AI"
+				},
+				{
+					"slug": "web",
+					"label": "Web"
+				},
+				{
+					"slug": "product",
+					"label": "Product"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Work",
+					"url": "/work"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Get in touch",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"layout": [
+						{
+							"_type": "portfolio_statement",
+							"_version": 1,
+							"_key": "statement",
+							"label": "Software engineer",
+							"text": "Nice to meet you \u2014 I'm Ryan Dey."
+						},
+						{
+							"_type": "portfolio_selected_work",
+							"_version": 1,
+							"_key": "selected-work",
+							"heading": "Selected work"
+						},
+						{
+							"_type": "portfolio_contact",
+							"_version": 1,
+							"_key": "contact",
+							"heading": "Let's get in touch",
+							"label": "Contact",
+							"intro": "Open to interesting engineering work \u2014 especially at the intersection of product, AI, and thoughtful UI.",
+							"email": "hello@ryanpdey.com",
+							"email_label": "Email",
+							"details": []
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "I'm a software engineer who builds thoughtful interfaces and systems. Design experience informs the craft; AI is part of how I work. Case studies will land here as they're ready."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"layout": [
+						{
+							"_type": "portfolio_contact",
+							"_version": 1,
+							"_key": "contact",
+							"heading": "Let's get in touch",
+							"label": "Contact",
+							"intro": "Email is the best way to reach me.",
+							"email": "hello@ryanpdey.com",
+							"email_label": "Email",
+							"details": []
+						}
+					]
+				}
+			}
+		],
+		"projects": []
+	}
+}
