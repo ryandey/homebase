@@ -24,12 +24,34 @@ const hasDetails =
 // joined to the arrow so the arrow never wraps onto a line of its own.
 const emailParts = email.split(/(?<=@)|(?=\.)/);
 const emailEnd = emailParts.pop();
+const heading = value.heading.trim();
+const touchPhrase = "get in touch";
+const touchIndex = heading.toLowerCase().indexOf(touchPhrase);
+const headingBefore = touchIndex >= 0 ? heading.slice(0, touchIndex) : heading;
+const headingAccent =
+	touchIndex >= 0
+		? heading.slice(touchIndex, touchIndex + touchPhrase.length)
+		: "";
+const headingAfter =
+	touchIndex >= 0 ? heading.slice(touchIndex + touchPhrase.length) : "";
 ---
 
-<section class="frame contact">
+<section class="frame contact" id="contact">
 	<header class="contact__head">
-		{label && <p class="label">{label}</p>}
-		<Heading class="contact__title">{value.heading}</Heading>
+		{label && <p class="label contact__label">{label}</p>}
+		<Heading class="contact__title">
+			{
+				touchIndex >= 0 ? (
+					<>
+						{headingBefore}
+						<span class="text-brand">{headingAccent}</span>
+						{headingAfter}
+					</>
+				) : (
+					heading
+				)
+			}
+		</Heading>
 		{intro && <p class="contact__intro">{intro}</p>}
 	</header>
 
@@ -102,13 +124,19 @@ const emailEnd = emailParts.pop();
 <style>
 	.contact__head {
 		display: grid;
-		gap: var(--spacing-lg);
-		justify-items: start;
+		gap: var(--spacing-md);
+		justify-items: center;
+		text-align: center;
+	}
+
+	.contact__label {
+		text-transform: none;
+		letter-spacing: 0.01em;
 	}
 
 	.contact__title {
-		max-width: 16ch;
-		font-size: var(--font-size-4xl);
+		max-width: 14ch;
+		font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
 		font-weight: var(--font-weight-display);
 		line-height: var(--leading-tight);
 		letter-spacing: var(--tracking-display);
@@ -117,16 +145,18 @@ const emailEnd = emailParts.pop();
 	}
 
 	.contact__intro {
-		max-width: 52ch;
+		max-width: 42ch;
+		margin-inline: auto;
 		color: var(--color-text-secondary);
-		font-size: var(--font-size-lg);
+		font-size: var(--font-size-md);
 		line-height: var(--leading-normal);
 		text-wrap: pretty;
 	}
 
 	.contact__cta {
-		margin-block-start: clamp(3rem, 2rem + 4vw, 6rem);
-		font-size: var(--font-size-3xl);
+		margin-block-start: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+		text-align: center;
+		font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
 		font-weight: var(--font-weight-display);
 		line-height: var(--leading-tight);
 		letter-spacing: var(--tracking-tight);

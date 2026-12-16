@@ -1,4 +1,5 @@
 ---
+import { getSiteSettings } from "emdash";
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageLayoutBlock } from "../../../emdash-env";
 
@@ -13,69 +14,95 @@ const brandName = "Ryan Dey";
 const brandIndex = raw.indexOf(brandName);
 const before = brandIndex >= 0 ? raw.slice(0, brandIndex) : raw;
 const after = brandIndex >= 0 ? raw.slice(brandIndex + brandName.length) : "";
+
+const settings = await getSiteSettings();
+const support =
+	settings?.tagline?.trim() ||
+	"Full-stack software engineer specializing in accessible, well-crafted interfaces.";
+const isHero = index === 0;
 ---
 
-<section class="intro frame atmosphere-dots">
-	{label && <p class="label intro__label">{label}</p>}
-	<Heading class="intro__statement">
+<section class:list={["intro", "frame", "atmosphere-dots", isHero && "intro--hero"]}>
+	<div class="intro__inner">
+		{label && <p class="label intro__label motion-fade-up">{label}</p>}
+		<Heading class="intro__statement motion-fade-up-delay">
+			{
+				brandIndex >= 0 ? (
+					<>
+						{before}
+						<span class="text-brand">{brandName}</span>
+						{after}
+					</>
+				) : (
+					raw
+				)
+			}
+		</Heading>
 		{
-			brandIndex >= 0 ? (
+			isHero && (
 				<>
-					{before}
-					<span class="text-brand">{brandName}</span>
-					{after}
+					<p class="intro__support motion-fade-up-delay">{support}</p>
+					<div class="intro__actions motion-fade-up-delay-2">
+						<a class="btn" href="/contact">Get in touch</a>
+						<a class="btn btn--ghost" href="/work">See my work</a>
+					</div>
 				</>
-			) : (
-				raw
 			)
 		}
-	</Heading>
+	</div>
 </section>
 
 <style>
 	.intro {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--spacing-lg);
-		padding-block: clamp(3rem, 2rem + 6vw, 7rem);
 		border-block-end: 1px solid var(--color-border);
 		margin-inline: calc(var(--page-margin) * -1);
 		padding-inline: var(--page-margin);
 	}
 
-	/* The h1 type settings, so an h2 statement looks the same */
+	.intro--hero {
+		padding-block: clamp(4.5rem, 3rem + 10vw, 9rem);
+		text-align: center;
+	}
+
+	.intro__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-lg);
+		max-width: 48rem;
+		margin-inline: auto;
+	}
+
+	.intro__label {
+		text-transform: none;
+		letter-spacing: 0.01em;
+		font-size: var(--font-size-sm);
+	}
+
 	.intro__statement {
-		max-width: 18ch;
-		font-size: var(--font-size-display);
+		max-width: 16ch;
+		font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem);
 		font-weight: var(--font-weight-display);
-		line-height: var(--leading-tight);
+		line-height: 1.05;
 		letter-spacing: var(--tracking-display);
 		white-space: pre-line;
 		overflow-wrap: anywhere;
-		font-style: italic;
+		text-wrap: balance;
 	}
 
-	@media (min-width: 768px) {
-		.intro {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--gutter);
-			align-items: baseline;
-		}
+	.intro__support {
+		max-width: 36ch;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-md);
+		line-height: var(--leading-normal);
+		text-wrap: pretty;
+	}
 
-		/*
-		 * The label shares the first baseline of the large text beside it;
-		 * lifting it by the difference in cap heights lines up their tops.
-		 */
-		.intro__label {
-			grid-column: 1 / span 3;
-			position: relative;
-			inset-block-start: calc(
-				(var(--font-size-label) - var(--font-size-display)) * 0.7
-			);
-		}
-
-		.intro__statement {
-			grid-column: 4 / -1;
-		}
+	.intro__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--spacing-md);
+		margin-block-start: var(--spacing-sm);
 	}
 </style>

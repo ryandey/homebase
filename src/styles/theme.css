@@ -154,6 +154,18 @@
 	border-color: var(--color-brand);
 }
 
+/* Softer labels than stock EmDash mono-uppercase */
+.label {
+	font-family: var(--font-body);
+	text-transform: none;
+	letter-spacing: 0.01em;
+}
+
+.contact {
+	padding-block: clamp(2rem, 1rem + 3vw, 4rem);
+	border-block-start: 1px solid var(--color-border);
+}
+
 /* Header brand with dual logos */
 .site-brand {
 	display: inline-flex;

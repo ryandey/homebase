@@ -27,7 +27,7 @@ if (Astro.cache?.enabled) {
 }
 
 const projects = projectsResult.entries;
-const siteTitle = settings?.title || "Studio";
+const siteTitle = settings?.title || "Ryan Dey";
 
 const seo = home
 	? getSeoMeta(home, {
@@ -134,21 +134,16 @@ const showContent = Boolean(
 </Base>
 
 <style>
-	/* Blocks don't space themselves, so sections sit the same way in any order */
 	.home-layout > :global(*) {
-		margin-block-start: var(--section-gap);
+		margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 	}
 
 	.home-body {
 		--prose-media-column: 1 / -1;
-		margin-block-start: var(--section-gap);
+		margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 	}
 
 	.home-layout > :global(:first-child) {
-		margin-block-start: clamp(
-			var(--spacing-2xl),
-			1rem + 6vw,
-			var(--spacing-5xl)
-		);
+		margin-block-start: 0;
 	}
 </style>

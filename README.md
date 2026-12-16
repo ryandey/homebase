@@ -34,3 +34,7 @@ Do not cut over production until preview is approved.
 - `develop` — rebuild / preview
 - `main` — current production (prior Next site until cutover)
 - `v4` — archive of the pre-rebuild live portfolio tip
+
+## Contact / spam protection
+
+v4 used Cloudflare Turnstile on a **Netlify Forms** POST to `/__forms.html`. That path does not map cleanly to Workers + EmDash, so contact currently uses the portfolio **mailto** block. A Turnstile-backed Workers form (with email delivery) is a follow-up when CF secrets + a mail provider are wired.
