@@ -56,8 +56,12 @@ const headingAfter =
 	</header>
 
 	<p class="contact__cta">
-		<a class="contact__email" href={`mailto:${email}`}
-			>{
+		<a
+			class="contact__email"
+			href={`mailto:${email}`}
+			aria-label={`Email ${email}`}
+		>
+			{
 				emailParts.map((part) => (
 					<Fragment>
 						{part}

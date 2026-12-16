@@ -38,8 +38,8 @@
 		oklch(85% 0.02 84)
 	);
 	--color-muted: light-dark(
-		oklch(55.6% 0.02 280),
-		oklch(70.8% 0.02 274)
+		oklch(48% 0.025 280),
+		oklch(74% 0.02 274)
 	);
 	--color-border: light-dark(
 		oklch(92.2% 0.01 274),

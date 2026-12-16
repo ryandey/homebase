@@ -43,7 +43,10 @@ if (Astro.cache?.enabled) {
 }
 
 const siteTitle = settings?.title || "Ryan Dey";
-const separator = settings?.seo?.titleSeparator?.trim() || "—";
+const separator = settings?.seo?.titleSeparator?.trim() || "|";
+const defaultDescription =
+	settings?.tagline?.trim() ||
+	"Full-stack software engineer specializing in accessible, well-crafted interfaces.";
 const fullTitle = !title
 	? siteTitle
 	: title === siteTitle ||
@@ -53,26 +56,45 @@ const fullTitle = !title
 		? title
 		: `${title} ${separator} ${siteTitle}`;
 const siteLogo = settings?.logo?.url ? settings.logo : null;
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
 const canonicalUrl =
-	canonical ?? new URL(Astro.url.pathname, Astro.url.origin).href;
+	canonical ?? new URL(Astro.url.pathname, siteOrigin).href;
+const resolvedDescription = description?.trim() || defaultDescription;
+const ogImageUrl = image
+	? image.startsWith("http")
+		? image
+		: new URL(image, siteOrigin).href
+	: new URL("/og.png", siteOrigin).href;
+const ogTitle = pageTitle ?? title ?? siteTitle;
 
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
 	pageType: type,
 	title: fullTitle,
-	pageTitle: pageTitle ?? title ?? siteTitle,
-	description: description || settings?.tagline || undefined,
+	pageTitle: ogTitle,
+	description: resolvedDescription,
 	canonical: canonicalUrl,
-	image,
+	image: ogImageUrl,
 	content,
-	seo: { ogImage: image, robots },
+	seo: { ogImage: ogImageUrl, robots },
 	siteName: siteTitle,
 });
 
 const isLoggedIn = Boolean(Astro.locals.user);
-
 const menuItems = (menu?.items ?? []).filter((item) => item.label.trim());
+const socialLinks = getSocialLinks(settings?.social);
+const tagline = settings?.tagline?.trim();
+const year = new Date().getFullYear();
+
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: "Ryan Dey",
+	url: siteOrigin,
+	jobTitle: "Software Engineer",
+	sameAs: socialLinks.map((link) => link.href),
+};
 
 const TRAILING_SLASHES = /\/+$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASHES, "") || "/";
@@ -91,10 +113,6 @@ function isCurrent(url: string): boolean {
 		path === currentPath || (path !== "/" && currentPath.startsWith(`${path}/`))
 	);
 }
-
-const socialLinks = getSocialLinks(settings?.social);
-const tagline = settings?.tagline?.trim();
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -104,14 +122,24 @@ const year = new Date().getFullYear();
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
-		<Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
-		<Font cssVariable="--font-serif" preload={[{ style: "normal" }]} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:creator" content="@ryanpdey" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content={`${siteTitle} portfolio preview`} />
+		<meta name="theme-color" content="#5b41d9" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1a1433" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/logos/logo-dark.svg" />
 		<link
 			rel="alternate"
 			type="application/rss+xml"
 			title={`${siteTitle} RSS Feed`}
 			href="/rss.xml"
 		/>
+		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+		<Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-serif" preload={[{ style: "normal" }]} />
 		<script is:inline>
 			// Apply an explicit theme choice immediately to prevent flash.
 			// With no cookie, color-scheme: light dark follows the OS.
@@ -135,16 +163,18 @@ const year = new Date().getFullYear();
 					<a
 						href="/"
 						class="site-brand"
+						aria-label={`${siteTitle} — home`}
 						aria-current={currentPath === "/" ? "page" : undefined}
 					>
 						{
 							siteLogo ? (
 								<img
 									src={siteLogo.url}
-									alt={siteLogo.alt || siteTitle}
+									alt=""
 									width={siteLogo.width}
 									height={siteLogo.height}
 									class="site-brand__logo"
+									aria-hidden="true"
 								/>
 							) : (
 								<>
@@ -154,6 +184,7 @@ const year = new Date().getFullYear();
 										width={30}
 										height={30}
 										class="site-brand__mark site-brand__mark--dark"
+										aria-hidden="true"
 									/>
 									<img
 										src="/logos/logo-light.svg"
@@ -161,8 +192,9 @@ const year = new Date().getFullYear();
 										width={30}
 										height={30}
 										class="site-brand__mark site-brand__mark--light"
+										aria-hidden="true"
 									/>
-									<span>{siteTitle}</span>
+									<span aria-hidden="true">{siteTitle}</span>
 								</>
 							)
 						}
@@ -216,6 +248,7 @@ const year = new Date().getFullYear();
 							width={28}
 							height={28}
 							class="site-brand__mark site-brand__mark--dark"
+							aria-hidden="true"
 						/>
 						<img
 							src="/logos/logo-light.svg"
@@ -223,6 +256,7 @@ const year = new Date().getFullYear();
 							width={28}
 							height={28}
 							class="site-brand__mark site-brand__mark--light"
+							aria-hidden="true"
 						/>
 						<div>
 							<p class="site-footer__name">{siteTitle}</p>
@@ -239,18 +273,21 @@ const year = new Date().getFullYear();
 								type="button"
 								class="theme-btn"
 								data-theme="light"
+								aria-label="Use light theme"
 								aria-pressed="false">Light</button
 							>
 							<button
 								type="button"
 								class="theme-btn"
 								data-theme="dark"
+								aria-label="Use dark theme"
 								aria-pressed="false">Dark</button
 							>
 							<button
 								type="button"
 								class="theme-btn"
 								data-theme="system"
+								aria-label="Use system theme"
 								aria-pressed="false">System</button
 							>
 						</div>
@@ -394,6 +431,15 @@ const year = new Date().getFullYear();
 				}
 
 				:where(:not([class*="emdash"]):not([class*="ec-"])):focus-visible {
+					outline: 2px solid var(--color-brand);
+					outline-offset: 3px;
+				}
+
+				.btn:focus-visible,
+				.theme-btn:focus-visible,
+				.site-brand:focus-visible,
+				.site-nav a:focus-visible,
+				.contact__email:focus-visible {
 					outline: 2px solid var(--color-brand);
 					outline-offset: 3px;
 				}

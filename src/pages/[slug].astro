@@ -62,21 +62,29 @@ const placeholderNote =
 		? "Create or publish a page with the slug “contact” in Pages and add a Contact details block to its Layout to replace this placeholder."
 		: `Create or publish a page with the slug “${slug}” in Pages to replace this placeholder.`;
 
+const siteUrl = Astro.site?.origin ?? Astro.url.origin;
 const seo = page
 	? getSeoMeta(page, {
-			siteUrl: Astro.url.origin,
+			siteUrl,
 			path: `/${page.id}`,
 			defaultDescription: layoutDescription(page.data.layout),
 		})
 	: null;
+
+const placeholderDescription =
+	slug === "contact"
+		? "Get in touch with Ryan Dey — software engineer."
+		: slug === "about"
+			? "About Ryan Dey — software engineer building thoughtful interfaces and systems."
+			: undefined;
 ---
 
 <Base
 	title={seo?.title ?? placeholderTitle}
-	pageTitle={seo?.ogTitle}
-	description={seo?.description}
+	pageTitle={seo?.ogTitle ?? (placeholderTitle ? `${placeholderTitle} | Ryan Dey` : undefined)}
+	description={seo?.description ?? placeholderDescription}
 	image={seo?.ogImage}
-	canonical={seo?.canonical}
+	canonical={seo?.canonical ?? new URL(`/${slug}`, siteUrl).href}
 	robots={page ? seo?.robots : "noindex"}
 	content={page
 		? { collection: "pages", id: page.data.id, slug: page.id }

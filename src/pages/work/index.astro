@@ -74,7 +74,15 @@ const thumbSizes = "(min-width: 1024px) 128px, (min-width: 768px) 112px, 88px";
 const previewSizes = "(min-width: 1680px) 384px, 25vw";
 ---
 
-<Base title={activeLabel ? `${activeLabel} — Work` : "Work"}>
+<Base
+	title={activeLabel ? `${activeLabel} — Work` : "Work"}
+	pageTitle={activeLabel ? `${activeLabel} work by Ryan Dey` : "Selected work by Ryan Dey"}
+	description={
+		activeLabel
+			? `Projects tagged ${activeLabel} from Ryan Dey’s portfolio.`
+			: "Selected work and case studies from Ryan Dey, software engineer."
+	}
+>
 	<div class="work frame">
 		<header class="work-head">
 			<h1 class="work-title">
@@ -90,7 +98,7 @@ const previewSizes = "(min-width: 1680px) 384px, 25vw";
 			<p class="work-intro">An index of every project, newest first.</p>
 			{
 				tags.length > 0 && (
-					<nav class="work-filter" aria-label="Filter by discipline">
+					<nav class="work-filter" aria-label="Filter by tag">
 						<ul role="list">
 							<li>
 								<a
