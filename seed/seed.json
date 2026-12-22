@@ -1849,8 +1849,8 @@
 				"status": "published",
 				"data": {
 					"title": "Enterprise DevEx, Monorepo & Security Catalogs",
-					"summary": "Unified internal developer platform spanning a Turborepo monorepo, OWASP-aligned Base UI design system, REST View & UI View visibility portals, ServiceNow automation, and a centralized engineering Docs Portal.",
-					"tagline": "Unified internal developer platform spanning a Turborepo monorepo, OWASP-aligned Base UI design system, REST View and UI View visibility portals, ServiceNow automation, and a centralized engineering Docs Portal.",
+					"summary": "Internal developer platform for NAPP, REST View, and UI View: shared design system, combined app repos, security catalogs, and a Docs Portal. A single monorepo is planned for 2027.",
+					"tagline": "Internal developer platform for NAPP, REST View, and UI View, with a shared design system, combined app repositories, and a monorepo planned for 2027.",
 					"category": "Platform",
 					"organization": "Florida Blue",
 					"role": "Lead Developer & Platform Architect",
@@ -1858,11 +1858,11 @@
 					"featured": false,
 					"sort_order": 4,
 					"is_case_study": true,
-					"headline_metric": "6 → 1 monorepo · UI View 93% faster FCP · 300+ MAU catalog",
+					"headline_metric": "6 → 3 combined repos · UI View 93% faster FCP · 300+ MAU catalog",
 					"metrics": [
 						{
-							"value": "6 → 1",
-							"label": "Isolated repos consolidated into Turborepo (3 apps)"
+							"value": "6 → 3",
+							"label": "API and UI repos combined per app"
 						},
 						{
 							"value": "93%",
@@ -1911,24 +1911,11 @@
 								{
 									"_type": "span",
 									"_key": "devex-3",
-									"text": "Consolidated "
+									"text": "NAPP, REST View, and UI View started as "
 								},
 								{
 									"_type": "span",
 									"_key": "devex-4",
-									"text": "3 internal applications",
-									"marks": [
-										"strong"
-									]
-								},
-								{
-									"_type": "span",
-									"_key": "devex-5",
-									"text": " previously scattered across "
-								},
-								{
-									"_type": "span",
-									"_key": "devex-6",
 									"text": "6 isolated repositories",
 									"marks": [
 										"strong"
@@ -1936,13 +1923,26 @@
 								},
 								{
 									"_type": "span",
+									"_key": "devex-5",
+									"text": ": an API repo and a UI repo for each app. From "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-6",
+									"text": "May to September",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
 									"_key": "devex-7",
-									"text": " into a single "
+									"text": ", each pair was combined into "
 								},
 								{
 									"_type": "span",
 									"_key": "devex-8",
-									"text": "Turborepo",
+									"text": "one repo per app",
 									"marks": [
 										"strong"
 									]
@@ -1950,12 +1950,12 @@
 								{
 									"_type": "span",
 									"_key": "devex-9",
-									"text": " monorepo, migrating legacy JavaScript apps to strict "
+									"text": ". Bringing those three combined repos into a single monorepo is planned for "
 								},
 								{
 									"_type": "span",
 									"_key": "devex-10",
-									"text": "TypeScript",
+									"text": "2027",
 									"marks": [
 										"strong"
 									]
@@ -1963,11 +1963,48 @@
 								{
 									"_type": "span",
 									"_key": "devex-11",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-reason",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-reason-1",
+									"text": "The apps share many components, the same design system, and similar conventions, and they use each other’s data, so they are essentially one app that had been split into three."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-stack",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-stack-1",
+									"text": "Alongside that repo work, the apps moved from legacy JavaScript to strict "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-2",
+									"text": "TypeScript",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-3",
 									"text": " with "
 								},
 								{
 									"_type": "span",
-									"_key": "devex-12",
+									"_key": "devex-stack-4",
 									"text": "Zod",
 									"marks": [
 										"strong"
@@ -1975,12 +2012,12 @@
 								},
 								{
 									"_type": "span",
-									"_key": "devex-13",
+									"_key": "devex-stack-5",
 									"text": " and "
 								},
 								{
 									"_type": "span",
-									"_key": "devex-14",
+									"_key": "devex-stack-6",
 									"text": "tRPC",
 									"marks": [
 										"strong"
@@ -1988,12 +2025,12 @@
 								},
 								{
 									"_type": "span",
-									"_key": "devex-15",
-									"text": " end-to-end type safety. Built a reusable "
+									"_key": "devex-stack-7",
+									"text": " end-to-end type safety. A reusable "
 								},
 								{
 									"_type": "span",
-									"_key": "devex-16",
+									"_key": "devex-stack-8",
 									"text": "Tailwind CSS + Base UI",
 									"marks": [
 										"strong"
@@ -2001,12 +2038,12 @@
 								},
 								{
 									"_type": "span",
-									"_key": "devex-17",
+									"_key": "devex-stack-9",
 									"text": " component library aligned with "
 								},
 								{
 									"_type": "span",
-									"_key": "devex-18",
+									"_key": "devex-stack-10",
 									"text": "OWASP Top 10",
 									"marks": [
 										"strong"
@@ -2014,12 +2051,12 @@
 								},
 								{
 									"_type": "span",
-									"_key": "devex-19",
-									"text": " controls, reducing duplicated code by "
+									"_key": "devex-stack-11",
+									"text": " controls reduced duplicated code by "
 								},
 								{
 									"_type": "span",
-									"_key": "devex-20",
+									"_key": "devex-stack-12",
 									"text": "up to 50%",
 									"marks": [
 										"strong"
@@ -2027,7 +2064,7 @@
 								},
 								{
 									"_type": "span",
-									"_key": "devex-21",
+									"_key": "devex-stack-13",
 									"text": "."
 								}
 							]
