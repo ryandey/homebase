@@ -1,0 +1,285 @@
+---
+interface Props {
+	idPrefix?: string;
+}
+
+const { idPrefix = "monorepo-convergence" } = Astro.props;
+const wideTitleId = `${idPrefix}-wide-title`;
+const wideDescId = `${idPrefix}-wide-desc`;
+const stackTitleId = `${idPrefix}-stack-title`;
+const stackDescId = `${idPrefix}-stack-desc`;
+
+const apps = [
+	{ name: "App 1", apiY: 58, uiY: 96, targetY: 92 },
+	{ name: "App 2", apiY: 158, uiY: 196, targetY: 176 },
+	{ name: "App 3", apiY: 258, uiY: 296, targetY: 260 },
+];
+---
+
+<figure class="mono-diagram">
+	<svg
+		class="mono-diagram__svg mono-diagram__svg--wide"
+		viewBox="0 0 680 360"
+		role="img"
+		aria-labelledby={`${wideTitleId} ${wideDescId}`}
+	>
+		<title id={wideTitleId}>Six repositories converging into one monorepo</title>
+		<desc id={wideDescId}>
+			Three applications each lived in a separate API repository and UI
+			repository. Those six repositories converge into one Turborepo monorepo.
+			The apps folder holds three apps, and each app combines that product's
+			API and UI.
+		</desc>
+
+		<text class="mono-stage" x="12" y="24">6 repositories</text>
+		<text class="mono-stage" x="448" y="24">1 monorepo</text>
+
+		{
+			apps.map((app) => (
+				<g>
+					<text class="mono-muted" x="12" y={app.apiY - 10}>
+						{app.name}
+					</text>
+					<rect class="mono-repo" x="12" y={app.apiY} width="148" height="32" rx="7"></rect>
+					<text class="mono-mono" x="24" y={app.apiY + 21}>
+						API repo
+					</text>
+					<rect class="mono-repo" x="12" y={app.uiY} width="148" height="32" rx="7"></rect>
+					<text class="mono-mono" x="24" y={app.uiY + 21}>
+						UI repo
+					</text>
+					<path
+						class="mono-flow"
+						d={`M160 ${app.apiY + 16} C 250 ${app.apiY + 16}, 300 ${app.targetY}, 392 ${app.targetY}`}
+					></path>
+					<path
+						class="mono-flow"
+						d={`M160 ${app.uiY + 16} C 250 ${app.uiY + 16}, 300 ${app.targetY}, 392 ${app.targetY}`}
+					></path>
+				</g>
+			))
+		}
+
+		<rect class="mono-shell" x="392" y="44" width="276" height="292" rx="12"></rect>
+		<text class="mono-title" x="412" y="72">Turborepo</text>
+		<text class="mono-mono mono-muted" x="412" y="94">apps/</text>
+
+		{
+			apps.map((app, index) => (
+				<g>
+					<rect
+						class="mono-app"
+						x="412"
+						y={112 + index * 70}
+						width="236"
+						height="58"
+						rx="8"
+					></rect>
+					<text class="mono-body" x="428" y={136 + index * 70}>
+						{app.name}
+					</text>
+					<text class="mono-muted" x="428" y={156 + index * 70}>
+						API + UI combined
+					</text>
+				</g>
+			))
+		}
+	</svg>
+
+	<svg
+		class="mono-diagram__svg mono-diagram__svg--stack"
+		viewBox="0 0 320 520"
+		role="img"
+		aria-labelledby={`${stackTitleId} ${stackDescId}`}
+	>
+		<title id={stackTitleId}>Six repositories converging into one monorepo</title>
+		<desc id={stackDescId}>
+			Three applications each lived in a separate API repository and UI
+			repository. Those six repositories converge into one Turborepo monorepo.
+			The apps folder holds three apps, and each app combines that product's
+			API and UI.
+		</desc>
+
+		<text class="mono-stage" x="12" y="22">6 repositories</text>
+		{
+			apps.map((app, index) => {
+				const y = 36 + index * 78;
+				return (
+					<g>
+						<text class="mono-muted" x="12" y={y + 14}>
+							{app.name}
+						</text>
+						<rect class="mono-repo" x="72" y={y} width="112" height="30" rx="7"></rect>
+						<text class="mono-mono" x="84" y={y + 20}>
+							API repo
+						</text>
+						<rect class="mono-repo" x="192" y={y} width="112" height="30" rx="7"></rect>
+						<text class="mono-mono" x="204" y={y + 20}>
+							UI repo
+						</text>
+					</g>
+				);
+			})
+		}
+
+		<path class="mono-flow" d="M160 258 C 160 278, 160 286, 160 304"></path>
+		<text class="mono-stage" x="12" y="324">1 monorepo</text>
+		<rect class="mono-shell" x="12" y="336" width="296" height="172" rx="12"></rect>
+		<text class="mono-title" x="28" y="362">Turborepo</text>
+		<text class="mono-mono mono-muted" x="118" y="362">apps/</text>
+		{
+			apps.map((app, index) => (
+				<g>
+					<rect
+						class="mono-app"
+						x="28"
+						y={376 + index * 40}
+						width="264"
+						height="34"
+						rx="7"
+					></rect>
+					<text class="mono-body" x="42" y={398 + index * 40}>
+						{app.name} · API + UI
+					</text>
+				</g>
+			))
+		}
+	</svg>
+
+	<figcaption class="mono-diagram__caption">
+		Each of the three apps started as a separate API repo and UI repo. Those six
+		repositories converged into one monorepo, with each app’s API and UI living
+		together under apps/.
+	</figcaption>
+</figure>
+
+<style>
+	.mono-diagram {
+		--mono-font-sans: var(--font-sans), "Instrument Sans", ui-sans-serif,
+			system-ui, sans-serif;
+		--mono-font-mono: var(--font-mono), "Geist Mono", ui-monospace,
+			SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		margin: 0;
+		max-width: 48rem;
+		color: var(--color-text);
+	}
+
+	.mono-diagram__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.mono-diagram__svg--wide {
+		display: none;
+	}
+
+	.mono-stage,
+	.mono-title,
+	.mono-body,
+	.mono-muted {
+		font-family: var(--mono-font-sans);
+	}
+
+	.mono-mono {
+		font-family: var(--mono-font-mono);
+	}
+
+	.mono-stage {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.mono-title {
+		fill: var(--color-text);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.mono-body {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.mono-muted {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.mono-mono {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.mono-repo {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.mono-shell {
+		fill: color-mix(in oklab, var(--color-fill) 45%, var(--color-surface));
+		stroke: var(--color-brand);
+		stroke-width: 1.25;
+	}
+
+	.mono-app {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.mono-flow {
+		fill: none;
+		stroke: color-mix(in oklab, var(--color-brand) 70%, var(--color-border-strong));
+		stroke-width: 1.35;
+		stroke-linecap: round;
+	}
+
+	.mono-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--mono-font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.mono-diagram__svg--wide {
+			display: block;
+		}
+
+		.mono-diagram__svg--stack {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.mono-repo,
+		.mono-shell,
+		.mono-app {
+			stroke: CanvasText;
+			fill: Canvas;
+		}
+
+		.mono-flow {
+			stroke: CanvasText;
+		}
+
+		.mono-stage,
+		.mono-title,
+		.mono-body,
+		.mono-muted,
+		.mono-mono {
+			fill: CanvasText;
+		}
+	}
+</style>

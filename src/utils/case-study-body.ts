@@ -1,10 +1,21 @@
 import type { PortableTextBlock } from "emdash";
 
-export type DiagramKey = "napp-performance" | "napp-auth-architecture";
+export type DiagramKey =
+	| "napp-performance"
+	| "napp-auth-architecture"
+	| "uiview-performance"
+	| "monorepo-convergence";
 
 export type CaseStudySegment =
 	| { kind: "prose"; blocks: PortableTextBlock[] }
 	| { kind: "diagram"; id: DiagramKey };
+
+const DIAGRAM_KEYS = new Set<string>([
+	"napp-performance",
+	"napp-auth-architecture",
+	"uiview-performance",
+	"monorepo-convergence",
+]);
 
 function blockText(block: PortableTextBlock): string {
 	const children = (block as { children?: Array<{ text?: string }> }).children;
@@ -13,6 +24,15 @@ function blockText(block: PortableTextBlock): string {
 }
 
 function diagramFromText(text: string): DiagramKey | null {
+	if (text.includes("UiViewPerformanceDiagram") || text.includes("uiview-performance")) {
+		return "uiview-performance";
+	}
+	if (
+		text.includes("MonorepoConvergenceDiagram") ||
+		text.includes("monorepo-convergence")
+	) {
+		return "monorepo-convergence";
+	}
 	if (text.includes("NappPerformanceDiagram") || text.includes("napp-performance")) {
 		return "napp-performance";
 	}
@@ -20,6 +40,10 @@ function diagramFromText(text: string): DiagramKey | null {
 		return "napp-auth-architecture";
 	}
 	return null;
+}
+
+function isDiagramKey(value: string): value is DiagramKey {
+	return DIAGRAM_KEYS.has(value);
 }
 
 /** Split Portable Text so diagram placeholders become real SVG slots. */
@@ -50,8 +74,7 @@ export function splitCaseStudyBody(
 	flush();
 
 	for (const id of fallbackDiagramIds) {
-		if (id !== "napp-performance" && id !== "napp-auth-architecture") continue;
-		if (seen.has(id)) continue;
+		if (!isDiagramKey(id) || seen.has(id)) continue;
 		segments.push({ kind: "diagram", id });
 	}
 

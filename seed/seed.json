@@ -624,15 +624,15 @@
 					"sort_order": 1,
 					"is_case_study": true,
 					"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and affiliate identities.",
-					"headline_metric": "500+ MAU · 28s → 1.9s FCP (93%) · ~20% smaller bundle",
+					"headline_metric": "500+ MAU · SQL pagination & API optimizations · ~20% smaller bundle",
 					"metrics": [
 						{
 							"value": "500+",
-							"label": "Monthly active internal users (growing MoM)"
+							"label": "Monthly active internal users"
 						},
 						{
-							"value": "93%",
-							"label": "Faster First Contentful Paint (28s → 1.9s)"
+							"value": "SQL",
+							"label": "Pagination, query, and API optimizations"
 						},
 						{
 							"value": "~20%",
@@ -692,7 +692,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-5",
-									"text": " and growing month over month, I lead the platform's architecture and frontend modernization while acting as Product Owner—partnering directly with engineering, identity, and security stakeholders and delivering weekly progress briefings to Director- and Senior Director-level leadership."
+									"text": ", I lead the platform's architecture and frontend modernization while acting as Product Owner—partnering directly with engineering, identity, and security stakeholders and delivering weekly progress briefings to Director- and Senior Director-level leadership."
 								}
 							]
 						},
@@ -716,7 +716,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-9",
-									"text": "Problem 1: Eliminating a 28-Second Initial Load"
+									"text": "Problem 1: Speeding up a slow internal application"
 								}
 							]
 						},
@@ -728,20 +728,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-11",
-									"text": "When I took ownership of the frontend and data layer, NAPP suffered from severe latency spikes—peaking at a "
-								},
-								{
-									"_type": "span",
-									"_key": "napp-12",
-									"text": "28-second First Contentful Paint (FCP)",
-									"marks": [
-										"strong"
-									]
-								},
-								{
-									"_type": "span",
-									"_key": "napp-13",
-									"text": "—paired with oversized client bundles and noisy React re-render cycles. Because the platform lacked client-side telemetry, performance regressions were only discovered after users complained."
+									"text": "When I took ownership of the frontend and data layer, NAPP was slowed by unbounded data fetches, expensive queries, and API responses that carried more than each view needed. Oversized client bundles and noisy React re-render cycles made the experience heavier still. Because the platform lacked client-side telemetry, performance regressions were often discovered only after users complained."
 								}
 							]
 						},
@@ -774,6 +761,28 @@
 									"_type": "span",
 									"_key": "napp-18",
 									"text": "Replaced unbounded eager data fetches with indexed, server-side paginated MSSQL queries so initial views only transfer what the user actually needs."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-api",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-api-label",
+									"text": "API optimizations: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-api-text",
+									"text": "Tightened API responses so each view received the data it needed instead of over-fetching related records on first load."
 								}
 							],
 							"listItem": "bullet",
@@ -856,7 +865,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-30",
-									"text": " across the application so FCP, API latency, and client errors are measured continuously in production rather than guessed locally."
+									"text": " across the application so API latency, render timing, and client errors are measured continuously in production rather than guessed locally."
 								}
 							],
 							"listItem": "bullet",
@@ -882,20 +891,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-34",
-									"text": "First Contentful Paint dropped from "
-								},
-								{
-									"_type": "span",
-									"_key": "napp-35",
-									"text": "28s to 1.9s (a 93% reduction)",
-									"marks": [
-										"strong"
-									]
-								},
-								{
-									"_type": "span",
-									"_key": "napp-36",
-									"text": ", turning a frustrating multi-second wait into an immediate workflow."
+									"text": "Initial views got faster because queries were optimized, results were paginated on the server, and API payloads were reduced to what each screen actually needed."
 								}
 							]
 						},
@@ -907,7 +903,7 @@
 								{
 									"_type": "span",
 									"_key": "napp-38",
-									"text": "[Insert Sanitized SVG Diagram 2 here: NappPerformanceDiagram.astro]"
+									"text": "[Insert sanitized diagram: napp-performance]"
 								}
 							]
 						},
@@ -1862,11 +1858,15 @@
 					"featured": false,
 					"sort_order": 4,
 					"is_case_study": true,
-					"headline_metric": "6 → 1 monorepo (up to 50% less duplication) · 300+ MAU catalog · ~50% faster onboarding",
+					"headline_metric": "6 → 1 monorepo · UI View 93% faster FCP · 300+ MAU catalog",
 					"metrics": [
 						{
 							"value": "6 → 1",
 							"label": "Isolated repos consolidated into Turborepo (3 apps)"
+						},
+						{
+							"value": "93%",
+							"label": "Faster UI View First Contentful Paint (28s → 1.9s)"
 						},
 						{
 							"value": "Up to 50%",
@@ -1875,10 +1875,6 @@
 						{
 							"value": "300+",
 							"label": "Monthly active users on REST View API catalog"
-						},
-						{
-							"value": "~50%",
-							"label": "Faster new-engineer onboarding via Docs Portal"
 						}
 					],
 					"tech_stack": [
@@ -2038,13 +2034,25 @@
 						},
 						{
 							"_type": "block",
+							"_key": "devex-mono-diagram",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-mono-diagram-text",
+									"text": "[Insert sanitized diagram: monorepo-convergence]"
+								}
+							]
+						},
+						{
+							"_type": "block",
 							"_key": "devex-24",
 							"style": "h2",
 							"children": [
 								{
 									"_type": "span",
 									"_key": "devex-23",
-									"text": "REST View (300+ MAU, growing MoM)"
+									"text": "REST View (300+ MAU)"
 								}
 							]
 						},
@@ -2106,7 +2114,32 @@
 								{
 									"_type": "span",
 									"_key": "devex-33",
-									"text": " vulnerability scan reports."
+									"text": " vulnerability scan reports. First Contentful Paint on UI View dropped from "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-33b",
+									"text": "28s to 1.9s (a 93% reduction)",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-33c",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-uiview-diagram",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-uiview-diagram-text",
+									"text": "[Insert sanitized diagram: uiview-performance]"
 								}
 							]
 						},
@@ -2199,7 +2232,12 @@
 								}
 							]
 						}
-					]
+					],
+					"diagram_ids": [
+						"monorepo-convergence",
+						"uiview-performance"
+					],
+					"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and application identities."
 				}
 			}
 		]
