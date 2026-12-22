@@ -37,4 +37,8 @@ Do not cut over production until preview is approved.
 
 ## Contact / spam protection
 
-v4 used Cloudflare Turnstile on a **Netlify Forms** POST to `/__forms.html`. That path does not map cleanly to Workers + EmDash, so contact currently uses the portfolio **mailto** block. A Turnstile-backed Workers form (with email delivery) is a follow-up when CF secrets + a mail provider are wired.
+Homepage contact posts to `POST /api/contact`. The endpoint validates name, email, and message, stores the submission in D1 (`contact_submissions`), and emails Ryan when a mail path is configured.
+
+Turnstile renders when `PUBLIC_TURNSTILE_SITE_KEY` is set. Server verification runs when `TURNSTILE_SECRET_KEY` is also set as a Worker secret. See `.env.example`.
+
+Mail delivery uses the Cloudflare `EMAIL` `send_email` binding plus `CONTACT_FROM_EMAIL`, or `RESEND_API_KEY` plus `CONTACT_FROM_EMAIL`. Direct email and social links stay beside the form.
