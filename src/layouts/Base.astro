@@ -138,8 +138,9 @@ function isCurrent(url: string): boolean {
 			href="/rss.xml"
 		/>
 		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
-		<Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
-		<Font cssVariable="--font-serif" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-geist-serif" preload />
+		<Font cssVariable="--font-instrument-sans" preload />
+		<Font cssVariable="--font-geist-mono" />
 		<script is:inline>
 			// Apply an explicit theme choice immediately to prevent flash.
 			// With no cookie, color-scheme: light dark follows the OS.
@@ -458,35 +459,47 @@ function isCurrent(url: string): boolean {
 
 				h1,
 				h2,
-				h3,
-				h4,
-				h5,
-				h6 {
+				h3 {
 					font-family: var(--font-heading);
-					font-weight: var(--font-weight-heading);
-					line-height: var(--leading-snug);
-					letter-spacing: var(--tracking-tight);
+					font-weight: 400;
+					font-style: normal;
+					font-synthesis: none;
+					line-height: var(--text-section--line-height);
+					letter-spacing: var(--text-section--letter-spacing);
 					text-wrap: balance;
 					overflow-wrap: break-word;
 				}
 
 				h1 {
-					font-size: var(--font-size-4xl);
-					font-weight: var(--font-weight-display);
-					line-height: var(--leading-tight);
-					letter-spacing: var(--tracking-display);
+					font-size: var(--text-page-title);
+					line-height: var(--text-page-title--line-height);
+					letter-spacing: var(--text-page-title--letter-spacing);
 				}
 
 				h2 {
-					font-size: var(--font-size-2xl);
+					font-size: var(--text-section);
 				}
 
 				h3 {
-					font-size: var(--font-size-xl);
+					font-size: var(--text-card-title);
+					line-height: var(--text-card-title--line-height);
+					letter-spacing: var(--text-card-title--letter-spacing);
+				}
+
+				h4,
+				h5,
+				h6 {
+					font-family: var(--font-body);
+					font-weight: 600;
+					font-style: normal;
+					line-height: 1.4;
+					letter-spacing: 0;
+					text-wrap: balance;
+					overflow-wrap: break-word;
 				}
 
 				h4 {
-					font-size: var(--font-size-lg);
+					font-size: 1.0625rem;
 				}
 
 				p {
@@ -526,12 +539,12 @@ function isCurrent(url: string): boolean {
 				/* Mono uppercase micro-label */
 				.label {
 					font-family: var(--font-label);
-					font-size: var(--font-size-label);
-					font-weight: 400;
+					font-size: var(--text-caption);
+					font-weight: 500;
 					font-variant-numeric: tabular-nums;
-					line-height: 1.4;
-					letter-spacing: var(--tracking-label);
-					text-transform: uppercase;
+					line-height: var(--text-caption--line-height);
+					letter-spacing: 0;
+					text-transform: none;
 					color: var(--color-muted);
 				}
 
@@ -741,10 +754,12 @@ function isCurrent(url: string): boolean {
 			.site-brand {
 				min-width: 0;
 				font-family: var(--font-heading);
-				font-size: var(--font-size-lg);
-				font-weight: var(--font-weight-wordmark);
+				font-size: 1.25rem;
+				font-weight: 400;
+				font-style: normal;
+				font-synthesis: none;
 				line-height: var(--leading-snug);
-				letter-spacing: var(--tracking-tight);
+				letter-spacing: -0.015em;
 				color: var(--color-text);
 				text-decoration: none;
 				overflow-wrap: anywhere;
@@ -768,7 +783,7 @@ function isCurrent(url: string): boolean {
 				display: inline-block;
 				padding-block: 0.25rem;
 				overflow-wrap: anywhere;
-				font-size: 0.9375rem;
+				font-size: var(--text-ui);
 				font-weight: 500;
 				color: var(--color-text);
 				text-decoration: none;
@@ -808,8 +823,12 @@ function isCurrent(url: string): boolean {
 
 			.site-footer__name {
 				font-family: var(--font-heading);
-				font-size: var(--font-size-lg);
+				font-size: 1.25rem;
+				font-weight: 400;
+				font-style: normal;
+				font-synthesis: none;
 				line-height: var(--leading-snug);
+				letter-spacing: -0.015em;
 			}
 
 			.site-footer__tagline {

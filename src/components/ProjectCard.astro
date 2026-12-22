@@ -149,7 +149,12 @@ const imageSizes =
 	}
 
 	.card__title {
-		font-size: var(--font-size-xl);
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
 		overflow-wrap: anywhere;
 		text-decoration-line: underline;
 		text-decoration-thickness: 1px;
@@ -178,9 +183,9 @@ const imageSizes =
 	}
 
 	.card__year {
-		font-family: var(--font-label);
-		font-size: var(--font-size-label);
-		letter-spacing: var(--tracking-label);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		letter-spacing: 0;
 		font-variant-numeric: tabular-nums;
 	}
 
