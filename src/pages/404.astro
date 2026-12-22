@@ -8,7 +8,6 @@ import Base from "../layouts/Base.astro";
 	robots="noindex, nofollow"
 >
 	<div class="frame not-found">
-		<p class="label">Error 404</p>
 		<h1 class="not-found__title">Page not found</h1>
 		<div class="not-found__body">
 			<p class="not-found__text">
@@ -59,10 +58,12 @@ import Base from "../layouts/Base.astro";
 	}
 
 	.not-found__title {
-		margin-block-start: var(--spacing-md);
-		font-size: var(--font-size-title);
-		line-height: var(--leading-none);
-		letter-spacing: var(--tracking-display);
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
 		overflow-wrap: anywhere;
 	}
 

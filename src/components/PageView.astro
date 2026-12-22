@@ -78,10 +78,12 @@ const blocksFirst = startsWithHeading(layout);
 	}
 
 	.page__title {
-		font-size: var(--font-size-title);
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-none);
-		letter-spacing: var(--tracking-display);
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
 		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
@@ -98,10 +100,10 @@ const blocksFirst = startsWithHeading(layout);
 	.page .page__body > :global(p:first-child:not(.page__empty)) {
 		max-width: none;
 		color: var(--color-text);
-		font-size: var(--font-size-2xl);
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-tight);
+		font-size: var(--text-lead);
+		font-weight: 400;
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
 	}
 
 	.page .page__body > :global(p:first-child + :is(p, ul, ol)) {
@@ -125,8 +127,8 @@ const blocksFirst = startsWithHeading(layout);
 	@media (min-width: 1024px) {
 		.page .page__body > :global(p:first-child:not(.page__empty)) {
 			grid-column: 1 / 11;
-			font-size: var(--font-size-3xl);
-			line-height: 1.1;
+			font-size: var(--text-lead);
+			line-height: var(--text-lead--line-height);
 		}
 	}
 </style>

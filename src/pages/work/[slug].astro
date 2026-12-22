@@ -248,7 +248,7 @@ const halfSizes = "(min-width: 1680px) 1200px, (min-width: 768px) 72vw, 150vw";
 	{
 		nextProject && (
 			<section class="case-next frame" aria-labelledby="case-next-heading">
-				<h2 class="label case-next__heading" id="case-next-heading">
+				<h2 class="case-next__heading" id="case-next-heading">
 					Next project
 				</h2>
 				<div class="case-next__body media-group">
@@ -311,8 +311,12 @@ const halfSizes = "(min-width: 1680px) 1200px, (min-width: 768px) 72vw, 150vw";
 
 	.case-title {
 		margin-block-start: var(--spacing-lg);
-		font-size: var(--font-size-title);
-		line-height: var(--leading-none);
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
 		overflow-wrap: anywhere;
 	}
 
@@ -325,9 +329,9 @@ const halfSizes = "(min-width: 1680px) 1200px, (min-width: 768px) 72vw, 150vw";
 
 	.case-lead {
 		max-width: 34ch;
-		font-size: var(--font-size-2xl);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-tight);
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
 		color: var(--color-text);
 		white-space: pre-line;
 	}
@@ -353,6 +357,7 @@ const halfSizes = "(min-width: 1680px) 1200px, (min-width: 768px) 72vw, 150vw";
 	}
 
 	.case-meta__year {
+		font-family: var(--font-mono);
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -457,14 +462,23 @@ const halfSizes = "(min-width: 1680px) 1200px, (min-width: 768px) 72vw, 150vw";
 	.case-next__heading {
 		padding-block-start: var(--spacing-md);
 		border-block-start: 1px solid var(--color-border);
+		font-size: var(--text-section);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-section--line-height);
+		letter-spacing: var(--text-section--letter-spacing);
 	}
 
 	.case-next__link {
 		display: block;
-		font-size: var(--font-size-4xl);
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-display);
+		font-family: var(--font-heading);
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
 		color: var(--color-text);
 		text-decoration-line: none;
 		overflow-wrap: anywhere;

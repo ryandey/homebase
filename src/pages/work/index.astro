@@ -275,8 +275,12 @@ const previewSizes = "(min-width: 1680px) 384px, 25vw";
 		display: flex;
 		align-items: flex-start;
 		gap: 0.1em;
-		font-size: var(--font-size-title);
-		line-height: var(--leading-none);
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
 		overflow-wrap: anywhere;
 	}
 
@@ -287,8 +291,9 @@ const previewSizes = "(min-width: 1680px) 384px, 25vw";
 	.work-intro {
 		max-width: 34ch;
 		margin-block-start: var(--spacing-lg);
-		font-size: var(--font-size-lg);
-		line-height: var(--leading-snug);
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
 		color: var(--color-text-secondary);
 	}
 
@@ -378,9 +383,12 @@ const previewSizes = "(min-width: 1680px) 384px, 25vw";
 		grid-area: name;
 		align-self: last baseline;
 		min-width: 0;
-		font-size: var(--font-size-lg);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-tight);
+		font-size: max(1.25rem, var(--text-card-title));
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
 		text-wrap: pretty;
 		overflow-wrap: anywhere;
 	}
@@ -475,7 +483,7 @@ const previewSizes = "(min-width: 1680px) 384px, 25vw";
 		}
 
 		.work-row__name {
-			font-size: var(--font-size-xl);
+			font-size: var(--text-card-title);
 		}
 	}
 

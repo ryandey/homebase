@@ -67,10 +67,12 @@ const isHero = index === 0;
 
 	.intro__statement {
 		max-width: 16ch;
-		font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem);
-		font-weight: var(--font-weight-display);
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
+		font-size: var(--text-display);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-display--line-height);
+		letter-spacing: var(--text-display--letter-spacing);
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 		text-wrap: balance;
@@ -79,8 +81,9 @@ const isHero = index === 0;
 	.intro__support {
 		max-width: 36ch;
 		color: var(--color-text-secondary);
-		font-size: var(--font-size-md);
-		line-height: var(--leading-normal);
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
 		text-wrap: pretty;
 	}
 
