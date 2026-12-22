@@ -172,24 +172,39 @@ const description =
 			</div>
 			<ol class="timeline">
 				<li>
-					<p class="timeline__role">
-						<strong>Florida Blue</strong> — Software Engineer, Cybersecurity
-						(Lead Developer & Acting Product Owner)
-					</p>
 					<p class="timeline__dates">2023 – Present</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							Software Engineer, Cybersecurity
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>Florida Blue
+							</span>
+						</p>
+						<p class="timeline__meta">Lead Developer & Acting Product Owner</p>
+					</div>
 				</li>
 				<li>
-					<p class="timeline__role">
-						<strong>Radiata Web LLC</strong> — Founder & Freelance Web Developer
-						(Part-Time)
-					</p>
 					<p class="timeline__dates">2021 – Present</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							Founder & Freelance Web Developer
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>Radiata Web LLC
+							</span>
+						</p>
+						<p class="timeline__meta">Part-Time</p>
+					</div>
 				</li>
 				<li>
-					<p class="timeline__role">
-						<strong>University of North Florida</strong> — IT System Analyst
-					</p>
 					<p class="timeline__dates">2021 – 2023</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							IT System Analyst
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>University of North Florida
+							</span>
+						</p>
+					</div>
 				</li>
 			</ol>
 		</div>
@@ -483,13 +498,15 @@ const description =
 	.timeline {
 		margin-block-start: 2.25rem;
 		list-style: none;
-		max-width: 65ch;
+		max-width: 48rem;
 	}
 
 	.timeline li {
 		display: grid;
-		gap: 0.25rem;
-		padding-block: 0.9rem;
+		grid-template-columns: minmax(7.25rem, 8.5rem) minmax(0, 1fr);
+		gap: 0.35rem 1.25rem;
+		align-items: baseline;
+		padding-block: 1.15rem;
 		border-block-start: 1px solid var(--color-border);
 	}
 
@@ -497,18 +514,39 @@ const description =
 		border-block-end: 1px solid var(--color-border);
 	}
 
+	.timeline__dates {
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
+	}
+
 	.timeline__role {
 		font-size: var(--text-body);
+		font-weight: 500;
 		line-height: var(--text-body--line-height);
+		color: var(--color-text);
 	}
 
-	.timeline__role strong {
-		font-weight: 600;
+	.timeline__org {
+		font-weight: 400;
+		color: var(--color-text-secondary);
 	}
 
-	.timeline__dates {
+	@media (max-width: 639px) {
+		.timeline__dot {
+			display: none;
+		}
+
+		.timeline__org {
+			display: block;
+		}
+	}
+
+	.timeline__meta {
+		margin-block-start: 0.15rem;
 		font-size: var(--text-ui);
-		font-variant-numeric: tabular-nums;
+		line-height: var(--text-ui--line-height);
 		color: var(--color-muted);
 	}
 
@@ -639,9 +677,8 @@ const description =
 		}
 
 		.timeline li {
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: baseline;
-			gap: 1rem;
+			grid-template-columns: 8.75rem minmax(0, 1fr);
+			gap: 0.35rem 1.75rem;
 		}
 	}
 </style>
