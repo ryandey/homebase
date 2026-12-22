@@ -8,7 +8,7 @@
 	},
 	"settings": {
 		"title": "Ryan Dey",
-		"tagline": "Full-stack software engineer specializing in accessible, well-crafted interfaces.",
+		"tagline": "Senior full-stack and frontend engineer building fast, secure web platforms. Based in Richardson, TX.",
 		"seo": {
 			"titleSeparator": "|"
 		},
@@ -502,18 +502,18 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Work",
-					"url": "/work"
+					"label": "Projects",
+					"url": "/projects"
 				},
 				{
 					"type": "custom",
 					"label": "About",
-					"url": "/about"
+					"url": "/#about"
 				},
 				{
 					"type": "custom",
 					"label": "Contact",
-					"url": "/contact"
+					"url": "/#contact"
 				}
 			]
 		},
@@ -524,7 +524,7 @@
 				{
 					"type": "custom",
 					"label": "Contact",
-					"url": "/contact"
+					"url": "/#contact"
 				}
 			]
 		}
@@ -557,8 +557,8 @@
 							"_key": "contact",
 							"heading": "Let's get in touch",
 							"label": "Contact",
-							"intro": "Open to interesting engineering work — especially at the intersection of product, AI, and thoughtful UI.",
-							"email": "hello@ryanpdey.com",
+							"intro": "Engineering conversations and select small-business web builds through Radiata Web.",
+							"email": "ryandeyp@gmail.com",
 							"email_label": "Email",
 							"details": []
 						}
@@ -599,7 +599,7 @@
 							"heading": "Let's get in touch",
 							"label": "Contact",
 							"intro": "Email is the best way to reach me.",
-							"email": "hello@ryanpdey.com",
+							"email": "ryandeyp@gmail.com",
 							"email_label": "Email",
 							"details": []
 						}

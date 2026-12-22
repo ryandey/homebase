@@ -1,0 +1,192 @@
+---
+import { stackPreview } from "../utils/projects";
+
+interface Props {
+	title: string;
+	href: string;
+	summary: string;
+	organization: string;
+	timeframe: string;
+	headlineMetric: string;
+	techStack?: string[];
+	featured?: boolean;
+	headingLevel?: 2 | 3;
+	edit?: {
+		title?: Record<string, unknown>;
+		summary?: Record<string, unknown>;
+	};
+}
+
+const {
+	title,
+	href,
+	summary,
+	organization,
+	timeframe,
+	headlineMetric,
+	techStack = [],
+	featured = false,
+	headingLevel = 3,
+	edit,
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as const;
+const tags = stackPreview(techStack);
+---
+
+<article class:list={["project-card", featured && "project-card--featured"]}>
+	<div class="project-card__copy">
+		<div class="project-card__head">
+			<Heading class="project-card__title">
+				<a href={href} {...edit?.title}>{title}</a>
+			</Heading>
+			<p class="project-card__scope">
+				{organization} · {timeframe}
+			</p>
+		</div>
+		<p class="project-card__summary" {...edit?.summary}>{summary}</p>
+		<p class="project-card__metric">{headlineMetric}</p>
+		{
+			tags.length > 0 && (
+				<ul class="project-card__stack">
+					{tags.map((tag) => (
+						<li>{tag}</li>
+					))}
+				</ul>
+			)
+		}
+		<p class="project-card__action">
+			<a href={href} class="arrow-link">
+				Read case study
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 12h16M13 5l7 7-7 7"></path>
+				</svg>
+			</a>
+		</p>
+	</div>
+	{
+		featured && (
+			<div class="project-card__aside">
+				<slot />
+			</div>
+		)
+	}
+</article>
+
+<style>
+	.project-card {
+		display: grid;
+		gap: var(--spacing-lg);
+		min-width: 0;
+		padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.project-card--featured {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.project-card__head {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.project-card__title {
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
+	}
+
+	.project-card__title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.project-card__title a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.project-card__scope {
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.project-card__summary {
+		margin-block-start: var(--spacing-md);
+		max-width: 62ch;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.project-card__metric {
+		margin-block-start: var(--spacing-md);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		line-height: var(--text-ui--line-height);
+		color: var(--color-text);
+	}
+
+	.project-card__stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.5rem;
+		margin-block-start: var(--spacing-md);
+		list-style: none;
+	}
+
+	.project-card__stack li {
+		padding: 0.2rem 0.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.project-card__action {
+		margin-block-start: var(--spacing-lg);
+		font-size: var(--text-ui);
+	}
+
+	.project-card__aside {
+		min-width: 0;
+		align-self: center;
+	}
+
+	.project-card__aside :global(.napp-diagram) {
+		margin: 0;
+	}
+
+	.project-card__aside :global(.napp-diagram__caption) {
+		display: none;
+	}
+
+	@media (min-width: 900px) {
+		.project-card--featured {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			align-items: center;
+			gap: var(--spacing-xl);
+		}
+	}
+</style>

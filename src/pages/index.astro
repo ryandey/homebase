@@ -1,153 +1,523 @@
 ---
-import {
-	getEditMeta,
-	getEmDashEntry,
-	getSeoMeta,
-	getSiteSettings,
-} from "emdash";
-import { PortableText } from "emdash/ui";
-import type { PageLayoutBlock } from "../../emdash-env";
+import { getSiteSettings } from "emdash";
 import Base from "../layouts/Base.astro";
-import EditorNote from "../components/EditorNote.astro";
-import PageBlocks from "../components/PageBlocks.astro";
-import { layoutDescription, startsWithHeading } from "../utils/page";
-import { getSelectedWork } from "../utils/selected-work";
+import NappAuthDiagram from "../components/diagrams/NappAuthDiagram.astro";
+import ProjectSummaryCard from "../components/ProjectSummaryCard.astro";
+import {
+	CONTACT_EMAIL,
+	GITHUB_URL,
+	LINKEDIN_URL,
+	SITE_NAME,
+} from "../utils/site";
+import { getFeaturedProjects, getSortedProjects, projectHref } from "../utils/projects";
 
-const [settings, homeResult, projectsResult] = await Promise.all([
+const [settings, projectsResult] = await Promise.all([
 	getSiteSettings(),
-	getEmDashEntry("pages", "home"),
-	getSelectedWork(),
+	getSortedProjects(),
 ]);
-if (homeResult.error) throw homeResult.error;
 if (projectsResult.error) throw projectsResult.error;
-const home = homeResult.entry;
-if (Astro.cache?.enabled) {
-	Astro.cache.set(homeResult.cacheHint);
-	Astro.cache.set(projectsResult.cacheHint);
-}
+if (Astro.cache?.enabled) Astro.cache.set(projectsResult.cacheHint);
 
-const projects = projectsResult.entries;
-const siteTitle = settings?.title || "Ryan Dey";
-
-const siteUrl = Astro.site?.origin ?? Astro.url.origin;
-const homeDescription =
-	(home ? layoutDescription(home.data.layout) : null) ??
-	settings?.tagline ??
-	"Ryan Dey is a full-stack software engineer specializing in accessible, well-crafted interfaces.";
-const seo = home
-	? getSeoMeta(home, {
-			siteUrl,
-			path: "/",
-			defaultTitle: siteTitle,
-			defaultDescription: homeDescription,
-		})
-	: null;
-
-const years = projects
-	.flatMap((project) => project.data.year?.match(/\b\d{4}\b/g) ?? [])
-	.map(Number);
-let yearRange: string | null = null;
-if (years.length > 0) {
-	const first = Math.min(...years);
-	const last = Math.max(...years);
-	yearRange = first === last ? String(first) : `${first}–${last}`;
-}
-
-const clients = [
-	...new Set(
-		projects
-			.map((project) => project.data.client?.trim())
-			.filter((client): client is string => Boolean(client)),
-	),
-];
-
-// Without a published Home page, as on a site set up without the sample
-// content, or with an empty one, the page shows the tagline, the selected
-// work and its clients.
-const defaultLayout: PageLayoutBlock[] = [
-	{
-		_type: "portfolio_statement",
-		_version: 1,
-		_key: "statement",
-		label: yearRange ? `Selected work ${yearRange}` : null,
-		text: settings?.tagline || siteTitle,
-	},
-	{
-		_type: "portfolio_selected_work",
-		_version: 1,
-		_key: "selected-work",
-		heading: "Selected work",
-	},
-];
-if (clients.length >= 2) {
-	defaultLayout.push({
-		_type: "portfolio_clients",
-		_version: 1,
-		_key: "clients",
-		heading: "Clients",
-		clients: clients.map((name) => ({ name })),
-	});
-}
-
-const layout = home?.data.layout?.length ? home.data.layout : defaultLayout;
-const content = home?.data.content;
-// In edit mode an empty body carries edit metadata; render it so the
-// inline editor has somewhere to start.
-const showContent = Boolean(
-	content && (content.length > 0 || getEditMeta(content)),
-);
+const featured = getFeaturedProjects(projectsResult.entries, 3);
+const flagship = featured[0];
+const paired = featured.slice(1);
+const siteTitle = settings?.title || SITE_NAME;
+const description =
+	"I’m Ryan Dey, a senior full-stack and frontend engineer at Florida Blue leading internal cybersecurity web platforms, design systems, and human-in-the-loop developer tooling. Based in Richardson, TX.";
 ---
 
 <Base
-	title={seo?.title ?? siteTitle}
-	pageTitle={seo?.ogTitle ?? "Ryan Dey | Software Engineer Portfolio"}
-	description={seo?.description ?? homeDescription}
-	image={seo?.ogImage}
-	canonical={seo?.canonical ?? new URL("/", siteUrl).href}
-	robots={seo?.robots}
-	content={home
-		? { collection: "pages", id: home.data.id, slug: home.id }
-		: undefined}
+	title={siteTitle}
+	pageTitle="Ryan Dey | Software Engineer Portfolio"
+	description={description}
+	canonical={new URL("/", Astro.site?.origin ?? Astro.url.origin).href}
 >
-	{
-		layout === defaultLayout && (
-			<EditorNote
-				href={home
-					? `/_emdash/admin/content/pages/${home.data.id}`
-					: "/_emdash/admin/content/pages"}
-				action={home ? "Edit the home page" : "Go to Pages"}
-			>
-				{home
-					? "The home page’s Layout is empty, so the default sections show. Add blocks to its Layout to replace them."
-					: "These are the default home page sections. To change them, create or publish a page with the slug “home” in Pages and add blocks to its Layout."}
-			</EditorNote>
-		)
-	}
-	{/* The statement and contact blocks render the h1 when they come first */}
-	{!startsWithHeading(layout) && <h1 class="sr-only">{siteTitle}</h1>}
-	<div class="home-layout" {...home?.edit.layout}>
-		<PageBlocks value={layout} />
-	</div>
-	{
-		showContent && (
-			<div class="frame prose prose-hang home-body" {...home?.edit.content}>
-				<PortableText value={content} />
+	<section class="hero atmosphere-dots">
+		<div class="frame hero__inner">
+			<h1 class="hero__title">
+				I build fast, secure web platforms and modern frontend architectures.
+			</h1>
+			<p class="hero__lead">
+				I’m Ryan Dey, a senior full-stack and frontend engineer at Florida Blue
+				leading internal cybersecurity web platforms, design systems, and
+				human-in-the-loop developer tooling. Based in Richardson, TX.
+			</p>
+			<div class="hero__actions">
+				<a class="btn" href="#work">View selected work</a>
+				<a class="btn btn--ghost" href="#contact">Get in touch</a>
+				<a class="hero__social" href={GITHUB_URL} rel="me noreferrer">GitHub</a>
+				<a class="hero__social" href={LINKEDIN_URL} rel="me noreferrer">LinkedIn</a>
 			</div>
-		)
-	}
+		</div>
+	</section>
+
+	<section class="section section-band" id="work" aria-labelledby="work-heading">
+		<div class="frame">
+			<div class="section__head">
+				<h2 id="work-heading">Selected work</h2>
+				<a href="/projects" class="arrow-link section__more">
+					View all projects
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M4 12h16M13 5l7 7-7 7"></path>
+					</svg>
+				</a>
+			</div>
+			{
+				featured.length > 0 ? (
+					<div class="work-grid">
+						{flagship && (
+							<ProjectSummaryCard
+								title={flagship.data.title}
+								href={projectHref(flagship)}
+								summary={flagship.data.summary}
+								organization={flagship.data.organization}
+								timeframe={flagship.data.timeframe}
+								headlineMetric={flagship.data.headline_metric}
+								techStack={flagship.data.tech_stack}
+								featured
+								headingLevel={3}
+								edit={flagship.edit}
+							>
+								<NappAuthDiagram idPrefix="home-napp-auth" />
+							</ProjectSummaryCard>
+						)}
+						<div class="work-grid__pair">
+							{paired.map((project) => (
+								<ProjectSummaryCard
+									title={project.data.title}
+									href={projectHref(project)}
+									summary={project.data.summary}
+									organization={project.data.organization}
+									timeframe={project.data.timeframe}
+									headlineMetric={project.data.headline_metric}
+									techStack={project.data.tech_stack}
+									headingLevel={3}
+									edit={project.edit}
+								/>
+							))}
+						</div>
+					</div>
+				) : (
+					<p class="section__empty">Featured case studies will appear here.</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="focus-heading">
+		<div class="frame">
+			<h2 id="focus-heading">What I focus on</h2>
+			<div class="focus-grid">
+				<article>
+					<h3>Frontend Performance & Architecture</h3>
+					<p>
+						Turning slow legacy web apps into fast, predictable TypeScript
+						codebases. From cutting First Contentful Paint by 93% and shrinking
+						bundles by ~20% to unifying six repos into a shared Turborepo design
+						system.
+					</p>
+				</article>
+				<article>
+					<h3>Security-First Full-Stack Systems</h3>
+					<p>
+						Designing multi-tenant data models, centralized RBAC, and federated
+						authentication flows (Azure Entra ID, enterprise IdP gateways) with
+						OWASP Top 10 controls and Datadog RUM observability built in from day
+						one.
+					</p>
+				</article>
+				<article>
+					<h3>Developer Experience & Agentic Tooling</h3>
+					<p>
+						Building practical human-in-the-loop engineering workflows with
+						Claude Code, automated validation pipelines, internal API/UI
+						catalogs, and documentation portals that cut onboarding time in half.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-band" id="about" aria-labelledby="about-heading">
+		<div class="frame about">
+			<h2 id="about-heading">About</h2>
+			<div class="about__prose">
+				<p>
+					I’m a Software Engineer in Cybersecurity at Florida Blue, where I
+					serve as Lead Developer and Acting Product Owner for internal web
+					platforms used across a 12,000+ employee organization. My day-to-day
+					sits at the intersection of frontend craft, backend data architecture,
+					and security—taking complex enterprise workflows and making them
+					genuinely fast and intuitive to use.
+				</p>
+				<p>
+					Outside of enterprise engineering, I run Radiata Web LLC, a part-time
+					freelance practice where I’ve built fast, accessible sites for 10+
+					small businesses on Cloudflare Workers and modern TypeScript stacks. I
+					hold a B.S. in Information Systems from the University of North
+					Florida and am currently completing my CompTIA Security+ (SY0-701)
+					certification.
+				</p>
+			</div>
+			<ol class="timeline">
+				<li>
+					<p class="timeline__role">
+						<strong>Florida Blue</strong> — Software Engineer, Cybersecurity
+						(Lead Developer & Acting Product Owner)
+					</p>
+					<p class="timeline__dates">2023 – Present</p>
+				</li>
+				<li>
+					<p class="timeline__role">
+						<strong>Radiata Web LLC</strong> — Founder & Freelance Web Developer
+						(Part-Time)
+					</p>
+					<p class="timeline__dates">2021 – Present</p>
+				</li>
+				<li>
+					<p class="timeline__role">
+						<strong>University of North Florida</strong> — IT System Analyst
+					</p>
+					<p class="timeline__dates">2021 – 2023</p>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="section" id="contact" aria-labelledby="contact-heading">
+		<div class="frame contact-home">
+			<div class="contact-home__copy">
+				<h2 id="contact-heading">Get in touch</h2>
+				<p class="contact-home__lead">
+					Engineering conversations and select small-business web builds through
+					Radiata Web.
+				</p>
+				<p class="contact-home__email">
+					<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+					<button type="button" class="copy-email" data-copy-email={CONTACT_EMAIL}>
+						Copy email
+					</button>
+				</p>
+				<ul class="contact-home__social">
+					<li><a href={GITHUB_URL} rel="me noreferrer">GitHub</a></li>
+					<li><a href={LINKEDIN_URL} rel="me noreferrer">LinkedIn</a></li>
+				</ul>
+				<p class="contact-home__location">Richardson, TX</p>
+			</div>
+			<form class="contact-form" method="post" action="#contact" novalidate>
+				<div class="contact-form__field">
+					<label for="contact-name">Name</label>
+					<input id="contact-name" name="name" type="text" autocomplete="name" />
+				</div>
+				<div class="contact-form__field">
+					<label for="contact-email">Email</label>
+					<input
+						id="contact-email"
+						name="email"
+						type="email"
+						autocomplete="email"
+					/>
+				</div>
+				<div class="contact-form__field">
+					<label for="contact-message">Message</label>
+					<textarea id="contact-message" name="message" rows="5"></textarea>
+				</div>
+				<button class="btn" type="submit" disabled>Send message</button>
+			</form>
+		</div>
+	</section>
 </Base>
 
+<script>
+	const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+	copyButton?.addEventListener("click", async () => {
+		const email = copyButton.dataset.copyEmail;
+		if (!email) return;
+		try {
+			await navigator.clipboard.writeText(email);
+			copyButton.textContent = "Copied";
+			window.setTimeout(() => {
+				copyButton.textContent = "Copy email";
+			}, 1600);
+		} catch {
+			copyButton.textContent = "Copy failed";
+		}
+	});
+</script>
+
 <style>
-	/*
-	  Home rhythm from abutting full-width bands / atmosphere (no HRs).
-	  Spacing lives in each section’s padding-block.
-	*/
-	.home-layout > :global(*) {
-		margin-block-start: 0;
+	.hero {
+		padding-block: clamp(4rem, 3rem + 6vw, 6.5rem) clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
 	}
 
-	.home-body {
-		--prose-media-column: 1 / -1;
-		margin-block-start: 0;
+	.hero__inner {
+		max-width: 48rem;
+	}
+
+	.hero__title {
+		font-size: var(--text-display);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-display--line-height);
+		letter-spacing: var(--text-display--letter-spacing);
+	}
+
+	.hero__lead {
+		margin-block-start: 1.25rem;
+		max-width: 60ch;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
+		color: var(--color-text-secondary);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-block-start: 2rem;
+	}
+
+	.hero__social {
+		font-size: var(--text-ui);
+		font-weight: 500;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.hero__social:is(:hover, :focus-visible) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.section {
+		padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+	}
+
+	.section h2 {
+		font-size: var(--text-section);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-section--line-height);
+		letter-spacing: var(--text-section--letter-spacing);
+	}
+
+	.section__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		margin-block-end: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.section__more {
+		font-size: var(--text-ui);
+	}
+
+	.section__empty {
+		color: var(--color-text-secondary);
+	}
+
+	.work-grid {
+		display: grid;
+		gap: var(--spacing-lg);
+	}
+
+	.work-grid__pair {
+		display: grid;
+		gap: var(--spacing-lg);
+	}
+
+	.focus-grid {
+		display: grid;
+		gap: var(--spacing-xl);
+		margin-block-start: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.focus-grid h3 {
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
+	}
+
+	.focus-grid p {
+		margin-block-start: 0.75rem;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.about h2 {
+		margin-block-end: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.about__prose {
+		max-width: 65ch;
+		display: grid;
+		gap: 1.125rem;
+		font-size: var(--text-prose);
+		line-height: var(--text-prose--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.timeline {
+		margin-block-start: 2.25rem;
+		list-style: none;
+		max-width: 65ch;
+	}
+
+	.timeline li {
+		display: grid;
+		gap: 0.25rem;
+		padding-block: 0.9rem;
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.timeline li:last-child {
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.timeline__role {
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+	}
+
+	.timeline__role strong {
+		font-weight: 600;
+	}
+
+	.timeline__dates {
+		font-size: var(--text-ui);
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
+	}
+
+	.contact-home {
+		display: grid;
+		gap: 2.5rem;
+	}
+
+	.contact-home__lead {
+		margin-block-start: 1rem;
+		max-width: 55ch;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.contact-home__email {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-block-start: 1.5rem;
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-home__email a {
+		color: var(--color-text);
+	}
+
+	.copy-email {
+		padding: 0.35rem 0.7rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: transparent;
+		font-size: var(--text-ui);
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.contact-home__social {
+		display: flex;
+		gap: 1rem;
+		margin-block-start: 1rem;
+		list-style: none;
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-home__social a {
+		text-decoration: none;
+	}
+
+	.contact-home__social a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+
+	.contact-home__location {
+		margin-block-start: 1rem;
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-muted);
+	}
+
+	.contact-form {
+		display: grid;
+		gap: 1rem;
+		max-width: 32rem;
+	}
+
+	.contact-form__field {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.contact-form label {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-form input,
+	.contact-form textarea {
+		width: 100%;
+		padding: 0.7rem 0.8rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font: inherit;
+		font-size: var(--text-body);
+	}
+
+	.contact-form .btn:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+		box-shadow: none;
+		translate: none;
+	}
+
+	@media (min-width: 768px) {
+		.work-grid__pair,
+		.focus-grid,
+		.contact-home {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.focus-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.timeline li {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: baseline;
+			gap: 1rem;
+		}
 	}
 </style>

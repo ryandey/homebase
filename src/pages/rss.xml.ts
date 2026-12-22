@@ -4,7 +4,7 @@ import { getEmDashCollection, getSiteSettings } from "emdash";
 export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site ?? url.origin;
 	const settings = await getSiteSettings();
-	const siteTitle = settings?.title || "Studio";
+	const siteTitle = settings?.title || "Ryan Dey";
 	const siteDescription = settings?.tagline || siteTitle;
 
 	const { entries: projects } = await getEmDashCollection("projects", {
@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 			if (!project.data.publishedAt) return null;
 			const pubDate = project.data.publishedAt.toUTCString();
 
-			const projectUrl = new URL(`/work/${project.id}`, siteUrl).href;
+			const projectUrl = new URL(`/projects/${project.data.slug || project.id}`, siteUrl).href;
 			const title = escapeXml(project.data.title || "Untitled");
 			const description = escapeXml(project.data.summary || "");
 
