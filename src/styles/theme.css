@@ -109,11 +109,17 @@
 
 /* Framed page shell (prior md:border-x rhythm) */
 .site-frame {
+	display: flex;
+	flex-direction: column;
 	width: 100%;
 	max-width: var(--frame-width);
 	margin-inline: auto;
 	border-inline: 1px solid var(--color-border);
-	min-height: 100%;
+	min-height: 100vh;
+}
+
+.site-frame > main {
+	flex: 1;
 }
 
 @media (max-width: 767px) {
@@ -214,7 +220,7 @@ h1,
 h2,
 h3,
 .site-brand,
-.site-footer__name,
+.site-brand__wordmark,
 .stat {
 	font-family: var(--font-heading);
 	font-weight: 400;
@@ -231,7 +237,7 @@ h6 {
 }
 
 .site-brand,
-.site-footer__name {
+.site-brand__wordmark {
 	font-size: max(1.25rem, 1em);
 	letter-spacing: -0.015em;
 }
