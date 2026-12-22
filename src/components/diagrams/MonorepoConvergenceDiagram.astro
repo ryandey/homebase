@@ -69,30 +69,30 @@ const apps = [
 					</text>
 					<path
 						class="mono-flow mono-flow--planned"
-						d={`M452 ${app.y + 35} C 492 ${app.y + 35}, 508 230, 536 230`}
+						d={`M452 ${app.y + 35} C 492 ${app.y + 35}, 508 203, 536 203`}
 					></path>
 				</g>
 			))
 		}
 
-		<rect class="mono-shell" x="536" y="108" width="212" height="268" rx="12"></rect>
-		<text class="mono-title" x="552" y="136">Monorepo</text>
-		<text class="mono-mono mono-muted" x="552" y="156">apps/</text>
+		<rect class="mono-shell" x="536" y="69" width="212" height="268" rx="12"></rect>
+		<text class="mono-title" x="552" y="97">Monorepo</text>
+		<text class="mono-mono mono-muted" x="552" y="117">apps/</text>
 		{
 			apps.map((app, index) => (
 				<g>
 					<rect
 						class="mono-app"
 						x="552"
-						y={174 + index * 62}
+						y={135 + index * 62}
 						width="180"
 						height="50"
 						rx="8"
 					></rect>
-					<text class="mono-body" x="566" y={195 + index * 62}>
+					<text class="mono-body" x="566" y={156 + index * 62}>
 						{app.name}
 					</text>
-					<text class="mono-muted" x="566" y={213 + index * 62}>
+					<text class="mono-muted" x="566" y={174 + index * 62}>
 						API + UI
 					</text>
 				</g>
