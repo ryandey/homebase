@@ -1,0 +1,224 @@
+---
+interface Props {
+	idPrefix?: string;
+}
+
+const { idPrefix = "napp-performance" } = Astro.props;
+const wideTitleId = `${idPrefix}-wide-title`;
+const wideDescId = `${idPrefix}-wide-desc`;
+const stackTitleId = `${idPrefix}-stack-title`;
+const stackDescId = `${idPrefix}-stack-desc`;
+---
+
+<figure class="napp-diagram napp-performance">
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--wide"
+		viewBox="0 0 600 248"
+		role="img"
+		aria-labelledby={`${wideTitleId} ${wideDescId}`}
+	>
+		<title id={wideTitleId}>Sanitized NAPP speed improvements</title>
+		<desc id={wideDescId}>
+			NAPP became faster through SQL optimization, server-side pagination, and
+			API optimizations. Client bundle size also fell by about 20 percent
+			through dynamic imports and code splitting.
+		</desc>
+
+		<rect class="napp-panel" x="8" y="8" width="372" height="232" rx="10"></rect>
+		<text class="napp-title" x="24" y="36">How NAPP got faster</text>
+
+		<rect class="napp-step" x="24" y="56" width="340" height="48" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="40" y="76">01</text>
+		<text class="napp-body" x="76" y="76">SQL optimization</text>
+		<text class="napp-muted" x="76" y="94">Indexed queries instead of unbounded fetches</text>
+
+		<rect class="napp-step" x="24" y="114" width="340" height="48" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="40" y="134">02</text>
+		<text class="napp-body" x="76" y="134">Server-side pagination</text>
+		<text class="napp-muted" x="76" y="152">Initial views load only the page in use</text>
+
+		<rect class="napp-step" x="24" y="172" width="340" height="48" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="40" y="192">03</text>
+		<text class="napp-body" x="76" y="192">API optimizations</text>
+		<text class="napp-muted" x="76" y="210">Less data on the wire for each request</text>
+
+		<rect class="napp-panel" x="392" y="8" width="200" height="232" rx="10"></rect>
+		<text class="napp-title" x="408" y="36">Also shipped</text>
+		<text class="napp-mono napp-stat" x="408" y="78">~20%</text>
+		<text class="napp-body" x="408" y="102">bundle reduction</text>
+		<text class="napp-muted" x="408" y="124">Dynamic imports +</text>
+		<text class="napp-muted" x="408" y="140">code splitting</text>
+		<line class="napp-rule" x1="408" y1="162" x2="576" y2="162"></line>
+		<text class="napp-body" x="408" y="190">Production telemetry</text>
+		<text class="napp-mono" x="408" y="212">Datadog RUM</text>
+	</svg>
+
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--stack"
+		viewBox="0 0 320 392"
+		role="img"
+		aria-labelledby={`${stackTitleId} ${stackDescId}`}
+	>
+		<title id={stackTitleId}>Sanitized NAPP speed improvements</title>
+		<desc id={stackDescId}>
+			NAPP became faster through SQL optimization, server-side pagination, and
+			API optimizations. Client bundle size also fell by about 20 percent
+			through dynamic imports and code splitting.
+		</desc>
+
+		<rect class="napp-panel" x="8" y="8" width="304" height="248" rx="10"></rect>
+		<text class="napp-title" x="22" y="36">How NAPP got faster</text>
+
+		<rect class="napp-step" x="22" y="52" width="276" height="56" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="36" y="74">01</text>
+		<text class="napp-body" x="70" y="74">SQL optimization</text>
+		<text class="napp-muted" x="70" y="94">Indexed queries, not unbounded fetches</text>
+
+		<rect class="napp-step" x="22" y="118" width="276" height="56" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="36" y="140">02</text>
+		<text class="napp-body" x="70" y="140">Server-side pagination</text>
+		<text class="napp-muted" x="70" y="160">Load only the page in use</text>
+
+		<rect class="napp-step" x="22" y="184" width="276" height="56" rx="8"></rect>
+		<text class="napp-mono napp-accent" x="36" y="206">03</text>
+		<text class="napp-body" x="70" y="206">API optimizations</text>
+		<text class="napp-muted" x="70" y="226">Less data on the wire</text>
+
+		<rect class="napp-panel" x="8" y="268" width="304" height="116" rx="10"></rect>
+		<text class="napp-title" x="22" y="296">Also shipped</text>
+		<text class="napp-mono napp-stat" x="22" y="328">~20%</text>
+		<text class="napp-body" x="86" y="328">bundle reduction</text>
+		<text class="napp-muted" x="22" y="352">Dynamic imports + Datadog RUM</text>
+	</svg>
+
+	<figcaption class="napp-diagram__caption">
+		NAPP speed work centered on SQL optimization, server-side pagination, and
+		API optimizations, with bundle splitting and Datadog RUM alongside.
+	</figcaption>
+</figure>
+
+<style>
+	.napp-diagram {
+		--napp-font-sans: var(--font-sans), "Instrument Sans", ui-sans-serif,
+			system-ui, sans-serif;
+		--napp-font-mono: var(--font-mono), "Geist Mono", ui-monospace,
+			SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		margin: 0;
+		max-width: 48rem;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg--wide {
+		display: none;
+	}
+
+	.napp-diagram__svg text {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.napp-title,
+	.napp-body,
+	.napp-muted {
+		font-family: var(--napp-font-sans);
+	}
+
+	.napp-mono {
+		font-family: var(--napp-font-mono);
+	}
+
+	.napp-title {
+		fill: var(--color-text);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.napp-body {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-muted {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-mono {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-stat {
+		fill: var(--color-text);
+		font-size: 20px;
+		font-weight: 500;
+	}
+
+	.napp-accent {
+		fill: var(--color-brand);
+	}
+
+	.napp-panel {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.napp-step {
+		fill: color-mix(in oklab, var(--color-fill) 70%, var(--color-surface));
+		stroke: var(--color-border);
+		stroke-width: 1;
+	}
+
+	.napp-rule {
+		stroke: var(--color-border);
+		stroke-width: 1;
+	}
+
+	.napp-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--napp-font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.napp-diagram__svg--wide {
+			display: block;
+		}
+
+		.napp-diagram__svg--stack {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.napp-panel,
+		.napp-step {
+			stroke: CanvasText;
+			fill: Canvas;
+		}
+
+		.napp-title,
+		.napp-body,
+		.napp-muted,
+		.napp-mono,
+		.napp-accent,
+		.napp-stat {
+			fill: CanvasText;
+		}
+	}
+</style>

@@ -1,0 +1,4 @@
+---
+const target = Astro.url.search ? `/projects${Astro.url.search}` : "/projects";
+return Astro.redirect(target, 301);
+---

@@ -1,0 +1,397 @@
+---
+import {
+	decodeSlug,
+	getEmDashEntry,
+	getSeoMeta,
+	sanitizeHref,
+} from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import CaseStudyDiagram from "../../components/CaseStudyDiagram.astro";
+import { splitCaseStudyBody } from "../../utils/case-study-body";
+import { absoluteImageUrl } from "../../utils/media";
+import {
+	diagramIds,
+	getSortedProjects,
+	projectHref,
+} from "../../utils/projects";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.redirect("/projects");
+
+const {
+	entry: project,
+	error,
+	cacheHint,
+} = await getEmDashEntry("projects", slug);
+
+if (error) throw error;
+if (!project) {
+	if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+	return Astro.rewrite("/404");
+}
+
+const allResult = await getSortedProjects();
+if (allResult.error) throw allResult.error;
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	Astro.cache.set(allResult.cacheHint);
+}
+
+const sorted = allResult.entries;
+const currentIndex = sorted.findIndex(
+	(entry) => (entry.data.slug || entry.id) === (project.data.slug || project.id),
+);
+const nextProject =
+	sorted.length > 1
+		? sorted[(Math.max(currentIndex, 0) + 1) % sorted.length]
+		: undefined;
+
+const liveUrl = project.data.live_url
+	? sanitizeHref(project.data.live_url)
+	: null;
+const repoUrl = project.data.repo_url
+	? sanitizeHref(project.data.repo_url)
+	: null;
+const safeLiveUrl = liveUrl && liveUrl !== "#" ? liveUrl : null;
+const safeRepoUrl = repoUrl && repoUrl !== "#" ? repoUrl : null;
+
+const seo = getSeoMeta(project, {
+	siteUrl: Astro.url.origin,
+	path: `/projects/${slug}`,
+	defaultDescription: project.data.tagline || project.data.summary,
+	defaultOgImage: project.data.cover_image
+		? absoluteImageUrl(project.data.cover_image, Astro.url.origin)
+		: undefined,
+});
+
+const metrics = project.data.metrics ?? [];
+const stack = project.data.tech_stack ?? [];
+const ids = diagramIds(project.data.diagram_ids);
+const segments = splitCaseStudyBody(project.data.body, ids);
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	content={{ collection: "projects", id: project.data.id, slug }}
+>
+	<article class="case frame">
+		<p class="case-back">
+			<a href="/projects" class="arrow-link arrow-link--back">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 12h16M13 5l7 7-7 7"></path>
+				</svg>
+				All projects
+			</a>
+		</p>
+
+		<header class="case-head">
+			<h1 {...project.edit.title}>{project.data.title}</h1>
+			{
+				project.data.tagline && (
+					<p class="case-deck" {...project.edit.tagline}>
+						{project.data.tagline}
+					</p>
+				)
+			}
+			<dl class="case-meta">
+				<div>
+					<dt>Organization</dt>
+					<dd {...project.edit.organization}>{project.data.organization}</dd>
+				</div>
+				<div>
+					<dt>Role</dt>
+					<dd {...project.edit.role}>{project.data.role}</dd>
+				</div>
+				<div>
+					<dt>Timeframe</dt>
+					<dd {...project.edit.timeframe}>{project.data.timeframe}</dd>
+				</div>
+				{
+					(safeLiveUrl || safeRepoUrl) && (
+						<div class="case-meta__links">
+							<dt>Links</dt>
+							<dd>
+								{safeLiveUrl && (
+									<a href={safeLiveUrl} target="_blank" rel="noopener noreferrer">
+										Visit live site
+										<span class="sr-only"> (opens in a new tab)</span>
+									</a>
+								)}
+								{safeRepoUrl && (
+									<a href={safeRepoUrl} target="_blank" rel="noopener noreferrer">
+										View source
+										<span class="sr-only"> (opens in a new tab)</span>
+									</a>
+								)}
+							</dd>
+						</div>
+					)
+				}
+			</dl>
+		</header>
+
+		{
+			metrics.length > 0 && (
+				<ul class="kpi" aria-label="Key metrics">
+					{metrics.map((metric) => (
+						<li>
+							<p class="stat">{metric.value}</p>
+							<p class="kpi__label">{metric.label}</p>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<div class="case-body" {...project.edit.body}>
+			{
+				segments.map((segment, index) =>
+					segment.kind === "diagram" ? (
+						<CaseStudyDiagram
+							id={segment.id}
+							idPrefix={`${slug}-${segment.id}-${index}`}
+						/>
+					) : (
+						<div class="case-study-prose prose">
+							<PortableText value={segment.blocks} />
+						</div>
+					),
+				)
+			}
+		</div>
+
+		<footer class="case-foot">
+			{
+				stack.length > 0 && (
+					<ul class="case-stack">
+						{stack.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+				)
+			}
+			{
+				project.data.sanitization_note && (
+					<p class="case-note">{project.data.sanitization_note}</p>
+				)
+			}
+			{
+				nextProject && (
+					<p class="case-next">
+						<a href={projectHref(nextProject)} class="arrow-link">
+							Next project
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M4 12h16M13 5l7 7-7 7"></path>
+							</svg>
+						</a>
+						<span class="case-next__title">{nextProject.data.title}</span>
+					</p>
+				)
+			}
+		</footer>
+	</article>
+</Base>
+
+<style>
+	.case {
+		padding-block: var(--page-head-space) clamp(3rem, 2rem + 4vw, 5rem);
+	}
+
+	.case-back {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.case-head {
+		margin-block-start: 1.25rem;
+	}
+
+	.case-head h1 {
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
+	}
+
+	.case-deck {
+		margin-block-start: 1rem;
+		max-width: 62ch;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
+		color: var(--color-text-secondary);
+	}
+
+	.case-meta {
+		display: grid;
+		gap: 1rem 1.5rem;
+		margin-block-start: 1.5rem;
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.case-meta dt {
+		font-size: var(--text-caption);
+		font-weight: 500;
+		color: var(--color-muted);
+	}
+
+	.case-meta dd {
+		margin-block-start: 0.2rem;
+		font-size: var(--text-ui);
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.case-meta__links dd {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.kpi {
+		display: grid;
+		gap: 0;
+		margin-block-start: 2rem;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.kpi li {
+		padding: 1.1rem 1.2rem;
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.kpi li:first-child {
+		border-block-start: 0;
+	}
+
+	.kpi__label {
+		margin-block-start: 0.35rem;
+		font-size: var(--text-ui);
+		line-height: var(--text-ui--line-height);
+		color: var(--color-muted);
+	}
+
+	.case-body {
+		margin-block-start: 2.5rem;
+	}
+
+	.case-study-prose {
+		color: var(--color-text-secondary);
+	}
+
+	.case-foot {
+		margin-block-start: 2.75rem;
+	}
+
+	.case-stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.5rem;
+		list-style: none;
+	}
+
+	.case-stack li {
+		padding: 0.2rem 0.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font-family: var(--font-mono);
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.case-note {
+		margin-block-start: 1.25rem;
+		max-width: 65ch;
+		font-size: var(--text-caption);
+		font-style: italic;
+		line-height: var(--text-caption--line-height);
+		color: var(--color-muted);
+	}
+
+	.case-next {
+		display: grid;
+		gap: 0.35rem;
+		margin-block-start: 2rem;
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--color-border);
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.case-next__title {
+		font-family: var(--font-heading);
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+	}
+
+	@media (min-width: 768px) {
+		.case-meta {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.case-meta__links {
+			grid-column: 1 / -1;
+		}
+
+		.kpi {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.kpi li:nth-child(2) {
+			border-block-start: 0;
+		}
+
+		.kpi li:nth-child(odd) {
+			border-inline-end: 1px solid var(--color-border);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.kpi {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.kpi li {
+			border-block-start: 0;
+			border-inline-end: 1px solid var(--color-border);
+		}
+
+		.kpi li:last-child {
+			border-inline-end: 0;
+		}
+	}
+</style>

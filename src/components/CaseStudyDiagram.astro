@@ -1,0 +1,35 @@
+---
+import MonorepoConvergenceDiagram from "./diagrams/MonorepoConvergenceDiagram.astro";
+import NappAuthDiagram from "./diagrams/NappAuthDiagram.astro";
+import NappPerformanceDiagram from "./diagrams/NappPerformanceDiagram.astro";
+import UiViewPerformanceDiagram from "./diagrams/UiViewPerformanceDiagram.astro";
+import type { DiagramKey } from "../utils/case-study-body";
+
+interface Props {
+	id: DiagramKey;
+	idPrefix?: string;
+}
+
+const { id, idPrefix } = Astro.props;
+---
+
+<div class="case-diagram">
+	{
+		id === "napp-performance" ? (
+			<NappPerformanceDiagram idPrefix={idPrefix ?? "napp-performance"} />
+		) : id === "uiview-performance" ? (
+			<UiViewPerformanceDiagram idPrefix={idPrefix ?? "uiview-performance"} />
+		) : id === "monorepo-convergence" ? (
+			<MonorepoConvergenceDiagram idPrefix={idPrefix ?? "monorepo-convergence"} />
+		) : (
+			<NappAuthDiagram idPrefix={idPrefix ?? "napp-auth"} />
+		)
+	}
+</div>
+
+<style>
+	.case-diagram {
+		max-width: 48rem;
+		margin-block: var(--spacing-xl);
+	}
+</style>

@@ -1,0 +1,312 @@
+---
+interface Props {
+	idPrefix?: string;
+}
+
+const { idPrefix = "monorepo-convergence" } = Astro.props;
+const wideTitleId = `${idPrefix}-wide-title`;
+const wideDescId = `${idPrefix}-wide-desc`;
+const stackTitleId = `${idPrefix}-stack-title`;
+const stackDescId = `${idPrefix}-stack-desc`;
+
+const apps = [
+	{ name: "NAPP", y: 56 },
+	{ name: "REST View", y: 168 },
+	{ name: "UI View", y: 280 },
+];
+---
+
+<figure class="mono-diagram">
+	<svg
+		class="mono-diagram__svg mono-diagram__svg--wide"
+		viewBox="0 0 760 500"
+		role="img"
+		aria-labelledby={`${wideTitleId} ${wideDescId}`}
+	>
+		<title id={wideTitleId}>Three-stage path from six repos to one monorepo</title>
+		<desc id={wideDescId}>
+			NAPP, REST View, and UI View each started as a separate API repository and
+			UI repository. From May to September those pairs were combined into one
+			repository per app. Combining those three repositories into one monorepo
+			is planned for 2027. The planned monorepo keeps each app under apps, with
+			that app's API and UI together.
+		</desc>
+
+		<text class="mono-stage" x="12" y="24">6 repos</text>
+		<text class="mono-stage" x="292" y="24">3 combined repos</text>
+		<text class="mono-stage" x="548" y="24">1 monorepo</text>
+		<text class="mono-muted" x="292" y="42">May – Sep</text>
+		<text class="mono-muted" x="548" y="42">Planned 2027</text>
+
+		{
+			apps.map((app) => (
+				<g>
+					<text class="mono-muted" x="12" y={app.y - 8}>
+						{app.name}
+					</text>
+					<rect class="mono-repo" x="12" y={app.y} width="132" height="32" rx="7"></rect>
+					<text class="mono-mono" x="24" y={app.y + 21}>
+						API repo
+					</text>
+					<rect class="mono-repo" x="12" y={app.y + 38} width="132" height="32" rx="7"></rect>
+					<text class="mono-mono" x="24" y={app.y + 59}>
+						UI repo
+					</text>
+					<path
+						class="mono-flow"
+						d={`M144 ${app.y + 16} C 196 ${app.y + 16}, 220 ${app.y + 35}, 284 ${app.y + 35}`}
+					></path>
+					<path
+						class="mono-flow"
+						d={`M144 ${app.y + 54} C 196 ${app.y + 54}, 220 ${app.y + 35}, 284 ${app.y + 35}`}
+					></path>
+					<rect class="mono-combined" x="284" y={app.y + 11} width="168" height="48" rx="8"></rect>
+					<text class="mono-body" x="298" y={app.y + 31}>
+						{app.name}
+					</text>
+					<text class="mono-muted" x="298" y={app.y + 49}>
+						API + UI
+					</text>
+					<path
+						class="mono-flow mono-flow--planned"
+						d={`M452 ${app.y + 35} C 492 ${app.y + 35}, 508 203, 536 203`}
+					></path>
+				</g>
+			))
+		}
+
+		<rect class="mono-shell" x="536" y="69" width="212" height="268" rx="12"></rect>
+		<text class="mono-title" x="552" y="97">Monorepo</text>
+		<text class="mono-mono mono-muted" x="552" y="117">apps/</text>
+		{
+			apps.map((app, index) => (
+				<g>
+					<rect
+						class="mono-app"
+						x="552"
+						y={135 + index * 62}
+						width="180"
+						height="50"
+						rx="8"
+					></rect>
+					<text class="mono-body" x="566" y={156 + index * 62}>
+						{app.name}
+					</text>
+					<text class="mono-muted" x="566" y={174 + index * 62}>
+						API + UI
+					</text>
+				</g>
+			))
+		}
+	</svg>
+
+	<svg
+		class="mono-diagram__svg mono-diagram__svg--stack"
+		viewBox="0 0 320 760"
+		role="img"
+		aria-labelledby={`${stackTitleId} ${stackDescId}`}
+	>
+		<title id={stackTitleId}>Three-stage path from six repos to one monorepo</title>
+		<desc id={stackDescId}>
+			NAPP, REST View, and UI View each started as a separate API repository and
+			UI repository. From May to September those pairs were combined into one
+			repository per app. Combining those three repositories into one monorepo
+			is planned for 2027.
+		</desc>
+
+		<text class="mono-stage" x="12" y="22">6 repos</text>
+		{
+			apps.map((app, index) => {
+				const y = 36 + index * 108;
+				return (
+					<g>
+						<text class="mono-muted" x="12" y={y + 14}>
+							{app.name}
+						</text>
+						<rect class="mono-repo" x="108" y={y} width="196" height="30" rx="7"></rect>
+						<text class="mono-mono" x="120" y={y + 20}>
+							API repo
+						</text>
+						<rect class="mono-repo" x="108" y={y + 36} width="196" height="30" rx="7"></rect>
+						<text class="mono-mono" x="120" y={y + 56}>
+							UI repo
+						</text>
+					</g>
+				);
+			})
+		}
+
+		<text class="mono-muted" x="12" y="372">May – Sep</text>
+		<path class="mono-flow" d="M160 378 L160 394"></path>
+		<text class="mono-stage" x="12" y="414">3 combined repos</text>
+		{
+			apps.map((app, index) => (
+				<g>
+					<rect
+						class="mono-combined"
+						x="12"
+						y={428 + index * 48}
+						width="296"
+						height="40"
+						rx="8"
+					></rect>
+					<text class="mono-body" x="26" y={453 + index * 48}>
+						{app.name} · API + UI
+					</text>
+				</g>
+			))
+		}
+
+		<text class="mono-muted" x="12" y="586">Planned 2027</text>
+		<path class="mono-flow mono-flow--planned" d="M160 592 L160 608"></path>
+		<text class="mono-stage" x="12" y="628">1 monorepo</text>
+		<rect class="mono-shell" x="12" y="640" width="296" height="108" rx="12"></rect>
+		<text class="mono-title" x="28" y="666">Monorepo</text>
+		<text class="mono-mono mono-muted" x="118" y="666">apps/</text>
+		<text class="mono-body" x="28" y="694">NAPP · REST View · UI View</text>
+		<text class="mono-muted" x="28" y="716">Each app keeps API + UI together</text>
+	</svg>
+
+	<figcaption class="mono-diagram__caption">
+		NAPP, REST View, and UI View each began as an API repo and a UI repo. Those
+		pairs were combined into one repo per app from May to September. Joining the
+		three combined repos into one monorepo is planned for 2027.
+	</figcaption>
+</figure>
+
+<style>
+	.mono-diagram {
+		--mono-font-sans: var(--font-sans), "Instrument Sans", ui-sans-serif,
+			system-ui, sans-serif;
+		--mono-font-mono: var(--font-mono), "Geist Mono", ui-monospace,
+			SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		margin: 0;
+		max-width: 48rem;
+		color: var(--color-text);
+	}
+
+	.mono-diagram__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.mono-diagram__svg--wide {
+		display: none;
+	}
+
+	.mono-stage,
+	.mono-title,
+	.mono-body,
+	.mono-muted {
+		font-family: var(--mono-font-sans);
+	}
+
+	.mono-mono {
+		font-family: var(--mono-font-mono);
+	}
+
+	.mono-stage {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.mono-title {
+		fill: var(--color-text);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.mono-body {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.mono-muted {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.mono-mono {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.mono-repo,
+	.mono-combined,
+	.mono-app {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.mono-combined {
+		stroke: var(--color-brand);
+	}
+
+	.mono-shell {
+		fill: color-mix(in oklab, var(--color-fill) 45%, var(--color-surface));
+		stroke: var(--color-brand);
+		stroke-width: 1.25;
+		stroke-dasharray: 5 4;
+	}
+
+	.mono-flow {
+		fill: none;
+		stroke: color-mix(in oklab, var(--color-brand) 70%, var(--color-border-strong));
+		stroke-width: 1.35;
+		stroke-linecap: round;
+	}
+
+	.mono-flow--planned {
+		stroke-dasharray: 4 4;
+	}
+
+	.mono-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--mono-font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.mono-diagram__svg--wide {
+			display: block;
+		}
+
+		.mono-diagram__svg--stack {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.mono-repo,
+		.mono-combined,
+		.mono-shell,
+		.mono-app {
+			stroke: CanvasText;
+			fill: Canvas;
+		}
+
+		.mono-flow {
+			stroke: CanvasText;
+		}
+
+		.mono-stage,
+		.mono-title,
+		.mono-body,
+		.mono-muted,
+		.mono-mono {
+			fill: CanvasText;
+		}
+	}
+</style>

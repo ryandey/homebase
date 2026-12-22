@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectSummaryCard from "../../components/ProjectSummaryCard.astro";
+import { getSortedProjects, projectHref } from "../../utils/projects";
+
+const projectsResult = await getSortedProjects();
+if (projectsResult.error) throw projectsResult.error;
+if (Astro.cache?.enabled) Astro.cache.set(projectsResult.cacheHint);
+
+const projects = projectsResult.entries;
+---
+
+<Base
+	title="Projects"
+	pageTitle="Projects | Ryan Dey"
+	description="Case studies from Ryan Dey: enterprise platforms, developer tooling, client work, and internal developer platforms."
+>
+	<div class="projects-index frame">
+		<header class="projects-index__head">
+			<h1>Projects</h1>
+			<p class="projects-index__lead">
+				Four case studies covering enterprise platforms, developer tooling,
+				client work, and internal developer experience.
+			</p>
+		</header>
+		{
+			projects.length > 0 ? (
+				<ol class="projects-index__list">
+					{projects.map((project) => (
+						<li>
+							<ProjectSummaryCard
+								title={project.data.title}
+								href={projectHref(project)}
+								summary={project.data.summary}
+								organization={project.data.organization}
+								timeframe={project.data.timeframe}
+								headlineMetric={project.data.headline_metric}
+								techStack={project.data.tech_stack}
+								headingLevel={2}
+								edit={project.edit}
+							/>
+						</li>
+					))}
+				</ol>
+			) : (
+				<p class="projects-index__empty">No projects yet.</p>
+			)
+		}
+	</div>
+</Base>
+
+<style>
+	.projects-index {
+		padding-block: var(--page-head-space) clamp(3rem, 2rem + 4vw, 5rem);
+	}
+
+	.projects-index__head h1 {
+		font-size: var(--text-page-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-page-title--line-height);
+		letter-spacing: var(--text-page-title--letter-spacing);
+	}
+
+	.projects-index__lead {
+		margin-block-start: 1rem;
+		max-width: 55ch;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
+		color: var(--color-text-secondary);
+	}
+
+	.projects-index__list {
+		display: grid;
+		gap: var(--spacing-lg);
+		margin-block-start: clamp(2rem, 1.5rem + 2vw, 3rem);
+		list-style: none;
+	}
+
+	.projects-index__empty {
+		margin-block-start: 2rem;
+		color: var(--color-text-secondary);
+	}
+</style>

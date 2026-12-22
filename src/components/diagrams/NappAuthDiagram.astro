@@ -1,0 +1,356 @@
+---
+interface Props {
+	idPrefix?: string;
+}
+
+const { idPrefix = "napp-auth" } = Astro.props;
+const wideTitleId = `${idPrefix}-wide-title`;
+const wideDescId = `${idPrefix}-wide-desc`;
+const stackTitleId = `${idPrefix}-stack-title`;
+const stackDescId = `${idPrefix}-stack-desc`;
+const wideArrowId = `${idPrefix}-wide-arrow`;
+const stackArrowId = `${idPrefix}-stack-arrow`;
+---
+
+<figure class="napp-diagram napp-auth">
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--wide"
+		viewBox="0 0 600 392"
+		role="img"
+		aria-labelledby={`${wideTitleId} ${wideDescId}`}
+	>
+		<title id={wideTitleId}>Sanitized multi-IdP authentication flow</title>
+		<desc id={wideDescId}>
+			Internal users authenticate through an enterprise identity gateway.
+			Portfolio affiliate users authenticate through multitenant Azure Entra ID.
+			Both paths enter a token validation and centralized RBAC mapping layer
+			inside an OpenShift Kubernetes boundary, then reach the NAPP web app and
+			API, which is monitored by Datadog RUM. Data is stored in a normalized
+			MSSQL schema keyed by a composite of email and tenant identifier, with an
+			incremental migration path.
+		</desc>
+		<defs>
+			<marker
+				id={wideArrowId}
+				viewBox="0 0 8 8"
+				refX="7"
+				refY="4"
+				markerWidth="7"
+				markerHeight="7"
+				orient="auto-start-reverse"
+			>
+				<path d="M0 0.6 L7.2 4 L0 7.4 Z" fill="currentColor"></path>
+			</marker>
+		</defs>
+
+		<text class="napp-stage" x="8" y="18">Identity providers</text>
+		<text class="napp-stage" x="214" y="18">Application boundary</text>
+		<text class="napp-stage" x="424" y="18">Tenant-isolated data</text>
+
+		<rect class="napp-node" x="8" y="32" width="176" height="108" rx="8"></rect>
+		<text class="napp-title" x="20" y="54">Internal Users</text>
+		<text class="napp-muted" x="20" y="72">(500+ MAU)</text>
+		<text class="napp-body" x="20" y="96">Enterprise IdP Gateway</text>
+		<text class="napp-mono" x="20" y="114">Ping IG</text>
+
+		<rect class="napp-node" x="8" y="168" width="176" height="108" rx="8"></rect>
+		<text class="napp-title" x="20" y="190">Portfolio Affiliate</text>
+		<text class="napp-title" x="20" y="208">Users</text>
+		<text class="napp-body" x="20" y="232">Azure Entra ID</text>
+		<text class="napp-muted" x="20" y="250">(Multitenant</text>
+		<text class="napp-muted" x="20" y="266">Passthrough)</text>
+
+		<rect
+			class="napp-boundary"
+			x="212"
+			y="32"
+			width="184"
+			height="336"
+			rx="10"></rect>
+		<text class="napp-mono napp-boundary-label" x="224" y="54"
+			>OpenShift (Kubernetes)</text
+		>
+
+		<rect class="napp-node" x="224" y="70" width="160" height="132" rx="8"></rect>
+		<text class="napp-title" x="236" y="92">Token Validation</text>
+		<text class="napp-title" x="236" y="110">&amp; Centralized</text>
+		<text class="napp-title" x="236" y="128">RBAC Mapping</text>
+		<text class="napp-muted" x="236" y="152">Normalizes provider</text>
+		<text class="napp-muted" x="236" y="168">claims into tenant-</text>
+		<text class="napp-muted" x="236" y="184">scoped roles</text>
+
+		<rect class="napp-node" x="224" y="236" width="160" height="108" rx="8"></rect>
+		<text class="napp-title" x="236" y="262">NAPP Web App</text>
+		<text class="napp-title" x="236" y="280">&amp; API</text>
+		<text class="napp-muted" x="236" y="306">Monitored by</text>
+		<text class="napp-mono" x="236" y="324">Datadog RUM</text>
+
+		<rect class="napp-node" x="424" y="32" width="168" height="196" rx="8"></rect>
+		<text class="napp-title" x="436" y="56">Normalized</text>
+		<text class="napp-title" x="436" y="74">MSSQL Schema</text>
+		<rect class="napp-badge" x="436" y="92" width="144" height="52" rx="6"></rect>
+		<text class="napp-muted" x="448" y="112">Composite PK</text>
+		<text class="napp-mono napp-accent" x="448" y="130">(email, tenant_id)</text>
+		<text class="napp-muted" x="436" y="168">Incremental migration</text>
+		<text class="napp-muted" x="436" y="186">path</text>
+		<text class="napp-muted" x="436" y="210">(no big-bang cutover)</text>
+
+		<path
+			class="napp-flow"
+			d="M184 86 H198 V120 H212"
+			marker-end={`url(#${wideArrowId})`}></path>
+		<path
+			class="napp-flow"
+			d="M184 222 H198 V148 H212"
+			marker-end={`url(#${wideArrowId})`}></path>
+		<path
+			class="napp-flow"
+			d="M304 202 V236"
+			marker-end={`url(#${wideArrowId})`}></path>
+		<path
+			class="napp-flow"
+			d="M396 200 H424"
+			marker-end={`url(#${wideArrowId})`}></path>
+	</svg>
+
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--stack"
+		viewBox="0 0 320 684"
+		role="img"
+		aria-labelledby={`${stackTitleId} ${stackDescId}`}
+	>
+		<title id={stackTitleId}>Sanitized multi-IdP authentication flow</title>
+		<desc id={stackDescId}>
+			Internal users authenticate through an enterprise identity gateway.
+			Portfolio affiliate users authenticate through multitenant Azure Entra ID.
+			Both paths enter a token validation and centralized RBAC mapping layer
+			inside an OpenShift Kubernetes boundary, then reach the NAPP web app and
+			API, which is monitored by Datadog RUM. Data is stored in a normalized
+			MSSQL schema keyed by a composite of email and tenant identifier, with an
+			incremental migration path.
+		</desc>
+		<defs>
+			<marker
+				id={stackArrowId}
+				viewBox="0 0 8 8"
+				refX="7"
+				refY="4"
+				markerWidth="7"
+				markerHeight="7"
+				orient="auto-start-reverse"
+			>
+				<path d="M0 0.6 L7.2 4 L0 7.4 Z" fill="currentColor"></path>
+			</marker>
+		</defs>
+
+		<text class="napp-stage" x="8" y="18">Identity providers</text>
+		<rect class="napp-group" x="8" y="28" width="304" height="214" rx="10"></rect>
+
+		<rect class="napp-node" x="20" y="40" width="280" height="88" rx="8"></rect>
+		<text class="napp-title" x="34" y="64">Internal Users (500+ MAU)</text>
+		<text class="napp-body" x="34" y="88">Enterprise IdP Gateway</text>
+		<text class="napp-mono" x="34" y="108">Ping IG</text>
+
+		<rect class="napp-node" x="20" y="140" width="280" height="88" rx="8"></rect>
+		<text class="napp-title" x="34" y="164">Portfolio Affiliate Users</text>
+		<text class="napp-body" x="34" y="188">Azure Entra ID</text>
+		<text class="napp-muted" x="34" y="208">(Multitenant Passthrough)</text>
+
+		<path
+			class="napp-flow"
+			d="M160 242 V266"
+			marker-end={`url(#${stackArrowId})`}></path>
+
+		<text class="napp-stage" x="8" y="284">Application boundary</text>
+		<rect
+			class="napp-boundary"
+			x="8"
+			y="294"
+			width="304"
+			height="220"
+			rx="10"></rect>
+		<text class="napp-mono napp-boundary-label" x="22" y="316"
+			>OpenShift (Kubernetes)</text
+		>
+
+		<rect class="napp-node" x="20" y="328" width="280" height="92" rx="8"></rect>
+		<text class="napp-title" x="34" y="352">Token Validation &amp; RBAC Mapping</text>
+		<text class="napp-muted" x="34" y="376">Normalizes provider claims into</text>
+		<text class="napp-muted" x="34" y="394">tenant-scoped roles</text>
+
+		<path
+			class="napp-flow"
+			d="M160 420 V436"
+			marker-end={`url(#${stackArrowId})`}></path>
+
+		<rect class="napp-node" x="20" y="436" width="280" height="64" rx="8"></rect>
+		<text class="napp-title" x="34" y="462">NAPP Web App &amp; API</text>
+		<text class="napp-mono" x="34" y="484">Datadog RUM</text>
+
+		<path
+			class="napp-flow"
+			d="M160 514 V538"
+			marker-end={`url(#${stackArrowId})`}></path>
+
+		<text class="napp-stage" x="8" y="556">Tenant-isolated data</text>
+		<rect class="napp-node" x="8" y="566" width="304" height="110" rx="8"></rect>
+		<text class="napp-title" x="22" y="590">Normalized MSSQL Schema</text>
+		<text class="napp-mono napp-accent" x="22" y="614"
+			>Composite PK: (email, tenant_id)</text
+		>
+		<text class="napp-muted" x="22" y="638">Incremental migration path</text>
+		<text class="napp-muted" x="22" y="656">(no big-bang cutover)</text>
+	</svg>
+
+	<figcaption class="napp-diagram__caption">
+		Sanitized multi-IdP authentication and tenant-isolated data flow (internal
+		details omitted).
+	</figcaption>
+</figure>
+
+<style>
+	.napp-diagram {
+		--napp-font-sans: var(--font-sans), "Instrument Sans", ui-sans-serif,
+			system-ui, sans-serif;
+		--napp-font-mono: var(--font-mono), "Geist Mono", ui-monospace,
+			SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		margin: 0;
+		max-width: 48rem;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg--wide {
+		display: none;
+	}
+
+	.napp-diagram__svg text {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.napp-stage,
+	.napp-title,
+	.napp-body,
+	.napp-muted {
+		font-family: var(--napp-font-sans);
+	}
+
+	.napp-mono {
+		font-family: var(--napp-font-mono);
+	}
+
+	.napp-stage {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.napp-title {
+		fill: var(--color-text);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.napp-body {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-muted,
+	.napp-boundary-label {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-mono {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-accent {
+		fill: var(--color-brand);
+	}
+
+	.napp-group {
+		fill: var(--color-surface);
+		stroke: var(--color-border);
+		stroke-width: 1;
+	}
+
+	.napp-node {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.napp-boundary {
+		fill: color-mix(in oklab, var(--color-fill) 55%, transparent);
+		stroke: var(--color-border-strong);
+		stroke-width: 1.25;
+		stroke-dasharray: 5 4;
+	}
+
+	.napp-badge {
+		fill: color-mix(in oklab, var(--color-brand) 10%, var(--color-surface));
+		stroke: color-mix(in oklab, var(--color-brand) 45%, var(--color-border));
+		stroke-width: 1;
+	}
+
+	.napp-flow {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.25;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.napp-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--napp-font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.napp-diagram__svg--wide {
+			display: block;
+		}
+
+		.napp-diagram__svg--stack {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.napp-group,
+		.napp-node,
+		.napp-boundary,
+		.napp-badge {
+			stroke: CanvasText;
+			fill: Canvas;
+		}
+
+		.napp-stage,
+		.napp-title,
+		.napp-body,
+		.napp-muted,
+		.napp-mono,
+		.napp-accent,
+		.napp-boundary-label {
+			fill: CanvasText;
+		}
+	}
+</style>

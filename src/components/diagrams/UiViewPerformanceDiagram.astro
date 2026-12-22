@@ -1,0 +1,242 @@
+---
+interface Props {
+	idPrefix?: string;
+}
+
+const { idPrefix = "uiview-performance" } = Astro.props;
+const wideTitleId = `${idPrefix}-wide-title`;
+const wideDescId = `${idPrefix}-wide-desc`;
+const stackTitleId = `${idPrefix}-stack-title`;
+const stackDescId = `${idPrefix}-stack-desc`;
+
+const beforeSeconds = 28;
+const afterSeconds = 1.9;
+const afterRatio = afterSeconds / beforeSeconds;
+const barWidth = 328;
+const afterBarWidth = Math.max(10, Math.round(barWidth * afterRatio * 10) / 10);
+const stackBarWidth = 248;
+const stackAfterBarWidth = Math.max(
+	10,
+	Math.round(stackBarWidth * afterRatio * 10) / 10,
+);
+---
+
+<figure class="napp-diagram uiview-performance">
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--wide"
+		viewBox="0 0 600 220"
+		role="img"
+		aria-labelledby={`${wideTitleId} ${wideDescId}`}
+	>
+		<title id={wideTitleId}>UI View First Contentful Paint comparison</title>
+		<desc id={wideDescId}>
+			UI View First Contentful Paint dropped from 28.0 seconds to 1.9 seconds, a
+			93 percent reduction.
+		</desc>
+
+		<rect class="napp-panel" x="8" y="8" width="584" height="204" rx="10"></rect>
+		<text class="napp-title" x="24" y="36">UI View · First Contentful Paint</text>
+
+		<text class="napp-muted" x="24" y="72">Before</text>
+		<rect class="napp-track" x="24" y="84" width={barWidth} height="16" rx="3"
+		></rect>
+		<rect class="napp-bar napp-bar--before" x="24" y="84" width={barWidth} height="16" rx="3"
+		></rect>
+		<text class="napp-mono napp-metric" x="560" y="72">28.0s</text>
+
+		<text class="napp-muted" x="24" y="132">After</text>
+		<rect class="napp-track" x="24" y="144" width={barWidth} height="16" rx="3"
+		></rect>
+		<rect
+			class="napp-bar napp-bar--after"
+			x="24"
+			y="144"
+			width={afterBarWidth}
+			height="16"
+			rx="3"></rect>
+		<text class="napp-mono napp-metric" x="560" y="132">1.9s</text>
+		<text class="napp-mono napp-accent" x="24" y="188">−93%</text>
+		<text class="napp-muted" x="78" y="188">faster First Contentful Paint on UI View</text>
+	</svg>
+
+	<svg
+		class="napp-diagram__svg napp-diagram__svg--stack"
+		viewBox="0 0 320 236"
+		role="img"
+		aria-labelledby={`${stackTitleId} ${stackDescId}`}
+	>
+		<title id={stackTitleId}>UI View First Contentful Paint comparison</title>
+		<desc id={stackDescId}>
+			UI View First Contentful Paint dropped from 28.0 seconds to 1.9 seconds, a
+			93 percent reduction.
+		</desc>
+
+		<rect class="napp-panel" x="8" y="8" width="304" height="220" rx="10"></rect>
+		<text class="napp-title" x="22" y="36">UI View · First Contentful Paint</text>
+
+		<text class="napp-muted" x="22" y="68">Before</text>
+		<text class="napp-mono napp-metric" x="298" y="68">28.0s</text>
+		<rect
+			class="napp-track"
+			x="22"
+			y="80"
+			width={stackBarWidth}
+			height="16"
+			rx="3"></rect>
+		<rect
+			class="napp-bar napp-bar--before"
+			x="22"
+			y="80"
+			width={stackBarWidth}
+			height="16"
+			rx="3"></rect>
+
+		<text class="napp-muted" x="22" y="124">After</text>
+		<text class="napp-mono napp-metric" x="298" y="124">1.9s</text>
+		<rect
+			class="napp-track"
+			x="22"
+			y="136"
+			width={stackBarWidth}
+			height="16"
+			rx="3"></rect>
+		<rect
+			class="napp-bar napp-bar--after"
+			x="22"
+			y="136"
+			width={stackAfterBarWidth}
+			height="16"
+			rx="3"></rect>
+
+		<text class="napp-mono napp-accent" x="22" y="180">−93%</text>
+		<text class="napp-muted" x="76" y="180">faster First Contentful Paint</text>
+		<text class="napp-muted" x="22" y="206">UI View, 28.0s baseline</text>
+	</svg>
+
+	<figcaption class="napp-diagram__caption">
+		UI View First Contentful Paint dropped from 28s to 1.9s, a 93% reduction.
+	</figcaption>
+</figure>
+
+<style>
+	.napp-diagram {
+		--napp-font-sans: var(--font-sans), "Instrument Sans", ui-sans-serif,
+			system-ui, sans-serif;
+		--napp-font-mono: var(--font-mono), "Geist Mono", ui-monospace,
+			SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		margin: 0;
+		max-width: 48rem;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.napp-diagram__svg--wide {
+		display: none;
+	}
+
+	.napp-diagram__svg text {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.napp-title,
+	.napp-muted {
+		font-family: var(--napp-font-sans);
+	}
+
+	.napp-mono {
+		font-family: var(--napp-font-mono);
+	}
+
+	.napp-title {
+		fill: var(--color-text);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.napp-muted {
+		fill: var(--color-muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-mono {
+		fill: var(--color-text);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.napp-metric {
+		text-anchor: end;
+		font-size: 13px;
+	}
+
+	.napp-accent {
+		fill: var(--color-brand);
+	}
+
+	.napp-panel {
+		fill: var(--color-surface);
+		stroke: var(--color-border-strong);
+		stroke-width: 1;
+	}
+
+	.napp-track {
+		fill: var(--color-fill);
+	}
+
+	.napp-bar--before {
+		fill: var(--color-border-strong);
+	}
+
+	.napp-bar--after {
+		fill: var(--color-brand);
+	}
+
+	.napp-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--napp-font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.napp-diagram__svg--wide {
+			display: block;
+		}
+
+		.napp-diagram__svg--stack {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.napp-panel,
+		.napp-track,
+		.napp-bar--before,
+		.napp-bar--after {
+			stroke: CanvasText;
+			fill: Canvas;
+		}
+
+		.napp-bar--after {
+			fill: Highlight;
+		}
+
+		.napp-title,
+		.napp-muted,
+		.napp-mono,
+		.napp-accent {
+			fill: CanvasText;
+		}
+	}
+</style>

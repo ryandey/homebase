@@ -1,0 +1,593 @@
+---
+import { getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { getSocialLinks } from "../utils/social";
+import {
+	CONTACT_EMAIL,
+	GITHUB_URL,
+	LINKEDIN_URL,
+	SITE_NAME,
+	resolveThemeCookie,
+} from "../utils/site";
+import "../styles/app.css";
+import "../styles/tokens.css";
+import "../styles/prose.css";
+import "../styles/theme.css";
+import "../styles/motion.css";
+
+interface Props {
+	title?: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	type?: "website" | "article";
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	robots,
+	type = "website",
+	content,
+} = Astro.props;
+const settingsResult = await getSiteSettingsWithCacheHint();
+const settings = settingsResult.data;
+if (Astro.cache?.enabled) {
+	Astro.cache.set(settingsResult.cacheHint);
+}
+
+const siteTitle = settings?.title || SITE_NAME;
+const separator = settings?.seo?.titleSeparator?.trim() || "|";
+const defaultDescription =
+	settings?.tagline?.trim() ||
+	"Senior full-stack and frontend engineer building fast, secure web platforms. Based in Richardson, TX.";
+const fullTitle = !title
+	? siteTitle
+	: title === siteTitle ||
+		  title.endsWith(` — ${siteTitle}`) ||
+		  title.endsWith(` | ${siteTitle}`) ||
+		  title.endsWith(` ${separator} ${siteTitle}`)
+		? title
+		: `${title} ${separator} ${siteTitle}`;
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+const canonicalUrl =
+	canonical ?? new URL(Astro.url.pathname, siteOrigin).href;
+const resolvedDescription = description?.trim() || defaultDescription;
+const ogImageUrl = image
+	? image.startsWith("http")
+		? image
+		: new URL(image, siteOrigin).href
+	: new URL("/og.png", siteOrigin).href;
+const ogTitle = pageTitle ?? title ?? siteTitle;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: type,
+	title: fullTitle,
+	pageTitle: ogTitle,
+	description: resolvedDescription,
+	canonical: canonicalUrl,
+	image: ogImageUrl,
+	content,
+	seo: { ogImage: ogImageUrl, robots },
+	siteName: siteTitle,
+});
+
+const isLoggedIn = Boolean(Astro.locals.user);
+const socialLinks = getSocialLinks(settings?.social);
+const githubUrl =
+	socialLinks.find((link) => link.label === "GitHub")?.href ?? GITHUB_URL;
+const linkedinUrl =
+	socialLinks.find((link) => link.label === "LinkedIn")?.href ?? LINKEDIN_URL;
+const themeCookie = resolveThemeCookie(Astro.cookies.get("theme")?.value);
+
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: SITE_NAME,
+	url: siteOrigin,
+	jobTitle: "Software Engineer",
+	sameAs: [githubUrl, linkedinUrl],
+};
+---
+
+<!doctype html>
+<html
+	lang="en"
+	class={themeCookie ?? undefined}
+	style={themeCookie ? `color-scheme: ${themeCookie}` : undefined}
+>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:creator" content="@ryanpdey" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content={`${siteTitle} portfolio preview`} />
+		<meta name="theme-color" content="#5b41d9" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#1a1433" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/logos/logo-dark.svg" />
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={`${siteTitle} RSS Feed`}
+			href="/rss.xml"
+		/>
+		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+		<Font cssVariable="--font-geist-serif" preload />
+		<Font cssVariable="--font-instrument-sans" preload />
+		<Font cssVariable="--font-geist-mono" />
+		<script is:inline>
+			// Apply an explicit theme choice before first paint.
+			// With no cookie, color-scheme: light dark follows the OS.
+			(function () {
+				var match = document.cookie.match(/(?:^|; )theme=([^;]*)/);
+				var theme = match ? decodeURIComponent(match[1]) : null;
+				var root = document.documentElement;
+				if (theme === "dark" || theme === "light") {
+					root.classList.remove("light", "dark");
+					root.classList.add(theme);
+					root.style.colorScheme = theme;
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+		<a href="#main" class="skip-link">Skip to content</a>
+		<div class="site-frame">
+			<Header siteTitle={siteTitle} isLoggedIn={isLoggedIn} />
+
+			<main id="main" tabindex="-1">
+				<slot />
+			</main>
+
+			<Footer
+				siteTitle={siteTitle}
+				githubUrl={githubUrl}
+				linkedinUrl={linkedinUrl}
+				email={CONTACT_EMAIL}
+			/>
+		</div>
+		<EmDashBodyEnd page={pageCtx} />
+
+		<script>
+			const THEME_REGEX = /(?:^|; )theme=([^;]*)/;
+			const root = document.documentElement;
+			const toggles = document.querySelectorAll<HTMLButtonElement>(
+				"[data-theme-toggle]",
+			);
+
+			function resolvedTheme(): "light" | "dark" {
+				if (root.classList.contains("dark")) return "dark";
+				if (root.classList.contains("light")) return "light";
+				return window.matchMedia("(prefers-color-scheme: dark)").matches
+					? "dark"
+					: "light";
+			}
+
+			function applyTheme(theme: "light" | "dark") {
+				const secure = location.protocol === "https:" ? "; Secure" : "";
+				document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax${secure}`;
+				root.classList.remove("light", "dark");
+				root.classList.add(theme);
+				root.style.colorScheme = theme;
+				syncToggles();
+			}
+
+			function syncToggles() {
+				const next = resolvedTheme() === "dark" ? "light" : "dark";
+				toggles.forEach((toggle) => {
+					toggle.setAttribute(
+						"aria-label",
+						next === "dark" ? "Switch to dark theme" : "Switch to light theme",
+					);
+				});
+			}
+
+			function getStoredTheme(): "light" | "dark" | null {
+				const match = document.cookie.match(THEME_REGEX);
+				const theme = match ? decodeURIComponent(match[1]) : null;
+				return theme === "light" || theme === "dark" ? theme : null;
+			}
+
+			const storedTheme = getStoredTheme();
+			if (storedTheme) applyTheme(storedTheme);
+			else syncToggles();
+
+			toggles.forEach((toggle) => {
+				toggle.addEventListener("click", () => {
+					applyTheme(resolvedTheme() === "dark" ? "light" : "dark");
+				});
+			});
+
+			window
+				.matchMedia("(prefers-color-scheme: dark)")
+				.addEventListener("change", () => {
+					if (!getStoredTheme()) syncToggles();
+				});
+		</script>
+
+		<style is:global>
+			/*
+			 * Establish layer order: "base" has lower priority than unlayered
+			 * styles, so theme.css overrides always win regardless of source
+			 * order in the bundled CSS.
+			 */
+			@layer base;
+
+			@layer base {
+				*:where(:not([class*="emdash"]):not([class*="ec-"])),
+				*:where(:not([class*="emdash"]):not([class*="ec-"]))::before,
+				*:where(:not([class*="emdash"]):not([class*="ec-"]))::after {
+					box-sizing: border-box;
+					margin: 0;
+					padding: 0;
+				}
+
+				/*
+				 * Design tokens live in src/styles/tokens.css. Colors are
+				 * defined with light-dark(); these rules pin the scheme when
+				 * the header toggle sets an explicit choice. With no class,
+				 * color-scheme: light dark follows the OS preference. The
+				 * @supports guard keeps the toggle from forcing dark UA form
+				 * controls on browsers stuck on the plain-light fallback.
+				 */
+				@supports (color: light-dark(#000, #fff)) {
+					:root.light {
+						color-scheme: light;
+					}
+
+					:root.dark {
+						color-scheme: dark;
+					}
+				}
+
+				html {
+					scroll-behavior: smooth;
+					-webkit-text-size-adjust: 100%;
+					text-size-adjust: 100%;
+				}
+
+				body {
+					display: flex;
+					flex-direction: column;
+					min-height: 100vh;
+					font-family: var(--font-body);
+					font-size: var(--font-size-base);
+					line-height: var(--leading-normal);
+					color: var(--color-text);
+					background: var(--color-bg);
+					-webkit-font-smoothing: antialiased;
+					-moz-osx-font-smoothing: grayscale;
+				}
+
+				main {
+					flex: 1;
+				}
+
+				main:focus {
+					outline: none;
+				}
+
+				a {
+					color: currentColor;
+					text-decoration-thickness: 1px;
+					text-underline-offset: 0.2em;
+				}
+
+				:where(:not([class*="emdash"]):not([class*="ec-"])):focus-visible {
+					outline: 2px solid var(--color-brand);
+					outline-offset: 3px;
+				}
+
+				.btn:focus-visible,
+				.theme-toggle:focus-visible,
+				.site-nav-toggle:focus-visible,
+				.site-brand:focus-visible,
+				.site-nav a:focus-visible,
+				.site-footer__links a:focus-visible,
+				.contact__email:focus-visible {
+					outline: 2px solid var(--color-brand);
+					outline-offset: 3px;
+				}
+
+				img,
+				video {
+					max-width: 100%;
+					height: auto;
+					display: block;
+				}
+
+				button {
+					font: inherit;
+					color: inherit;
+				}
+
+				h1,
+				h2,
+				h3 {
+					font-family: var(--font-heading);
+					font-weight: 400;
+					font-style: normal;
+					font-synthesis: none;
+					line-height: var(--text-section--line-height);
+					letter-spacing: var(--text-section--letter-spacing);
+					text-wrap: balance;
+					overflow-wrap: break-word;
+				}
+
+				h1 {
+					font-size: var(--text-page-title);
+					line-height: var(--text-page-title--line-height);
+					letter-spacing: var(--text-page-title--letter-spacing);
+				}
+
+				h2 {
+					font-size: var(--text-section);
+				}
+
+				h3 {
+					font-size: var(--text-card-title);
+					line-height: var(--text-card-title--line-height);
+					letter-spacing: var(--text-card-title--letter-spacing);
+				}
+
+				h4,
+				h5,
+				h6 {
+					font-family: var(--font-body);
+					font-weight: 600;
+					font-style: normal;
+					line-height: 1.4;
+					letter-spacing: 0;
+					text-wrap: balance;
+					overflow-wrap: break-word;
+				}
+
+				h4 {
+					font-size: 1.0625rem;
+				}
+
+				p {
+					text-wrap: pretty;
+					overflow-wrap: break-word;
+				}
+
+				::selection {
+					background: var(--color-text);
+					color: var(--color-bg);
+				}
+
+				@media (prefers-reduced-motion: reduce) {
+					html {
+						scroll-behavior: auto;
+					}
+
+					*,
+					*::before,
+					*::after {
+						animation-duration: 0.01ms !important;
+						animation-iteration-count: 1 !important;
+						transition-duration: 0.01ms !important;
+					}
+				}
+
+				/* Shared building blocks used by every page */
+
+				/* Content frame: page margins at the edges, capped on wide screens */
+				.frame {
+					width: 100%;
+					max-width: var(--frame-width);
+					margin-inline: auto;
+					padding-inline: var(--page-margin);
+				}
+
+				/* Compact metadata labels — never uppercase eyebrows */
+				.label {
+					font-family: var(--font-label);
+					font-size: var(--text-caption);
+					font-weight: 500;
+					font-variant-numeric: tabular-nums;
+					line-height: var(--text-caption--line-height);
+					letter-spacing: 0;
+					text-transform: none;
+					color: var(--color-muted);
+				}
+
+				/*
+				 * Image frame. Set the aspect ratio on the frame; the image
+				 * fills it. Inside a link, or an element with .media-group
+				 * (a card with separate image and title links), the image
+				 * zooms slightly on hover and keyboard focus.
+				 */
+				.media {
+					position: relative;
+					overflow: hidden;
+					background: var(--color-fill);
+				}
+
+				.media :is(img, picture, video) {
+					display: block;
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+
+				.media img {
+					transition: scale var(--duration-media) var(--ease-out);
+				}
+
+				.media::after {
+					content: "";
+					position: absolute;
+					inset: 0;
+					box-shadow: inset 0 0 0 1px var(--color-image-outline);
+					pointer-events: none;
+				}
+
+				:is(a:hover, a:focus-visible) .media img,
+				.media-group:is(:hover, :has(a:focus-visible)) .media img {
+					scale: 1.03;
+				}
+
+				/* Text link with a trailing arrow */
+				.arrow-link {
+					display: inline-flex;
+					align-items: center;
+					gap: 0.4em;
+					max-width: 100%;
+					font-weight: 500;
+					color: var(--color-text);
+					text-decoration-line: underline;
+					text-decoration-color: transparent;
+					transition: text-decoration-color var(--transition-base);
+				}
+
+				.arrow-link:is(:hover, :focus-visible) {
+					text-decoration-color: currentColor;
+				}
+
+				.arrow-link svg {
+					flex: none;
+					width: 1em;
+					height: 1em;
+					transition: translate var(--transition-base);
+				}
+
+				.arrow-link:is(:hover, :focus-visible) svg {
+					translate: 3px 0;
+				}
+
+				.arrow-link svg:dir(rtl) {
+					scale: -1 1;
+				}
+
+				.arrow-link:is(:hover, :focus-visible) svg:dir(rtl) {
+					translate: -3px 0;
+				}
+
+				/* Leading arrow that points back, as in "← Index" */
+				.arrow-link--back svg {
+					scale: -1 1;
+				}
+
+				.arrow-link--back:is(:hover, :focus-visible) svg {
+					translate: -3px 0;
+				}
+
+				.arrow-link--back svg:dir(rtl) {
+					scale: 1 1;
+				}
+
+				.arrow-link--back:is(:hover, :focus-visible) svg:dir(rtl) {
+					translate: 3px 0;
+				}
+
+				/* Pill buttons, for empty states and other calls to action */
+				.btn {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					gap: 0.5em;
+					min-height: 44px;
+					padding: 0.625rem 1.375rem;
+					border: 1px solid var(--color-brand);
+					border-radius: var(--radius-full);
+					background: var(--color-brand);
+					color: var(--color-on-brand);
+					font-size: var(--font-size-sm);
+					font-weight: 500;
+					line-height: 1.25;
+					text-align: center;
+					text-decoration: none;
+					cursor: pointer;
+					transition:
+						background-color var(--transition-fast),
+						border-color var(--transition-fast),
+						color var(--transition-fast);
+				}
+
+				.btn:is(:hover, :focus-visible) {
+					border-color: color-mix(in srgb, var(--color-brand) 80%, var(--color-bg));
+					background: color-mix(in srgb, var(--color-brand) 80%, var(--color-bg));
+				}
+
+				.btn--ghost {
+					border-color: var(--color-border-strong);
+					background: transparent;
+					color: var(--color-text);
+				}
+
+				.btn--ghost:is(:hover, :focus-visible) {
+					border-color: var(--color-text);
+					background: transparent;
+				}
+
+				.sr-only {
+					position: absolute;
+					width: 1px;
+					height: 1px;
+					padding: 0;
+					margin: -1px;
+					overflow: hidden;
+					clip-path: inset(50%);
+					white-space: nowrap;
+					border: 0;
+				}
+
+				.skip-link {
+					position: fixed;
+					inset-block-start: var(--spacing-sm);
+					inset-inline-start: var(--spacing-sm);
+					z-index: 100;
+					padding: var(--spacing-sm) var(--spacing-md);
+					border-radius: var(--radius-full);
+					background: var(--color-brand);
+					color: var(--color-on-brand);
+					font-size: var(--font-size-sm);
+					font-weight: 500;
+					text-decoration: none;
+					translate: 0 calc(-100% - var(--spacing-md));
+					transition: translate var(--transition-fast);
+				}
+
+				.skip-link:focus-visible {
+					translate: 0 0;
+				}
+
+				@media (prefers-reduced-motion: reduce) {
+					.media img,
+					.arrow-link svg {
+						transition: none;
+					}
+
+					:is(a:hover, a:focus-visible) .media img,
+					.media-group:is(:hover, :has(a:focus-visible)) .media img {
+						scale: none;
+					}
+				}
+			}
+
+			/* EmDash's image component gives its plain <img> fallback an unlayered height */
+			.media img.emdash-image-media {
+				height: 100%;
+			}
+		</style>
+	</body>
+</html>

@@ -1,0 +1,87 @@
+/*
+  Intentional motion — keep sparse (hero, work hover, theme fade).
+  Honors prefers-reduced-motion via Base global rules + local guards.
+*/
+
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		translate: 0 0.85rem;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.motion-fade-up {
+	animation: fade-up 700ms var(--ease-out) both;
+}
+
+.motion-fade-up-delay {
+	animation: fade-up 700ms var(--ease-out) 120ms both;
+}
+
+.motion-fade-up-delay-2 {
+	animation: fade-up 700ms var(--ease-out) 220ms both;
+}
+
+.site-header {
+	transition: background-color 280ms var(--ease-out),
+		border-color 280ms var(--ease-out),
+		backdrop-filter 280ms var(--ease-out);
+}
+
+.site-header__bar {
+	backdrop-filter: blur(12px);
+}
+
+body {
+	transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out);
+}
+
+.site-nav a {
+	position: relative;
+	transition: color var(--transition-base);
+}
+
+.site-nav a::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	height: 1px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 280ms var(--ease-out);
+}
+
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
+	transform: scaleX(1);
+}
+
+.site-nav a[aria-current="page"] {
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.motion-fade-up,
+	.motion-fade-up-delay,
+	.motion-fade-up-delay-2 {
+		animation: none;
+	}
+
+	.site-nav a::after {
+		transition: none;
+	}
+}
