@@ -1849,7 +1849,7 @@
 				"status": "published",
 				"data": {
 					"title": "Enterprise DevEx, Monorepo & Security Catalogs",
-					"summary": "Internal developer platform for NAPP, REST View, and UI View: shared design system, combined app repos, security catalogs, and a Docs Portal. A single monorepo is planned for 2027.",
+					"summary": "Internal developer platform for NAPP, REST View, and UI View: shared design system, combined app repos, and security catalogs. A single monorepo is planned for 2027.",
 					"tagline": "Internal developer platform for NAPP, REST View, and UI View, with a shared design system, combined app repositories, and a monorepo planned for 2027.",
 					"category": "Platform",
 					"organization": "Florida Blue",
@@ -2188,7 +2188,7 @@
 								{
 									"_type": "span",
 									"_key": "devex-35",
-									"text": "Docs Portal & CI/CD Modernization"
+									"text": "CI/CD Modernization"
 								}
 							]
 						},
@@ -2200,20 +2200,7 @@
 								{
 									"_type": "span",
 									"_key": "devex-37",
-									"text": "Created a centralized React/Markdown documentation portal that cut new-engineer onboarding time by "
-								},
-								{
-									"_type": "span",
-									"_key": "devex-38",
-									"text": "~50%",
-									"marks": [
-										"strong"
-									]
-								},
-								{
-									"_type": "span",
-									"_key": "devex-39",
-									"text": ", mentored interns, and led the Cybersecurity engineering team's migration from GitLab/Jenkins to "
+									"text": "Mentored interns and led the Cybersecurity engineering team's migration from GitLab/Jenkins to "
 								},
 								{
 									"_type": "span",
