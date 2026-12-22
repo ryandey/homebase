@@ -10,16 +10,16 @@ const stackTitleId = `${idPrefix}-stack-title`;
 const stackDescId = `${idPrefix}-stack-desc`;
 
 const apps = [
-	{ name: "NAPP", y: 58 },
-	{ name: "REST View", y: 158 },
-	{ name: "UI View", y: 258 },
+	{ name: "NAPP", y: 56 },
+	{ name: "REST View", y: 168 },
+	{ name: "UI View", y: 280 },
 ];
 ---
 
 <figure class="mono-diagram">
 	<svg
 		class="mono-diagram__svg mono-diagram__svg--wide"
-		viewBox="0 0 760 400"
+		viewBox="0 0 760 500"
 		role="img"
 		aria-labelledby={`${wideTitleId} ${wideDescId}`}
 	>
@@ -44,51 +44,55 @@ const apps = [
 					<text class="mono-muted" x="12" y={app.y - 8}>
 						{app.name}
 					</text>
-					<rect class="mono-repo" x="12" y={app.y} width="108" height="32" rx="7"></rect>
+					<rect class="mono-repo" x="12" y={app.y} width="132" height="32" rx="7"></rect>
 					<text class="mono-mono" x="24" y={app.y + 21}>
 						API repo
 					</text>
-					<rect class="mono-repo" x="128" y={app.y} width="100" height="32" rx="7"></rect>
-					<text class="mono-mono" x="140" y={app.y + 21}>
+					<rect class="mono-repo" x="12" y={app.y + 38} width="132" height="32" rx="7"></rect>
+					<text class="mono-mono" x="24" y={app.y + 59}>
 						UI repo
 					</text>
 					<path
 						class="mono-flow"
-						d={`M228 ${app.y + 16} C 252 ${app.y + 16}, 260 ${app.y + 28}, 284 ${app.y + 28}`}
+						d={`M144 ${app.y + 16} C 196 ${app.y + 16}, 220 ${app.y + 35}, 284 ${app.y + 35}`}
 					></path>
-					<rect class="mono-combined" x="284" y={app.y + 4} width="168" height="48" rx="8"></rect>
-					<text class="mono-body" x="298" y={app.y + 24}>
+					<path
+						class="mono-flow"
+						d={`M144 ${app.y + 54} C 196 ${app.y + 54}, 220 ${app.y + 35}, 284 ${app.y + 35}`}
+					></path>
+					<rect class="mono-combined" x="284" y={app.y + 11} width="168" height="48" rx="8"></rect>
+					<text class="mono-body" x="298" y={app.y + 31}>
 						{app.name}
 					</text>
-					<text class="mono-muted" x="298" y={app.y + 42}>
+					<text class="mono-muted" x="298" y={app.y + 49}>
 						API + UI
 					</text>
 					<path
 						class="mono-flow mono-flow--planned"
-						d={`M452 ${app.y + 28} C 492 ${app.y + 28}, 508 188, 536 188`}
+						d={`M452 ${app.y + 35} C 492 ${app.y + 35}, 508 230, 536 230`}
 					></path>
 				</g>
 			))
 		}
 
-		<rect class="mono-shell" x="536" y="78" width="212" height="248" rx="12"></rect>
-		<text class="mono-title" x="552" y="106">Monorepo</text>
-		<text class="mono-mono mono-muted" x="552" y="126">apps/</text>
+		<rect class="mono-shell" x="536" y="108" width="212" height="268" rx="12"></rect>
+		<text class="mono-title" x="552" y="136">Monorepo</text>
+		<text class="mono-mono mono-muted" x="552" y="156">apps/</text>
 		{
 			apps.map((app, index) => (
 				<g>
 					<rect
 						class="mono-app"
 						x="552"
-						y={142 + index * 56}
+						y={174 + index * 62}
 						width="180"
-						height="46"
+						height="50"
 						rx="8"
 					></rect>
-					<text class="mono-body" x="566" y={162 + index * 56}>
+					<text class="mono-body" x="566" y={195 + index * 62}>
 						{app.name}
 					</text>
-					<text class="mono-muted" x="566" y={178 + index * 56}>
+					<text class="mono-muted" x="566" y={213 + index * 62}>
 						API + UI
 					</text>
 				</g>
@@ -98,7 +102,7 @@ const apps = [
 
 	<svg
 		class="mono-diagram__svg mono-diagram__svg--stack"
-		viewBox="0 0 320 640"
+		viewBox="0 0 320 760"
 		role="img"
 		aria-labelledby={`${stackTitleId} ${stackDescId}`}
 	>
@@ -113,18 +117,18 @@ const apps = [
 		<text class="mono-stage" x="12" y="22">6 repos</text>
 		{
 			apps.map((app, index) => {
-				const y = 36 + index * 70;
+				const y = 36 + index * 108;
 				return (
 					<g>
-						<text class="mono-muted" x="12" y={y + 18}>
+						<text class="mono-muted" x="12" y={y + 14}>
 							{app.name}
 						</text>
-						<rect class="mono-repo" x="96" y={y} width="100" height="30" rx="7"></rect>
-						<text class="mono-mono" x="108" y={y + 20}>
+						<rect class="mono-repo" x="108" y={y} width="196" height="30" rx="7"></rect>
+						<text class="mono-mono" x="120" y={y + 20}>
 							API repo
 						</text>
-						<rect class="mono-repo" x="204" y={y} width="100" height="30" rx="7"></rect>
-						<text class="mono-mono" x="216" y={y + 20}>
+						<rect class="mono-repo" x="108" y={y + 36} width="196" height="30" rx="7"></rect>
+						<text class="mono-mono" x="120" y={y + 56}>
 							UI repo
 						</text>
 					</g>
@@ -132,35 +136,35 @@ const apps = [
 			})
 		}
 
-		<text class="mono-muted" x="12" y="252">May – Sep</text>
-		<path class="mono-flow" d="M160 258 L160 274"></path>
-		<text class="mono-stage" x="12" y="294">3 combined repos</text>
+		<text class="mono-muted" x="12" y="372">May – Sep</text>
+		<path class="mono-flow" d="M160 378 L160 394"></path>
+		<text class="mono-stage" x="12" y="414">3 combined repos</text>
 		{
 			apps.map((app, index) => (
 				<g>
 					<rect
 						class="mono-combined"
 						x="12"
-						y={308 + index * 48}
+						y={428 + index * 48}
 						width="296"
 						height="40"
 						rx="8"
 					></rect>
-					<text class="mono-body" x="26" y={333 + index * 48}>
+					<text class="mono-body" x="26" y={453 + index * 48}>
 						{app.name} · API + UI
 					</text>
 				</g>
 			))
 		}
 
-		<text class="mono-muted" x="12" y="466">Planned 2027</text>
-		<path class="mono-flow mono-flow--planned" d="M160 472 L160 488"></path>
-		<text class="mono-stage" x="12" y="508">1 monorepo</text>
-		<rect class="mono-shell" x="12" y="520" width="296" height="108" rx="12"></rect>
-		<text class="mono-title" x="28" y="546">Monorepo</text>
-		<text class="mono-mono mono-muted" x="118" y="546">apps/</text>
-		<text class="mono-body" x="28" y="574">NAPP · REST View · UI View</text>
-		<text class="mono-muted" x="28" y="596">Each app keeps API + UI together</text>
+		<text class="mono-muted" x="12" y="586">Planned 2027</text>
+		<path class="mono-flow mono-flow--planned" d="M160 592 L160 608"></path>
+		<text class="mono-stage" x="12" y="628">1 monorepo</text>
+		<rect class="mono-shell" x="12" y="640" width="296" height="108" rx="12"></rect>
+		<text class="mono-title" x="28" y="666">Monorepo</text>
+		<text class="mono-mono mono-muted" x="118" y="666">apps/</text>
+		<text class="mono-body" x="28" y="694">NAPP · REST View · UI View</text>
+		<text class="mono-muted" x="28" y="716">Each app keeps API + UI together</text>
 	</svg>
 
 	<figcaption class="mono-diagram__caption">
