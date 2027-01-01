@@ -24,5 +24,18 @@
 		"rankSpacing": 36,
 		"diagramPadding": 8,
 		"useMaxWidth": false
+	},
+	"architecture": {
+		"useMaxWidth": false,
+		"padding": 16,
+		"iconSize": 56,
+		"fontSize": 16,
+		"randomize": false,
+		"nodeSeparation": 36,
+		"idealEdgeLengthMultiplier": 1.15,
+		"edgeElasticity": 0.45,
+		"numIter": 2500,
+		"seed": 1,
+		"archEdgeWidth": "1px"
 	}
 }

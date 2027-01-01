@@ -22,8 +22,8 @@ const figures = {
 		wide: splitWide,
 		stack: splitStack,
 		caption:
-			"Split-plane topology separating always-on routing, search, and queueing on the home server from ephemeral GPU inference on the gaming desktop.",
-		alt: "Home server control plane with LiteLLM, Hermes Agent, Open WebUI, SearXNG, and a SQLite gaming queue, connected over authenticated Tailscale to a gaming desktop running llama-swap on a 28 GB VRAM pool with 4 GB reserved.",
+			"MacBook, iPad, and iPhone reach the home-server control plane over Tailscale HTTPS ACL. LiteLLM sends private and idle hybrid work to the gaming desktop RTX 5090 models, and public burst web traffic to Vercel AI Gateway Hobby with OpenRouter ZDR failover.",
+		alt: "MacBook, iPad, and iPhone connect over a Tailscale HTTPS ACL to the home server control plane with Hermes Agent, Open WebUI, SearXNG, LiteLLM Policy Router, a SQLite gaming queue, and Postgres metadata logs. LiteLLM sends private and idle hybrid work to a gaming desktop RTX 5090 running llama-swap on a 28 GB pool with Gemma 4 MoE, Muse Glimmer 1.5, Qwen4 MoE, Nomic Embed in CPU RAM, and host-only Claude Code and Copilot MCP, and sends public burst web traffic to Vercel AI Gateway Hobby, failing over to OpenRouter ZDR on cap or 429.",
 	},
 	"tachyon-latency": {
 		wide: latencyWide,
@@ -83,7 +83,7 @@ if (!figure) {
 		color: var(--color-text);
 	}
 
-	.tachyon-diagram__art :global(svg) {
+	.tachyon-diagram__art :global(svg[aria-roledescription]) {
 		display: block;
 		width: 100%;
 		height: auto;
@@ -91,7 +91,14 @@ if (!figure) {
 		overflow: visible;
 	}
 
-	.tachyon-diagram__art--stack :global(svg) {
+	.tachyon-diagram__art :global(svg[aria-roledescription] svg) {
+		display: inline;
+		width: auto;
+		height: auto;
+		max-width: none;
+	}
+
+	.tachyon-diagram__art--stack :global(svg[aria-roledescription]) {
 		max-width: 100% !important;
 	}
 
