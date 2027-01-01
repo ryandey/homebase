@@ -7,6 +7,8 @@ import {
 } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import CaseDecisionList from "../../components/CaseDecisionList.astro";
+import CaseSpecList from "../../components/CaseSpecList.astro";
 import CaseStudyDiagram from "../../components/CaseStudyDiagram.astro";
 import { splitCaseStudyBody } from "../../utils/case-study-body";
 import { absoluteImageUrl } from "../../utils/media";
@@ -69,6 +71,12 @@ const metrics = project.data.metrics ?? [];
 const stack = project.data.tech_stack ?? [];
 const ids = diagramIds(project.data.diagram_ids);
 const segments = splitCaseStudyBody(project.data.body, ids);
+const caseStudyPortableText = {
+	type: {
+		caseSpecList: CaseSpecList,
+		caseDecisionList: CaseDecisionList,
+	},
+};
 ---
 
 <Base
@@ -180,7 +188,10 @@ const segments = splitCaseStudyBody(project.data.body, ids);
 						/>
 					) : (
 						<div class="case-study-prose prose">
-							<PortableText value={segment.blocks} />
+							<PortableText
+								value={segment.blocks}
+								components={caseStudyPortableText}
+							/>
 						</div>
 					),
 				)

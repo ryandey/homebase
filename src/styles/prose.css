@@ -79,7 +79,7 @@
 		margin-block-start: 0;
 	}
 
-	.prose > :is(p, ul, ol, h4, h5, h6) {
+	.prose > :is(p, ul, ol, h4, h5, h6, .case-specs, .case-decisions) {
 		max-width: var(--measure);
 	}
 

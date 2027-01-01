@@ -45,25 +45,37 @@
 		"body": [
 			{
 				"_type": "block",
-				"_key": "tachyon-b-2",
+				"_key": "tachyon-b-1",
 				"style": "h2",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-1",
+						"_key": "tachyon-s-2",
 						"text": "Overview"
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-4",
+				"_key": "tachyon-b-3",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-3",
-						"text": "I wanted a fast, private AI agent stack reachable from my laptop, tablet, and phone without buying a dedicated GPU server or sending sensitive context to third-party APIs. Tachyon splits the workload across two machines I already owned, cutting multi-step agent latency from ~118s to ~24s, keeping cloud API spend between $0 and $5 a month, and releasing 100% of the GPU for gaming in under 3 seconds."
+						"_key": "tachyon-s-4",
+						"text": "I wanted a fast, private AI agent stack reachable from my laptop, tablet, and phone without buying a dedicated GPU server or sending sensitive context to third-party APIs. Tachyon runs on a Windows gaming desktop with an RTX 5090, 32 GB VRAM, and 64 GB RAM, plus an always-on Unraid home server. It splits the workload across those two machines I already owned, cutting multi-step agent latency from ~118s to ~24s, keeping cloud API spend between $0 and $5 a month, and releasing 100% of the GPU for gaming in under 3 seconds."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-5",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-6",
+						"text": "The Problem: Reusing a Gaming GPU Without Compromising Privacy"
 					}
 				]
 			},
@@ -74,42 +86,34 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-5",
-						"text": "Hardware: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-6",
-						"text": "Windows gaming desktop with RTX 5090, 32 GB VRAM, and 64 GB RAM + always-on Unraid home server"
+						"_key": "tachyon-s-8",
+						"text": "Most self-hosted AI setups force an ugly trade-off. Either you spend $4,000+ on dedicated GPU hardware that sits idle half the day, or you send personal data to cloud APIs and watch agent loops burn through credits."
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-10",
+				"_key": "tachyon-b-9",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-8",
-						"text": "Stack: ",
-						"marks": [
-							"strong"
-						]
-					},
+						"_key": "tachyon-s-10",
+						"text": "I already had an RTX 5090 gaming desktop and an always-on Unraid home server. The goal was turning them into one dependable system under three constraints: personal email, financial context, and proprietary code stay strictly local; launching a game automatically reclaims all 32 GB of VRAM without breaking active workflows; and the same agent stays reachable from my MacBook, iPad, and iPhone through Discord DM or the Hermes app, alongside Open WebUI for browser chat and a local Claude Code CLI on the desktop for repository work."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-11",
+				"style": "h2",
+				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-9",
-						"text": "Basalt NVFP4, llama-swap, llama.cpp, LiteLLM, Postgres, Hermes Agent, Open WebUI, SearXNG, Tailscale, PowerShell, SQLite"
+						"_key": "tachyon-s-12",
+						"text": "Split-Plane Architecture: Control on the Home Server, Compute on the Desktop"
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
@@ -118,54 +122,80 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-11",
-						"text": "Outcomes: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-12",
-						"text": "~4.9x faster multi-step workflows, down from ~118s to ~24s; <3s full VRAM reclaim; $0 to $5/mo cloud API spend; zero public exposure"
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-15",
-				"style": "h2",
-				"children": [
-					{
-						"_type": "span",
 						"_key": "tachyon-s-14",
-						"text": "The Problem: Reusing a Gaming GPU Without Compromising Privacy"
+						"text": "Tachyon separates always-on orchestration from ephemeral GPU compute over a private Tailscale mesh configured with tagged devices and explicit zero-trust ACL policies. Only explicitly authorized device tags can reach the control plane or the inference node, and nothing is exposed to the public internet."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-17",
+				"_key": "tachyon-b-15",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
 						"_key": "tachyon-s-16",
-						"text": "Most self-hosted AI setups force an ugly trade-off. Either you spend $4,000+ on dedicated GPU hardware that sits idle half the day, or you send personal data to cloud APIs and watch agent loops burn through credits."
+						"text": "The home server runs the always-on control plane, hosting five containerized services on an isolated localhost Docker network behind Tailscale HTTPS:"
+					}
+				]
+			},
+			{
+				"_type": "caseSpecList",
+				"_key": "tachyon-specs-17",
+				"items": [
+					{
+						"name": "LiteLLM",
+						"detail": "Acts as the OpenAI-compatible proxy and policy router."
+					},
+					{
+						"name": "Hermes Agent",
+						"detail": "Handles multi-client orchestration and delegation."
+					},
+					{
+						"name": "Open WebUI",
+						"detail": "Provides direct browser chat."
+					},
+					{
+						"name": "SearXNG",
+						"detail": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
+					},
+					{
+						"name": "SQLite gaming queue",
+						"detail": "Holds private jobs whenever the desktop GPU is unavailable."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-19",
+				"_key": "tachyon-b-18",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-18",
-						"text": "I already had an RTX 5090 gaming desktop and an always-on Unraid home server. The goal was turning them into one dependable system under three constraints: personal email, financial context, and proprietary code stay strictly local; launching a game automatically reclaims all 32 GB of VRAM without breaking active workflows; and the same agent stays reachable from my MacBook, iPad, and iPhone through Discord DM or the Hermes app, alongside Open WebUI for browser chat and a local Claude Code CLI on the desktop for repository work."
+						"_key": "tachyon-s-19",
+						"text": "The gaming desktop operates as an ephemeral GPU worker over authenticated Tailscale transport. llama-swap manages a 28 GB VRAM pool, reserving 4 GB for Windows, triple-monitor display overhead, and CUDA."
+					}
+				]
+			},
+			{
+				"_type": "caseSpecList",
+				"_key": "tachyon-specs-20",
+				"items": [
+					{
+						"name": "Fast Triage & Default Router",
+						"detail": "Gemma 4 MoE on Basalt. High throughput, built-in vision, speculative decoding, and 4-slot batching handle quick tool routing without tying up the GPU."
+					},
+					{
+						"name": "Local Coding & Synthesis",
+						"detail": "Muse Glimmer 1.5 on Basalt. Strong local coding quality with dynamic vision, speculative decoding, and 4-slot batching for concurrent turns."
+					},
+					{
+						"name": "Deep Reasoning",
+						"detail": "Qwen4 MoE on Basalt. Higher-capacity reasoning model loaded on demand when the default router needs deeper multi-step analysis."
+					},
+					{
+						"name": "Embeddings",
+						"detail": "Nomic Embed on CPU-pinned llama.cpp. Pinned permanently to system RAM so retrieval never evicts an active LLM or triggers a GPU swap."
 					}
 				]
 			},
@@ -176,8 +206,8 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-20",
-						"text": "Split-Plane Architecture: Control on the Home Server, Compute on the Desktop"
+						"_key": "tachyon-s-22",
+						"text": "From 118s to 24s: Fixing the Phase 1 Bottlenecks"
 					}
 				]
 			},
@@ -188,8 +218,8 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-22",
-						"text": "Tachyon separates always-on orchestration from ephemeral GPU compute over a private Tailscale mesh configured with tagged devices and explicit zero-trust ACL policies. Only explicitly authorized device tags can reach the control plane or the inference node, and nothing is exposed to the public internet."
+						"_key": "tachyon-s-24",
+						"text": "Phase 1 ran 100% locally on llama.cpp serving 4-bit GGUF models one at a time. Single-turn chat felt fine, but a representative 5-step agent workflow covering three web research subtasks, code synthesis, and a final summary took ~118 seconds."
 					}
 				]
 			},
@@ -200,54 +230,60 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-24",
-						"text": "The home server runs the always-on control plane, hosting five containerized services on an isolated localhost Docker network behind Tailscale HTTPS:"
+						"_key": "tachyon-s-26",
+						"text": "Profiling exposed three bottlenecks: the three research subtasks queued serially behind a single GPU slot, swapping between fast, coding, and reasoning models added ~12s per cold load plus full KV-cache recomputation, and default client configs clamped effective context to 65K tokens without end-to-end local vision."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-28",
+				"_key": "tachyon-b-27",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-26",
-						"text": "LiteLLM: ",
-						"marks": [
-							"strong"
-						]
+						"_key": "tachyon-s-28",
+						"text": "Phase 2 fixed the latency from both sides:"
+					}
+				]
+			},
+			{
+				"_type": "caseSpecList",
+				"_key": "tachyon-specs-29",
+				"items": [
+					{
+						"name": "Moved GPU LLMs to Basalt with NVFP4 quantization",
+						"detail": "Native Blackwell FP4 weights cut footprints by roughly 25%, making room for 4-slot continuous batching, quantized KV caches, NVMe disk KV-cache persistence, dynamic local vision, and speculative decoding."
 					},
 					{
-						"_type": "span",
-						"_key": "tachyon-s-27",
-						"text": "acts as the OpenAI-compatible proxy and policy router."
+						"name": "Fanned out public research to cloud workers",
+						"detail": "Hermes multi-agent delegation runs non-sensitive web research concurrently in the cloud while keeping the desktop GPU warm for private code and synthesis."
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-31",
+				"_key": "tachyon-b-30",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-29",
-						"text": "Hermes Agent: ",
-						"marks": [
-							"strong"
-						]
-					},
+						"_key": "tachyon-s-31",
+						"text": "The same 5-step workflow dropped from ~118s to ~24s, roughly 4.9x faster, reclaiming about 94 seconds per run."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-32",
+				"style": "h2",
+				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-30",
-						"text": "handles multi-client orchestration and delegation."
+						"_key": "tachyon-s-33",
+						"text": "Privacy by Architecture and Cloud Economics"
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
@@ -256,20 +292,28 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-32",
-						"text": "Open WebUI: ",
-						"marks": [
-							"strong"
-						]
+						"_key": "tachyon-s-35",
+						"text": "Prompt instructions are a weak security control. Tachyon enforces data boundaries inside LiteLLM routing rules, subagent tool caps, and storage settings instead:"
+					}
+				]
+			},
+			{
+				"_type": "caseSpecList",
+				"_key": "tachyon-specs-36",
+				"items": [
+					{
+						"name": "Private lane",
+						"detail": "Fail-closed by design. Sensitive coding, personal context, and deep reasoning stay locked to the gaming desktop with cloud fallbacks disabled. If the GPU is busy gaming, requests queue locally rather than spilling to external APIs."
 					},
 					{
-						"_type": "span",
-						"_key": "tachyon-s-33",
-						"text": "provides direct browser chat."
+						"name": "Hybrid lane",
+						"detail": "Local-first for general web tasks. Requests run on the desktop GPU when idle and spill automatically to cloud workers during Gaming Mode or downtime, capped strictly to public web tools."
+					},
+					{
+						"name": "Cloud lane",
+						"detail": "Public parallel fan-out for non-sensitive bursts. Workloads dispatch to Nemotron Lightning for fast web work, DeepSeek Flash for 1M-context code bursts, and Nemotron Super VL for 1M-context multimodal research."
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
@@ -278,164 +322,154 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-35",
-						"text": "SearXNG: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-36",
-						"text": "runs shared self-hosted metasearch backing both Hermes and Open WebUI."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-40",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
 						"_key": "tachyon-s-38",
-						"text": "SQLite gaming queue: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-39",
-						"text": "holds private jobs whenever the desktop GPU is unavailable."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-42",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-41",
-						"text": "The gaming desktop operates as an ephemeral GPU worker over authenticated Tailscale transport. llama-swap manages a 28 GB VRAM pool, reserving 4 GB for Windows, triple-monitor display overhead, and CUDA."
+						"text": "Three structural guardrails back those lanes. Delegated cloud subagents cannot inherit private MCP tools like Gmail and are restricted strictly to web search. The Copilot Money MCP server runs exclusively inside the local Claude Code CLI on the desktop, unreachable from the home server or Hermes. LiteLLM writes usage logs to Postgres in metadata-only mode, recording token counts, latency, model, and spend with zero prompt or completion text stored."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-45",
+				"_key": "tachyon-b-39",
 				"style": "normal",
 				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-40",
+						"text": "Cloud bursts pass through a three-tier waterfall that keeps 90%+ of token volume off paid APIs:"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-41",
+				"style": "normal",
+				"listItem": "number",
+				"level": 1,
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-42",
+						"text": "Local RTX 5090: ",
+						"marks": [
+							"strong"
+						]
+					},
 					{
 						"_type": "span",
 						"_key": "tachyon-s-43",
-						"text": "Fast Triage & Default Router: ",
+						"text": "Zero API fees, only marginal electricity over idle. It handles all private and idle hybrid traffic. Running a workstation GPU is not literally free on a power bill, but reusing hardware already on the desk avoids both recurring token fees and a dedicated server purchase."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-44",
+				"style": "normal",
+				"listItem": "number",
+				"level": 1,
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-45",
+						"text": "Vercel AI Gateway Hobby Tier: ",
 						"marks": [
 							"strong"
 						]
 					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-44",
-						"text": "Gemma 4 MoE on Basalt. High throughput, built-in vision, speculative decoding, and 4-slot batching handle quick tool routing without tying up the GPU."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-48",
-				"style": "normal",
-				"children": [
 					{
 						"_type": "span",
 						"_key": "tachyon-s-46",
-						"text": "Local Coding & Synthesis: ",
+						"text": "Free at $0/mo via the $5 per 30-day credit, with prompt-training opt-out enabled. The account stays strictly card-free, since adding a card permanently forfeits the free Hobby credit. At low per-million-token Nemotron rates, that credit covers roughly 30M to 80M tokens per month."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-47",
+				"style": "normal",
+				"listItem": "number",
+				"level": 1,
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-48",
+						"text": "OpenRouter Zero Data Retention Overflow: ",
 						"marks": [
 							"strong"
 						]
 					},
 					{
 						"_type": "span",
-						"_key": "tachyon-s-47",
-						"text": "Muse Glimmer 1.5 on Basalt. Strong local coding quality with dynamic vision, speculative decoding, and 4-slot batching for concurrent turns."
+						"_key": "tachyon-s-49",
+						"text": "Roughly $1 to $5/mo prepaid, used only when Vercel hits its free cap or rate-limits. It adds zero token markup beyond a small funding fee, enforces strict Zero Data Retention at both the account and per-request levels, and handles low-cost DeepSeek Flash overflow for 1M-context bursts."
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-51",
+				"_key": "tachyon-b-50",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-51",
+						"text": "Gaming Mode: Reclaiming 32 GB VRAM in Under 3 Seconds"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-52",
 				"style": "normal",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-49",
-						"text": "Deep Reasoning: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-50",
-						"text": "Qwen4 MoE on Basalt. Higher-capacity reasoning model loaded on demand when the default router needs deeper multi-step analysis."
+						"_key": "tachyon-s-53",
+						"text": "A lightweight PowerShell watcher on the gaming desktop coordinates GPU handoff across four states:"
 					}
-				],
-				"listItem": "bullet",
-				"level": 1
+				]
 			},
 			{
 				"_type": "block",
 				"_key": "tachyon-b-54",
 				"style": "normal",
+				"listItem": "number",
+				"level": 1,
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-52",
-						"text": "Embeddings: ",
+						"_key": "tachyon-s-55",
+						"text": "Normal: ",
 						"marks": [
 							"strong"
 						]
 					},
 					{
 						"_type": "span",
-						"_key": "tachyon-s-53",
-						"text": "Nomic Embed on CPU-pinned llama.cpp. Pinned permanently to system RAM so retrieval never evicts an active LLM or triggers a GPU swap."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-56",
-				"style": "h2",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-55",
-						"text": "From 118s to 24s: Fixing the Phase 1 Bottlenecks"
+						"_key": "tachyon-s-56",
+						"text": "Basalt serves local models while the watcher polls for running game processes."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-58",
+				"_key": "tachyon-b-57",
 				"style": "normal",
+				"listItem": "number",
+				"level": 1,
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-57",
-						"text": "Phase 1 ran 100% locally on llama.cpp serving 4-bit GGUF models one at a time. Single-turn chat felt fine, but a representative 5-step agent workflow covering three web research subtasks, code synthesis, and a final summary took ~118 seconds."
+						"_key": "tachyon-s-58",
+						"text": "Graceful Drain: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "tachyon-s-59",
+						"text": "Completes in under 3 seconds. On game launch, the watcher flushes active KV caches to NVMe disk, unloads the 28 GB pool via llama-swap, and signals Gaming Mode to the home server."
 					}
 				]
 			},
@@ -443,91 +477,125 @@
 				"_type": "block",
 				"_key": "tachyon-b-60",
 				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-59",
-						"text": "Profiling exposed three bottlenecks: the three research subtasks queued serially behind a single GPU slot, swapping between fast, coding, and reasoning models added ~12s per cold load plus full KV-cache recomputation, and default client configs clamped effective context to 65K tokens without end-to-end local vision."
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-62",
-				"style": "normal",
+				"listItem": "number",
+				"level": 1,
 				"children": [
 					{
 						"_type": "span",
 						"_key": "tachyon-s-61",
-						"text": "Phase 2 fixed the latency from both sides:"
+						"text": "Gaming Active: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "tachyon-s-62",
+						"text": "Games get 100% of the 32 GB VRAM with zero inference stutter. Hybrid traffic spills to cloud workers, while private jobs park in the SQLite queue behind a virtual key scoped strictly to private routes."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-65",
+				"_key": "tachyon-b-63",
 				"style": "normal",
+				"listItem": "number",
+				"level": 1,
 				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-63",
-						"text": "Moved GPU LLMs to Basalt with NVFP4 quantization: ",
-						"marks": [
-							"strong"
-						]
-					},
 					{
 						"_type": "span",
 						"_key": "tachyon-s-64",
-						"text": "Native Blackwell FP4 weights cut footprints by roughly 25%, making room for 4-slot continuous batching, quantized KV caches, NVMe disk KV-cache persistence, dynamic local vision, and speculative decoding."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-68",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-66",
-						"text": "Fanned out public research to cloud workers: ",
+						"text": "Warm Recovery: ",
 						"marks": [
 							"strong"
 						]
 					},
 					{
 						"_type": "span",
-						"_key": "tachyon-s-67",
-						"text": "Hermes multi-agent delegation runs non-sensitive web research concurrently in the cloud while keeping the desktop GPU warm for private code and synthesis."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-70",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-69",
-						"text": "The same 5-step workflow dropped from ~118s to ~24s, roughly 4.9x faster, reclaiming about 94 seconds per run."
+						"_key": "tachyon-s-65",
+						"text": "On game exit, the watcher signals idle state. The queue replays held private jobs, Basalt restores KV caches from NVMe without cold prefill latency, and finished answers return to the active client."
 					}
 				]
 			},
 			{
 				"_type": "block",
-				"_key": "tachyon-b-72",
+				"_key": "tachyon-b-66",
 				"style": "h2",
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-71",
-						"text": "Privacy by Architecture and Cloud Economics"
+						"_key": "tachyon-s-67",
+						"text": "Key Decisions and Rejected Alternatives"
+					}
+				]
+			},
+			{
+				"_type": "caseDecisionList",
+				"_key": "tachyon-decisions-68",
+				"items": [
+					{
+						"name": "Inference Engine",
+						"choice": "Basalt NVFP4 for LLMs + CPU-pinned llama.cpp for embeddings",
+						"rejected": "Rejected llama.cpp GGUF for LLMs due to single-slot contention, larger footprints, and ~12s cold swaps."
+					},
+					{
+						"name": "Local Fast Model",
+						"choice": "Gemma 4 26B MoE",
+						"rejected": "Rejected Gemma 4 31B Dense: roughly 3x slower with too little VRAM headroom for 4 concurrent long-context slots."
+					},
+					{
+						"name": "Default Orchestrator",
+						"choice": "Gemma 4 MoE as default router",
+						"rejected": "Rejected defaulting to the heavier reasoning model; single-slot concurrency slowed down routine routing and simple tool calls."
+					},
+					{
+						"name": "Cloud Gateways",
+						"choice": "Vercel AI Gateway Hobby -> OpenRouter ZDR",
+						"rejected": "Rejected Groq Free over tight agent-loop rate limits, along with Cloudflare Workers AI and hosted BYOK setups."
+					},
+					{
+						"name": "Windows VRAM Release",
+						"choice": "NVMe KV-cache flush + explicit llama-swap unload",
+						"rejected": "Rejected Basalt's built-in Windows sleep and memory-caching modes after unreliable VRAM release during gaming."
+					},
+					{
+						"name": "Agent Surface Area",
+						"choice": "Single Hermes instance + local Claude Code CLI",
+						"rejected": "Rejected extra harnesses like OpenCode, OpenClaw, and pi, plus iMessage, Obsidian sync, and a second Claude Code container to keep maintenance and security surface small."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-69",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-70",
+						"text": "Non-Obvious Integration Traps"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-71",
+				"style": "normal",
+				"listItem": "bullet",
+				"level": 1,
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-72",
+						"text": "Silent 65K context clamping across proxy layers: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "tachyon-s-73",
+						"text": "Even with 128K+ local models loaded, Hermes initially capped usable context at 65K tokens. Fixing it required aligning context and vision metadata across both LiteLLM and per-model provider profiles, since global defaults reset when switching models, and lowering the default output-token reservation so it stopped quietly halving the usable input window."
 					}
 				]
 			},
@@ -535,23 +603,13 @@
 				"_type": "block",
 				"_key": "tachyon-b-74",
 				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-73",
-						"text": "Prompt instructions are a weak security control. Tachyon enforces data boundaries inside LiteLLM routing rules, subagent tool caps, and storage settings instead:"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-77",
-				"style": "normal",
+				"listItem": "bullet",
+				"level": 1,
 				"children": [
 					{
 						"_type": "span",
 						"_key": "tachyon-s-75",
-						"text": "Private lane: ",
+						"text": "Provider cooldown blast radius: ",
 						"marks": [
 							"strong"
 						]
@@ -559,11 +617,31 @@
 					{
 						"_type": "span",
 						"_key": "tachyon-s-76",
-						"text": "Fail-closed by design. Sensitive coding, personal context, and deep reasoning stay locked to the gaming desktop with cloud fallbacks disabled. If the GPU is busy gaming, requests queue locally rather than spilling to external APIs."
+						"text": "Long default gateway cooldowns in LiteLLM can turn a brief free-tier rate limit into a 30-minute subagent stall. Dropping the cooldown window to 5 minutes keeps transient limits from blocking recovery."
 					}
-				],
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "tachyon-b-77",
+				"style": "normal",
 				"listItem": "bullet",
-				"level": 1
+				"level": 1,
+				"children": [
+					{
+						"_type": "span",
+						"_key": "tachyon-s-78",
+						"text": "Unattended code-execution guards: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "tachyon-s-79",
+						"text": "Hermes intentionally blocks local code execution inside background delegation callbacks as a built-in safety control against unattended arbitrary script runs. It looks like a broken tool call until you trace the security boundary."
+					}
+				]
 			},
 			{
 				"_type": "block",
@@ -572,475 +650,7 @@
 				"children": [
 					{
 						"_type": "span",
-						"_key": "tachyon-s-78",
-						"text": "Hybrid lane: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-79",
-						"text": "Local-first for general web tasks. Requests run on the desktop GPU when idle and spill automatically to cloud workers during Gaming Mode or downtime, capped strictly to public web tools."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-83",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
 						"_key": "tachyon-s-81",
-						"text": "Cloud lane: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-82",
-						"text": "Public parallel fan-out for non-sensitive bursts. Workloads dispatch to Nemotron Lightning for fast web work, DeepSeek Flash for 1M-context code bursts, and Nemotron Super VL for 1M-context multimodal research."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-85",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-84",
-						"text": "Three structural guardrails back those lanes. Delegated cloud subagents cannot inherit private MCP tools like Gmail and are restricted strictly to web search. The Copilot Money MCP server runs exclusively inside the local Claude Code CLI on the desktop, unreachable from the home server or Hermes. LiteLLM writes usage logs to Postgres in metadata-only mode, recording token counts, latency, model, and spend with zero prompt or completion text stored."
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-87",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-86",
-						"text": "Cloud bursts pass through a three-tier waterfall that keeps 90%+ of token volume off paid APIs:"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-90",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-88",
-						"text": "Local RTX 5090: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-89",
-						"text": "Zero API fees, only marginal electricity over idle. It handles all private and idle hybrid traffic. Running a workstation GPU is not literally free on a power bill, but reusing hardware already on the desk avoids both recurring token fees and a dedicated server purchase."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-93",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-91",
-						"text": "Vercel AI Gateway Hobby Tier: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-92",
-						"text": "Free at $0/mo via the $5 per 30-day credit, with prompt-training opt-out enabled. The account stays strictly card-free, since adding a card permanently forfeits the free Hobby credit. At low per-million-token Nemotron rates, that credit covers roughly 30M to 80M tokens per month."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-96",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-94",
-						"text": "OpenRouter Zero Data Retention Overflow: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-95",
-						"text": "Roughly $1 to $5/mo prepaid, used only when Vercel hits its free cap or rate-limits. It adds zero token markup beyond a small funding fee, enforces strict Zero Data Retention at both the account and per-request levels, and handles low-cost DeepSeek Flash overflow for 1M-context bursts."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-98",
-				"style": "h2",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-97",
-						"text": "Gaming Mode: Reclaiming 32 GB VRAM in Under 3 Seconds"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-100",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-99",
-						"text": "A lightweight PowerShell watcher on the gaming desktop coordinates GPU handoff across four states:"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-103",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-101",
-						"text": "Normal: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-102",
-						"text": "Basalt serves local models while the watcher polls for running game processes."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-106",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-104",
-						"text": "Graceful Drain: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-105",
-						"text": "Completes in under 3 seconds. On game launch, the watcher flushes active KV caches to NVMe disk, unloads the 28 GB pool via llama-swap, and signals Gaming Mode to the home server."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-109",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-107",
-						"text": "Gaming Active: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-108",
-						"text": "Games get 100% of the 32 GB VRAM with zero inference stutter. Hybrid traffic spills to cloud workers, while private jobs park in the SQLite queue behind a virtual key scoped strictly to private routes."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-112",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-110",
-						"text": "Warm Recovery: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-111",
-						"text": "On game exit, the watcher signals idle state. The queue replays held private jobs, Basalt restores KV caches from NVMe without cold prefill latency, and finished answers return to the active client."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-114",
-				"style": "h2",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-113",
-						"text": "Key Decisions and Rejected Alternatives"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-117",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-115",
-						"text": "Inference Engine: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-116",
-						"text": "Basalt NVFP4 for LLMs + CPU-pinned llama.cpp for embeddings. Rejected llama.cpp GGUF for LLMs due to single-slot contention, larger footprints, and ~12s cold swaps."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-120",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-118",
-						"text": "Local Fast Model: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-119",
-						"text": "Gemma 4 26B MoE. Rejected Gemma 4 31B Dense: roughly 3x slower with too little VRAM headroom for 4 concurrent long-context slots."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-123",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-121",
-						"text": "Default Orchestrator: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-122",
-						"text": "Gemma 4 MoE as default router. Rejected defaulting to the heavier reasoning model; single-slot concurrency slowed down routine routing and simple tool calls."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-126",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-124",
-						"text": "Cloud Gateways: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-125",
-						"text": "Vercel AI Gateway Hobby -> OpenRouter ZDR. Rejected Groq Free over tight agent-loop rate limits, along with Cloudflare Workers AI and hosted BYOK setups."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-129",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-127",
-						"text": "Windows VRAM Release: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-128",
-						"text": "NVMe KV-cache flush + explicit llama-swap unload. Rejected Basalt's built-in Windows sleep and memory-caching modes after unreliable VRAM release during gaming."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-132",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-130",
-						"text": "Agent Surface Area: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-131",
-						"text": "Single Hermes instance + local Claude Code CLI. Rejected extra harnesses like OpenCode, OpenClaw, and pi, plus iMessage, Obsidian sync, and a second Claude Code container to keep maintenance and security surface small."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-134",
-				"style": "h2",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-133",
-						"text": "Non-Obvious Integration Traps"
-					}
-				]
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-137",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-135",
-						"text": "Silent 65K context clamping across proxy layers: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-136",
-						"text": "Even with 128K+ local models loaded, Hermes initially capped usable context at 65K tokens. Fixing it required aligning context and vision metadata across both LiteLLM and per-model provider profiles, since global defaults reset when switching models, and lowering the default output-token reservation so it stopped quietly halving the usable input window."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-140",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-138",
-						"text": "Provider cooldown blast radius: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-139",
-						"text": "Long default gateway cooldowns in LiteLLM can turn a brief free-tier rate limit into a 30-minute subagent stall. Dropping the cooldown window to 5 minutes keeps transient limits from blocking recovery."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-143",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-141",
-						"text": "Unattended code-execution guards: ",
-						"marks": [
-							"strong"
-						]
-					},
-					{
-						"_type": "span",
-						"_key": "tachyon-s-142",
-						"text": "Hermes intentionally blocks local code execution inside background delegation callbacks as a built-in safety control against unattended arbitrary script runs. It looks like a broken tool call until you trace the security boundary."
-					}
-				],
-				"listItem": "bullet",
-				"level": 1
-			},
-			{
-				"_type": "block",
-				"_key": "tachyon-b-145",
-				"style": "normal",
-				"children": [
-					{
-						"_type": "span",
-						"_key": "tachyon-s-144",
 						"text": "Tachyon works day to day because the architecture bends around real hardware and privacy limits instead of pretending a home desktop is a cloud cluster. Most of the payoff came from the boundaries: zero-trust Tailscale tags, fail-closed routing, isolated toolsets, deterministic 3-second VRAM reclamation, and a cloud burst path that stays card-free until it actually needs to overflow."
 					}
 				]
