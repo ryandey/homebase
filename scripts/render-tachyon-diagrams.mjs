@@ -267,63 +267,116 @@ function arrowMarkup(points) {
 
 function labelBox(title, maxChars) {
 	const lines = wrapArchitectureLabel(title, maxChars);
-	const width = Math.max(...lines.map((line) => line.length), 1) * 9.1;
+	const width = Math.max(...lines.map((line) => line.length), 1) * 10.2;
 	return { lines, width, height: lines.length * 18 };
+}
+
+function longestSegment(points) {
+	let best = { length: -1, a: points[0], b: points[1] ?? points[0] };
+	for (let index = 1; index < points.length; index++) {
+		const a = points[index - 1];
+		const b = points[index];
+		const length = Math.hypot(b.x - a.x, b.y - a.y);
+		if (length > best.length) best = { length, a, b };
+	}
+	return best;
+}
+
+function edgeLabelPoint(points, stacked, label) {
+	const segment = longestSegment(points);
+	const horizontal = Math.abs(segment.b.x - segment.a.x) >= Math.abs(segment.b.y - segment.a.y);
+	let lx = (segment.a.x + segment.b.x) / 2;
+	let ly = (segment.a.y + segment.b.y) / 2;
+	if (label === "Tailscale") {
+		if (stacked) {
+			lx = segment.a.x + 62;
+			ly = segment.a.y + 28;
+		} else {
+			ly -= 28;
+		}
+	} else if (label === "Gaming Hold") {
+		ly -= stacked ? 54 : 26;
+		if (!stacked) lx -= 28;
+	} else if (label === "Metadata Only") {
+		ly -= stacked ? 54 : 26;
+		if (!stacked) lx -= 44;
+	} else if (label === "Private and Idle Hybrid") {
+		if (stacked) {
+			lx = segment.a.x + 54;
+			ly = Math.min(segment.a.y, segment.b.y) + 22;
+		} else {
+			lx -= 64;
+		}
+	} else if (label === "Public Burst Web Only") {
+		if (stacked) {
+			lx = Math.max(segment.a.x, segment.b.x) - 72;
+			ly = Math.max(...points.map((point) => point.y)) - 112;
+		} else {
+			lx = segment.a.x + 64;
+			ly = Math.max(segment.a.y, segment.b.y) - 108;
+		}
+	} else if (label === "Cap or 429 Failover") {
+		if (stacked) {
+			lx = segment.a.x + 50;
+			ly = (segment.a.y + segment.b.y) / 2;
+		} else {
+			ly -= 26;
+		}
+	} else if (horizontal) {
+		ly -= 22;
+	} else {
+		lx += 52;
+	}
+	return { lx, ly };
 }
 
 function layoutSplitPlane(svg, id, source, stacked) {
 	const icon = stacked ? 34 : 44;
-	const wrap = stacked ? 12 : 14;
+	const wrap = stacked ? 15 : 22;
 	const positions = stacked
 		? {
-			macbook: { x: 28, y: 52 },
-			ipad: { x: 148, y: 52 },
-			iphone: { x: 268, y: 52 },
-			client_mesh: { x: 148, y: 128 },
-			ingest: { x: 148, y: 214 },
-			hermes: { x: 56, y: 286 },
-			webui: { x: 240, y: 286 },
-			searxng: { x: 148, y: 372 },
-			router_in: { x: 148, y: 458 },
-			litellm: { x: 148, y: 530 },
-			queue: { x: 36, y: 668 },
-			store: { x: 148, y: 668 },
-			postgres: { x: 260, y: 668 },
-			egress: { x: 148, y: 768 },
-			llamaswap: { x: 148, y: 908 },
-			models: { x: 148, y: 992 },
-			gemma: { x: 148, y: 1076 },
-			glimmer: { x: 148, y: 1168 },
-			qwen: { x: 148, y: 1260 },
-			nomic: { x: 148, y: 1352 },
-			hostcli: { x: 148, y: 1444 },
-			vercel: { x: 148, y: 1656 },
-			openrouter: { x: 148, y: 1768 },
+			client_mesh: { x: 144, y: 36 },
+			ingest: { x: 144, y: 188 },
+			hermes: { x: 52, y: 280 },
+			webui: { x: 236, y: 280 },
+			searxng: { x: 144, y: 388 },
+			router_in: { x: 144, y: 496 },
+			litellm: { x: 144, y: 576 },
+			queue: { x: 36, y: 748 },
+			store: { x: 144, y: 748 },
+			postgres: { x: 252, y: 748 },
+			egress: { x: 144, y: 848 },
+			llamaswap: { x: 144, y: 1044 },
+			models: { x: 144, y: 1144 },
+			gemma: { x: 144, y: 1244 },
+			glimmer: { x: 144, y: 1344 },
+			qwen: { x: 144, y: 1444 },
+			nomic: { x: 144, y: 1544 },
+			hostcli: { x: 144, y: 1644 },
+			vercel: { x: 144, y: 1848 },
+			openrouter: { x: 144, y: 1980 },
 		}
 		: {
-			macbook: { x: 48, y: 88 },
-			ipad: { x: 48, y: 176 },
-			iphone: { x: 48, y: 264 },
-			client_mesh: { x: 168, y: 176 },
-			ingest: { x: 268, y: 176 },
-			hermes: { x: 360, y: 88 },
-			searxng: { x: 360, y: 188 },
-			webui: { x: 360, y: 292 },
-			router_in: { x: 508, y: 88 },
-			litellm: { x: 556, y: 292 },
-			queue: { x: 300, y: 420 },
-			store: { x: 556, y: 420 },
-			postgres: { x: 724, y: 420 },
-			egress: { x: 790, y: 292 },
-			llamaswap: { x: 868, y: 96 },
-			nomic: { x: 868, y: 220 },
-			hostcli: { x: 868, y: 352 },
-			models: { x: 1010, y: 220 },
-			gemma: { x: 1140, y: 96 },
-			glimmer: { x: 1140, y: 220 },
-			qwen: { x: 1140, y: 344 },
-			vercel: { x: 880, y: 560 },
-			openrouter: { x: 1088, y: 560 },
+			client_mesh: { x: 56, y: 210 },
+			ingest: { x: 300, y: 210 },
+			hermes: { x: 410, y: 88 },
+			searxng: { x: 410, y: 210 },
+			webui: { x: 410, y: 332 },
+			router_in: { x: 560, y: 88 },
+			litellm: { x: 640, y: 332 },
+			queue: { x: 360, y: 500 },
+			store: { x: 640, y: 500 },
+			postgres: { x: 760, y: 500 },
+			egress: { x: 920, y: 332 },
+			llamaswap: { x: 1020, y: 88 },
+			nomic: { x: 1020, y: 250 },
+			hostcli: { x: 1020, y: 412 },
+			models: { x: 1188, y: 250 },
+			gemma: { x: 1310, y: 88 },
+			glimmer: { x: 1310, y: 250 },
+			qwen: { x: 1310, y: 412 },
+			vercel: { x: 1080, y: 700 },
+			openrouter: { x: 1300, y: 700 },
 		};
 
 	const titles = architectureServiceTitles(source);
@@ -342,17 +395,17 @@ function layoutSplitPlane(svg, id, source, stacked) {
 		if (stacked && edge.from === "litellm" && edge.to === "egress") {
 			const start = portPoint(from, edge.fromPort, icon);
 			const end = portPoint(to, edge.toPort, icon);
-			jog = [start, { x: start.x - 78, y: start.y }, { x: start.x - 78, y: end.y }, end];
+			jog = [start, { x: 18, y: start.y }, { x: 18, y: end.y }, end];
 		}
 		if (stacked && edge.from === "egress" && edge.to === "vercel") {
 			const start = portPoint(from, edge.fromPort, icon);
 			const end = portPoint(to, edge.toPort, icon);
-			jog = [start, { x: start.x + 92, y: start.y }, { x: start.x + 92, y: end.y }, end];
+			jog = [start, { x: 328, y: start.y }, { x: 328, y: end.y }, end];
 		}
 		if (stacked && edge.from === "llamaswap" && edge.to === "nomic") {
 			const start = portPoint(from, "L", icon);
 			const end = portPoint(to, "L", icon);
-			jog = [start, { x: start.x - 28, y: start.y }, { x: end.x - 28, y: end.y }, end];
+			jog = [start, { x: start.x - 24, y: start.y }, { x: end.x - 24, y: end.y }, end];
 		}
 		if (!stacked && edge.from === "egress" && edge.to === "vercel") {
 			const start = portPoint(from, edge.fromPort, icon);
@@ -373,44 +426,7 @@ function layoutSplitPlane(svg, id, source, stacked) {
 				slice = slice.replace(/<polygon points="[^"]+" transform="translate\([^"]+\)"/, `<polygon points="${arrow.points}" transform="translate(${arrow.x},${arrow.y})"`);
 			}
 			if (edge.label) {
-				const mid = points[Math.floor(points.length / 2)];
-				const prev = points[Math.max(0, Math.floor(points.length / 2) - 1)];
-				let lx = (mid.x + prev.x) / 2;
-				let ly = (mid.y + prev.y) / 2;
-				if (stacked && edge.label === "Tailscale HTTPS ACL") {
-					lx = 214;
-					ly = 188;
-				} else if (stacked && edge.label === "Gaming Hold") {
-					lx = 92;
-					ly = 646;
-				} else if (stacked && edge.label === "Metadata Only") {
-					lx = 238;
-					ly = 646;
-				} else if (stacked && edge.label === "Private and Idle Hybrid") {
-					lx = 250;
-					ly = 888;
-				} else if (stacked && edge.label === "Public Burst Web Only") {
-					lx = 268;
-					ly = 1240;
-				} else if (stacked && edge.label === "Cap or 429 Failover") {
-					lx = 250;
-					ly = 1720;
-				} else if (!stacked && edge.label === "Tailscale HTTPS ACL") {
-					ly -= 28;
-				} else if (!stacked && edge.label === "Gaming Hold") {
-					ly -= 28;
-				} else if (!stacked && edge.label === "Metadata Only") {
-					lx -= 36;
-					ly -= 28;
-				} else if (!stacked && edge.label === "Private and Idle Hybrid") {
-					lx -= 36;
-					ly += 8;
-				} else if (!stacked && edge.label === "Public Burst Web Only") {
-					lx = 742;
-					ly = 500;
-				} else if (!stacked && edge.label === "Cap or 429 Failover") {
-					ly -= 28;
-				}
+				const { lx, ly } = edgeLabelPoint(points, stacked, edge.label);
 				slice = slice.replace(
 					/<g dy="1em"[^>]*transform="[^"]+"/,
 					`<g dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" transform="translate(${lx}, ${ly})"`,
@@ -433,12 +449,14 @@ function layoutSplitPlane(svg, id, source, stacked) {
 			if (!node) continue;
 			const title = titles.get(name);
 			const box = title ? labelBox(title, wrap) : { width: icon, height: 0 };
-			x1 = Math.min(x1, node.x + icon / 2 - Math.max(icon, box.width) / 2 - 10);
-			y1 = Math.min(y1, node.y - 8);
-			x2 = Math.max(x2, node.x + icon / 2 + Math.max(icon, box.width) / 2 + 10);
-			y2 = Math.max(y2, node.y + icon + box.height + 10);
+			x1 = Math.min(x1, node.x + icon / 2 - Math.max(icon, box.width) / 2 - 20);
+			y1 = Math.min(y1, node.y - 12);
+			x2 = Math.max(x2, node.x + icon / 2 + Math.max(icon, box.width) / 2 + 20);
+			y2 = Math.max(y2, node.y + icon + box.height + 16);
 		}
-		y1 -= 34;
+		const titleWidth = group.title.length * 9.2;
+		x2 = Math.max(x2, x1 + 40 + titleWidth);
+		y1 -= 44;
 		svg = svg.replace(
 			new RegExp(`<rect id="${id}-group-${group.id}" x="[-\\d.]+" y="[-\\d.]+" width="[-\\d.]+" height="[-\\d.]+" class="node-bkg"/>`),
 			`<rect id="${id}-group-${group.id}" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" class="node-bkg"/>`,
@@ -461,10 +479,10 @@ function fitArchitectureViewBox(svg) {
 	for (const match of groups) {
 		const gx = Number(match[1]);
 		const gy = Number(match[2]);
-		x = Math.min(x, gx - 12);
-		y = Math.min(y, gy - 12);
-		x2 = Math.max(x2, gx + Number(match[3]) + 12);
-		y2 = Math.max(y2, gy + Number(match[4]) + 12);
+		x = Math.min(x, gx - 8);
+		y = Math.min(y, gy - 8);
+		x2 = Math.max(x2, gx + Number(match[3]) + 8);
+		y2 = Math.max(y2, gy + Number(match[4]) + 8);
 	}
 	for (const match of svg.matchAll(/class="architecture-junction" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"/g)) {
 		x = Math.min(x, Number(match[1]) - 12);
@@ -472,11 +490,17 @@ function fitArchitectureViewBox(svg) {
 		x2 = Math.max(x2, Number(match[1]) + 56);
 		y2 = Math.max(y2, Number(match[2]) + 56);
 	}
-	for (const match of svg.matchAll(/text-anchor="middle" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"/g)) {
-		x = Math.min(x, Number(match[1]) - 58);
-		y = Math.min(y, Number(match[2]) - 28);
-		x2 = Math.max(x2, Number(match[1]) + 58);
-		y2 = Math.max(y2, Number(match[2]) + 28);
+	const edgeBlock = extractGroupBlock(svg, '<g class="architecture-edges">');
+	if (edgeBlock) {
+		const edges = svg.slice(edgeBlock.start, edgeBlock.end);
+		for (const match of edges.matchAll(/text-anchor="middle" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"[\s\S]*?<text[\s\S]*?<\/text>/g)) {
+			const lines = [...match[0].matchAll(/<tspan class="text-inner-tspan"[^>]*>([^<]*)<\/tspan>/g)].map((item) => item[1]);
+			const half = Math.max(36, Math.max(...lines.map((line) => line.length), 1) * 4.6);
+			x = Math.min(x, Number(match[1]) - half);
+			y = Math.min(y, Number(match[2]) - 22);
+			x2 = Math.max(x2, Number(match[1]) + half);
+			y2 = Math.max(y2, Number(match[2]) + 22);
+		}
 	}
 	return svg.replace(/viewBox="[^"]+"/, `viewBox="${x} ${y} ${x2 - x} ${y2 - y}"`);
 }
@@ -583,9 +607,12 @@ for (const name of sources) {
 	svg = svg.replace(/\sheight="[^"]*"/, "");
 	if (isArchitecture) {
 		const stacked = name.includes(".stack.");
-		svg = rewrapArchitectureLabels(svg, source, stacked ? 12 : 14);
-		svg = rewrapArchitectureEdgeLabels(svg, source, stacked ? 16 : 20);
-		svg = rewrapArchitectureGroupTitles(svg, source, stacked ? 18 : 24);
+		if (svg.includes('aria-roledescription="error"') || svg.includes("Syntax error")) {
+			throw new Error(`Mermaid failed to parse ${name}`);
+		}
+		svg = rewrapArchitectureLabels(svg, source, stacked ? 15 : 22);
+		svg = rewrapArchitectureEdgeLabels(svg, source, stacked ? 16 : 24);
+		svg = rewrapArchitectureGroupTitles(svg, source, stacked ? 26 : 32);
 		svg = layoutSplitPlane(svg, id, source, stacked);
 		svg = placeArchitectureGroupsBehind(svg);
 		svg = fitArchitectureViewBox(svg);

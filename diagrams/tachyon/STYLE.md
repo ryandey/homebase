@@ -5,7 +5,7 @@ These figures are Mermaid sources rendered to SVG. The page serves the SVG files
 ## Facts
 
 - Draw only components, metrics, and flows named in the Tachyon writeup.
-- Figure 1 is an `architecture-beta` drawing of the split-plane topology. Keep the source nodes, labels, groups, and edges.
+- Figure 1 is an `architecture-beta` drawing of the split-plane topology. Service and edge labels may be shortened, and the personal-device group may be omitted, when the longer names collide.
 - Do not copy the generated JPEG artwork.
 - Captions come from the writeup figure lines. A caption may drop a layout word such as Left or Right when that word is wrong for the stacked drawing.
 

@@ -8,42 +8,35 @@ config:
     idealEdgeLengthMultiplier: 1.35
 ---
 architecture-beta
-    group clients(internet)[Personal Devices]
-    service macbook(server)[MacBook] in clients
-    service ipad(server)[iPad] in clients
-    service iphone(server)[iPhone] in clients
-    junction client_mesh in clients
+    junction client_mesh
 
     group control(server)[Home Server Control Plane]
     junction ingest in control
     service hermes(server)[Hermes Agent] in control
     service webui(server)[Open WebUI] in control
-    service searxng(internet)[SearXNG Metasearch] in control
+    service searxng(internet)[SearXNG] in control
     junction router_in in control
-    service litellm(server)[LiteLLM Policy Router] in control
+    service litellm(server)[LiteLLM] in control
     junction store in control
-    service queue(disk)[SQLite Gaming Queue] in control
-    service postgres(database)[Postgres Metadata Logs] in control
+    service queue(disk)[SQLite Queue] in control
+    service postgres(database)[Postgres Logs] in control
 
     junction egress
 
     group desktop(server)[Gaming Desktop RTX 5090]
-    service llamaswap(server)[llama-swap 28 GB Pool] in desktop
+    service llamaswap(server)[llama-swap] in desktop
     junction models in desktop
-    service gemma(server)[Gemma 4 MoE Basalt] in desktop
-    service glimmer(server)[Muse Glimmer 1.5 Basalt] in desktop
-    service qwen(server)[Qwen4 MoE Basalt] in desktop
-    service nomic(disk)[Nomic Embed CPU RAM] in desktop
-    service hostcli(server)[Host-Only Claude Code and Copilot MCP] in desktop
+    service gemma(server)[Gemma 4] in desktop
+    service glimmer(server)[Muse Glimmer 1.5] in desktop
+    service qwen(server)[Qwen4] in desktop
+    service nomic(disk)[Nomic Embed] in desktop
+    service hostcli(server)[Claude Code] in desktop
 
     group cloud(cloud)[External Cloud Gateways]
-    service vercel(cloud)[Vercel AI Gateway Hobby] in cloud
-    service openrouter(cloud)[OpenRouter ZDR Overflow] in cloud
+    service vercel(cloud)[Vercel AI Gateway] in cloud
+    service openrouter(cloud)[OpenRouter] in cloud
 
-    macbook:R -- L:client_mesh
-    ipad:R -- L:client_mesh
-    iphone:R -- L:client_mesh
-    client_mesh:R -[Tailscale HTTPS ACL]-> L:ingest
+    client_mesh:R -[Tailscale]-> L:ingest
 
     ingest:T --> L:hermes
     ingest:B --> L:webui
@@ -69,8 +62,7 @@ architecture-beta
 
     vercel:R -[Cap or 429 Failover]-> L:openrouter
 
-    align column macbook ipad iphone
-    align row ipad client_mesh ingest searxng
+    align row client_mesh ingest searxng
     align column hermes searxng webui
     align row hermes router_in
     align row webui litellm egress llamaswap
