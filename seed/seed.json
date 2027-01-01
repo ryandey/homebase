@@ -2463,6 +2463,18 @@
 							]
 						},
 						{
+							"_type": "block",
+							"_key": "tachyon-fig-1",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-1-span",
+									"text": "[Insert sanitized diagram: tachyon-split-plane]"
+								}
+							]
+						},
+						{
 							"_type": "caseSpecList",
 							"_key": "tachyon-specs-20",
 							"items": [
@@ -2595,6 +2607,18 @@
 						},
 						{
 							"_type": "block",
+							"_key": "tachyon-fig-2",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-2-span",
+									"text": "[Insert sanitized diagram: tachyon-latency]"
+								}
+							]
+						},
+						{
+							"_type": "block",
 							"_key": "tachyon-b-32",
 							"style": "h2",
 							"children": [
@@ -2645,6 +2669,18 @@
 									"_type": "span",
 									"_key": "tachyon-s-38",
 									"text": "Three structural guardrails back those lanes. Delegated cloud subagents cannot inherit private MCP tools like Gmail and are restricted strictly to web search. The Copilot Money MCP server runs exclusively inside the local Claude Code CLI on the desktop, unreachable from the home server or Hermes. LiteLLM writes usage logs to Postgres in metadata-only mode, recording token counts, latency, model, and spend with zero prompt or completion text stored."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-3",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-3-span",
+									"text": "[Insert sanitized diagram: tachyon-privacy]"
 								}
 							]
 						},
@@ -2723,6 +2759,30 @@
 									"_type": "span",
 									"_key": "tachyon-s-49",
 									"text": "Roughly $1 to $5/mo prepaid, used only when Vercel hits its free cap or rate-limits. It adds zero token markup beyond a small funding fee, enforces strict Zero Data Retention at both the account and per-request levels, and handles low-cost DeepSeek Flash overflow for 1M-context bursts."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-4",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-4-span",
+									"text": "[Insert sanitized diagram: tachyon-turn]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-5",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-5-span",
+									"text": "[Insert sanitized diagram: tachyon-capacity]"
 								}
 							]
 						},
@@ -2836,6 +2896,18 @@
 									"_type": "span",
 									"_key": "tachyon-s-65",
 									"text": "On game exit, the watcher signals idle state. The queue replays held private jobs, Basalt restores KV caches from NVMe without cold prefill latency, and finished answers return to the active client."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-6",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-6-span",
+									"text": "[Insert sanitized diagram: tachyon-gaming]"
 								}
 							]
 						},

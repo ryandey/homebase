@@ -1,0 +1,11 @@
+flowchart TB
+  subgraph phase1["Phase 1: about 118s, one GPU slot"]
+    direction LR
+    r1["Research 1"] --> r2["Research 2"] --> r3["Research 3"] --> syn["Synthesis"] --> sum["Summary"]
+  end
+  subgraph phase2["Phase 2: about 24s"]
+    direction LR
+    fan["Three public research tasks in parallel"] --> done["About 94s reclaimed"]
+    gpu["Desktop GPU stays warm"] --> done
+  end
+  phase1 ~~~ phase2

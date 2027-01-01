@@ -1,0 +1,17 @@
+flowchart TB
+  tags["Zero-trust Tailscale device tags"]
+  subgraph lanes["Routing lanes"]
+    direction LR
+    private["Private: fail closed"]
+    hybrid["Hybrid: local first"]
+    cloud["Cloud: public fan-out"]
+    private ~~~ hybrid ~~~ cloud
+  end
+  subgraph guards["Before a request leaves the local network"]
+    direction LR
+    locks["Cloud subagents: web search only"]
+    money["Copilot Money: local Claude Code"]
+    logs["LiteLLM logs metadata only"]
+    locks ~~~ money ~~~ logs
+  end
+  tags --> lanes --> guards

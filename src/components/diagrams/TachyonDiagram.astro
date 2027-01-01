@@ -1,0 +1,117 @@
+---
+import type { DiagramKey } from "../../utils/case-study-body";
+import splitWide from "./tachyon/01-split-plane.wide.svg?raw";
+import splitStack from "./tachyon/01-split-plane.stack.svg?raw";
+import latencyWide from "./tachyon/02-latency.wide.svg?raw";
+import latencyStack from "./tachyon/02-latency.stack.svg?raw";
+import privacyWide from "./tachyon/03-privacy.wide.svg?raw";
+import privacyStack from "./tachyon/03-privacy.stack.svg?raw";
+import turnWide from "./tachyon/04-turn.wide.svg?raw";
+import turnStack from "./tachyon/04-turn.stack.svg?raw";
+import capacityWide from "./tachyon/05-capacity.wide.svg?raw";
+import capacityStack from "./tachyon/05-capacity.stack.svg?raw";
+import gamingWide from "./tachyon/06-gaming.wide.svg?raw";
+import gamingStack from "./tachyon/06-gaming.stack.svg?raw";
+
+interface Props {
+	id: DiagramKey;
+}
+
+const figures = {
+	"tachyon-split-plane": {
+		wide: splitWide,
+		stack: splitStack,
+		caption:
+			"Split-plane topology separating always-on routing, search, and queueing on the home server from ephemeral GPU inference on the gaming desktop.",
+		alt: "Home server control plane with LiteLLM, Hermes Agent, Open WebUI, SearXNG, and a SQLite gaming queue, connected over authenticated Tailscale to a gaming desktop running llama-swap on a 28 GB VRAM pool with 4 GB reserved.",
+	},
+	"tachyon-latency": {
+		wide: latencyWide,
+		stack: latencyStack,
+		caption:
+			"Running three public research subtasks concurrently in the cloud removes serial GPU queuing and mid-run model swaps, cutting end-to-end runtime by ~94 seconds.",
+		alt: "Phase 1 runs three research tasks, synthesis, and a summary one after another on one GPU slot in about 118 seconds. Phase 2 runs the public research in parallel, keeps the desktop GPU warm, and finishes in about 24 seconds, reclaiming about 94 seconds.",
+	},
+	"tachyon-privacy": {
+		wide: privacyWide,
+		stack: privacyStack,
+		caption:
+			"Zero-trust network tags, subagent tool locks, and host-pinned financial tools enforce privacy structurally before any request leaves the local network.",
+		alt: "Zero-trust Tailscale tags feed private, hybrid, and cloud routing lanes. Cloud subagents are limited to web search, Copilot Money stays in local Claude Code, and LiteLLM logs metadata only.",
+	},
+	"tachyon-turn": {
+		wide: turnWide,
+		stack: turnStack,
+		caption:
+			"Component handshakes across a live multi-agent turn, showing local triage, parallel web-only cloud fan-out, automatic gateway failover, and local private synthesis.",
+		alt: "A live turn starts with local triage on Gemma 4 MoE, fans public web work out through Vercel AI Gateway Hobby, fails over to OpenRouter ZDR when capped or rate limited, and returns to local private synthesis.",
+	},
+	"tachyon-capacity": {
+		wide: capacityWide,
+		stack: capacityStack,
+		caption:
+			"Left: fitting local slots inside a 28 GB VRAM pool while keeping embeddings in system RAM. Right: the three-tier cost waterfall keeping monthly cloud API spend between $0 and $5.",
+		alt: "A 28 GB VRAM pool holds 4-slot batching and a 4 GB reserve, while Nomic Embed stays in system RAM. Cloud spend steps from the local RTX 5090 to Vercel Hobby at $0, then OpenRouter ZDR at about $1 to $5.",
+	},
+	"tachyon-gaming": {
+		wide: gamingWide,
+		stack: gamingStack,
+		caption:
+			"Explicit drain, fail-closed queueing, and NVMe KV-cache recovery let one GPU switch between inference and gaming in under 3 seconds without dropping or leaking private prompts.",
+		alt: "Gaming Mode moves from normal inference through a drain under 3 seconds, gives games the full 32 GB of VRAM, parks private jobs in SQLite, spills hybrid traffic to the cloud, and recovers by replaying the queue and restoring KV caches from NVMe.",
+	},
+} as const;
+
+const { id } = Astro.props;
+const figure = figures[id as keyof typeof figures];
+if (!figure) {
+	throw new Error(`Unknown Tachyon diagram: ${id}`);
+}
+
+---
+
+<figure class="tachyon-diagram" aria-label={figure.alt}>
+	<div class="tachyon-diagram__art tachyon-diagram__art--wide" aria-hidden="true" set:html={figure.wide} />
+	<div class="tachyon-diagram__art tachyon-diagram__art--stack" aria-hidden="true" set:html={figure.stack} />
+	<figcaption class="tachyon-diagram__caption">{figure.caption}</figcaption>
+</figure>
+
+<style>
+	.tachyon-diagram {
+		margin: 0;
+		max-width: 100%;
+		color: var(--color-text);
+	}
+
+	.tachyon-diagram__art :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-inline: auto;
+		overflow: visible;
+	}
+
+	.tachyon-diagram__art--wide {
+		display: none;
+	}
+
+	.tachyon-diagram__caption {
+		margin-top: 0.75rem;
+		max-width: 65ch;
+		font-family: var(--font-sans);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	@media (min-width: 640px) {
+		.tachyon-diagram__art--wide {
+			display: block;
+		}
+
+		.tachyon-diagram__art--stack {
+			display: none;
+		}
+	}
+</style>

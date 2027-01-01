@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph mesh["Private Tailscale mesh"]
+    subgraph home["Home server: always-on control plane"]
+      litellm["LiteLLM proxy and router"]
+      hermes["Hermes Agent"]
+      webui["Open WebUI"]
+      searx["SearXNG metasearch"]
+      queue["SQLite gaming queue"]
+      litellm ~~~ hermes ~~~ webui ~~~ searx ~~~ queue
+    end
+    subgraph desk["Gaming desktop: ephemeral GPU worker"]
+      swap["llama-swap"]
+      pool["28 GB VRAM pool"]
+      reserve["4 GB reserved for Windows and CUDA"]
+      swap ~~~ pool ~~~ reserve
+    end
+    home -->|"Authenticated Tailscale"| desk
+  end

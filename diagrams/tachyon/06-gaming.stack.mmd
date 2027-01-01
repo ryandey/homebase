@@ -1,0 +1,10 @@
+flowchart TB
+  normal["Normal: watcher polls for games"]
+  drain["Drain under 3s: flush KV, unload, signal server"]
+  gaming["Gaming Active: full 32 GB VRAM"]
+  queue["Private jobs wait in SQLite"]
+  spill["Hybrid traffic uses cloud workers"]
+  recover["Warm recovery: replay queue, restore KV"]
+  normal --> drain --> gaming --> recover
+  drain --> queue --> recover
+  gaming --> spill

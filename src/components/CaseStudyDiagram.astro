@@ -3,6 +3,7 @@ import MediaExpand from "./MediaExpand.astro";
 import MonorepoConvergenceDiagram from "./diagrams/MonorepoConvergenceDiagram.astro";
 import NappAuthDiagram from "./diagrams/NappAuthDiagram.astro";
 import NappPerformanceDiagram from "./diagrams/NappPerformanceDiagram.astro";
+import TachyonDiagram from "./diagrams/TachyonDiagram.astro";
 import UiViewPerformanceDiagram from "./diagrams/UiViewPerformanceDiagram.astro";
 import type { DiagramKey } from "../utils/case-study-body";
 
@@ -23,6 +24,8 @@ const { id, idPrefix } = Astro.props;
 				<UiViewPerformanceDiagram idPrefix={idPrefix ?? "uiview-performance"} />
 			) : id === "monorepo-convergence" ? (
 				<MonorepoConvergenceDiagram idPrefix={idPrefix ?? "monorepo-convergence"} />
+			) : id.startsWith("tachyon-") ? (
+				<TachyonDiagram id={id} />
 			) : (
 				<NappAuthDiagram idPrefix={idPrefix ?? "napp-auth"} />
 			)
@@ -38,13 +41,15 @@ const { id, idPrefix } = Astro.props;
 	}
 
 	.case-diagram :global(.napp-diagram),
-	.case-diagram :global(.mono-diagram) {
+	.case-diagram :global(.mono-diagram),
+	.case-diagram :global(.tachyon-diagram) {
 		max-width: none;
 		width: 100%;
 	}
 
 	.case-diagram :global(.napp-diagram__caption),
-	.case-diagram :global(.mono-diagram__caption) {
+	.case-diagram :global(.mono-diagram__caption),
+	.case-diagram :global(.tachyon-diagram__caption) {
 		margin-inline: auto;
 	}
 </style>

@@ -1,0 +1,7 @@
+flowchart LR
+  normal["Normal: Basalt serves models"] --> drain["Drain under 3s: flush KV, unload pool"]
+  drain --> gaming["Gaming Active: full 32 GB VRAM"]
+  drain --> queue["Private jobs park in SQLite"]
+  gaming --> spill["Hybrid traffic spills to cloud"]
+  gaming --> recover["Warm recovery: replay queue, restore KV"]
+  queue --> recover

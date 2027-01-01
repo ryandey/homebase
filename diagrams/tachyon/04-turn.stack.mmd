@@ -1,0 +1,10 @@
+flowchart TB
+  triage["Local triage: Gemma 4 MoE"]
+  fan["Parallel web-only cloud fan-out"]
+  vercel["Vercel AI Gateway Hobby"]
+  open["OpenRouter ZDR if capped"]
+  synth["Local private synthesis"]
+  triage --> fan --> vercel
+  vercel --> synth
+  vercel -->|"Cap or rate limit"| open --> synth
+  triage --> synth

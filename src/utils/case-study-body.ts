@@ -4,7 +4,13 @@ export type DiagramKey =
 	| "napp-performance"
 	| "napp-auth-architecture"
 	| "uiview-performance"
-	| "monorepo-convergence";
+	| "monorepo-convergence"
+	| "tachyon-split-plane"
+	| "tachyon-latency"
+	| "tachyon-privacy"
+	| "tachyon-turn"
+	| "tachyon-capacity"
+	| "tachyon-gaming";
 
 export type CaseStudySegment =
 	| { kind: "prose"; blocks: PortableTextBlock[] }
@@ -15,6 +21,12 @@ const DIAGRAM_KEYS = new Set<string>([
 	"napp-auth-architecture",
 	"uiview-performance",
 	"monorepo-convergence",
+	"tachyon-split-plane",
+	"tachyon-latency",
+	"tachyon-privacy",
+	"tachyon-turn",
+	"tachyon-capacity",
+	"tachyon-gaming",
 ]);
 
 function blockText(block: PortableTextBlock): string {
@@ -39,6 +51,12 @@ function diagramFromText(text: string): DiagramKey | null {
 	if (text.includes("NappAuthDiagram") || text.includes("napp-auth-architecture")) {
 		return "napp-auth-architecture";
 	}
+	if (text.includes("tachyon-split-plane")) return "tachyon-split-plane";
+	if (text.includes("tachyon-latency")) return "tachyon-latency";
+	if (text.includes("tachyon-privacy")) return "tachyon-privacy";
+	if (text.includes("tachyon-turn")) return "tachyon-turn";
+	if (text.includes("tachyon-capacity")) return "tachyon-capacity";
+	if (text.includes("tachyon-gaming")) return "tachyon-gaming";
 	return null;
 }
 
