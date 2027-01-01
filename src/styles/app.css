@@ -103,7 +103,7 @@
 }
 
 .case-study-prose {
-	max-width: 65ch;
+	max-width: none;
 	font-family: var(--font-sans);
 	font-size: var(--text-prose);
 	line-height: var(--text-prose--line-height);

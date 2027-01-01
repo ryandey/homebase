@@ -36,7 +36,7 @@ const { items } = Astro.props;
 
 <style>
 	.case-contents {
-		width: min(100%, 72rem);
+		width: 100%;
 		margin-inline: auto;
 		scroll-margin-top: 4.75rem;
 	}
@@ -130,11 +130,14 @@ const { items } = Astro.props;
 
 	@media (min-width: 1280px) {
 		:global(.case:not(.case--wide-diagrams)) .case-contents {
-			position: absolute;
-			top: 0;
-			right: 0;
-			width: 12rem;
-			height: 100%;
+			position: relative;
+			top: auto;
+			right: auto;
+			grid-column: 2;
+			grid-row: 1;
+			width: auto;
+			height: auto;
+			align-self: stretch;
 			margin: 0;
 		}
 
@@ -143,7 +146,7 @@ const { items } = Astro.props;
 			top: 5.25rem;
 			max-height: calc(100vh - 6.5rem);
 			overflow: auto;
-			padding: 0 0 0 1rem;
+			padding: 0 0 0 1.25rem;
 			border-block: 0;
 			border-inline-start: 1px solid var(--color-border);
 			background: transparent;
@@ -160,11 +163,14 @@ const { items } = Astro.props;
 
 	@media (min-width: 1536px) {
 		:global(.case--wide-diagrams) .case-contents {
-			position: absolute;
-			top: 0;
-			left: calc(100% + 1rem);
-			width: 12rem;
-			height: 100%;
+			position: relative;
+			top: auto;
+			left: auto;
+			grid-column: 2;
+			grid-row: 1;
+			width: auto;
+			height: auto;
+			align-self: stretch;
 			margin: 0;
 		}
 
@@ -173,7 +179,7 @@ const { items } = Astro.props;
 			top: 5.25rem;
 			max-height: calc(100vh - 6.5rem);
 			overflow: auto;
-			padding: 0 0 0 1rem;
+			padding: 0 0 0 1.25rem;
 			border-block: 0;
 			border-inline-start: 1px solid var(--color-border);
 			background: transparent;

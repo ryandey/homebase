@@ -264,13 +264,15 @@ const isTachyon = slug === "tachyon";
 
 <style>
 	.case {
+		--case-measure: 51rem; /* ~72ch of the case-study body face */
+		--case-toc-width: 12rem;
+		--case-toc-gap: clamp(2rem, 1.4rem + 1.2vw, 2.75rem);
 		padding-block: var(--page-head-space) clamp(3rem, 2rem + 4vw, 5rem);
 	}
 
 	.case-back,
 	.case-head,
 	.kpi,
-	.case-layout,
 	.case-foot {
 		width: min(100%, 72rem);
 		margin-inline: auto;
@@ -278,11 +280,15 @@ const isTachyon = slug === "tachyon";
 
 	.case-layout {
 		position: relative;
+		width: 100%;
 		margin-block-start: 2.5rem;
+		margin-inline: auto;
 	}
 
 	.case-body {
 		width: 100%;
+		min-width: 0;
+		padding-block-start: 1.5rem;
 	}
 
 	.case-study-prose :global(h2) {
@@ -379,8 +385,27 @@ const isTachyon = slug === "tachyon";
 	}
 
 	.case-study-prose {
-		margin-inline: auto;
+		width: 100%;
+		max-width: none;
+		margin-inline: 0;
 		color: var(--color-text-secondary);
+	}
+
+	.case-study-prose :global(> :is(p, ul, ol, h2, h3, h4, h5, h6, blockquote, hr, pre, .case-specs, .case-decisions, .case-card-grid)) {
+		max-width: min(100%, var(--case-measure));
+		margin-inline: auto;
+	}
+
+	.case-study-prose :global(.case-specs),
+	.case-study-prose :global(.case-decisions),
+	.case-study-prose :global(.case-card-grid) {
+		max-width: min(100%, var(--case-measure));
+	}
+
+	.case-study-prose :global(> :is(figure, img, video, picture, .emdash-gallery, .emdash-iframe, .emdash-columns, .emdash-cover, .emdash-image, .emdash-video, .emdash-embed)) {
+		width: 100%;
+		max-width: 100%;
+		margin-inline: 0;
 	}
 
 	.case-foot {
@@ -455,8 +480,32 @@ const isTachyon = slug === "tachyon";
 	}
 
 	@media (min-width: 1280px) {
+		.case:not(.case--wide-diagrams) .case-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--case-toc-width);
+			column-gap: var(--case-toc-gap);
+			align-items: stretch;
+		}
+
 		.case:not(.case--wide-diagrams) .case-body {
-			margin-block-start: 0;
+			grid-column: 1;
+			grid-row: 1;
+			padding-block-start: 0;
+		}
+	}
+
+	@media (min-width: 1536px) {
+		.case--wide-diagrams .case-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--case-toc-width);
+			column-gap: var(--case-toc-gap);
+			align-items: stretch;
+		}
+
+		.case--wide-diagrams .case-body {
+			grid-column: 1;
+			grid-row: 1;
+			padding-block-start: 0;
 		}
 	}
 
