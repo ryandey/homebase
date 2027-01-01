@@ -7,7 +7,12 @@ export interface CaseStudyTocItem {
 
 export type CaseStudyHeadingBlock = PortableTextBlock & {
 	headingId?: string;
+	tocLabel?: string;
 };
+
+function tocLabel(block: CaseStudyHeadingBlock): string {
+	return typeof block.tocLabel === "string" ? block.tocLabel.trim() : "";
+}
 
 function blockText(block: PortableTextBlock): string {
 	const children = (block as { children?: Array<{ text?: string }> }).children;
@@ -55,7 +60,7 @@ export function caseStudyToc(
 		if (block._type !== "block" || block.style !== "h2" || !block.headingId) {
 			continue;
 		}
-		const text = blockText(block);
+		const text = tocLabel(block) || blockText(block);
 		if (!text) continue;
 		items.push({ id: block.headingId, text });
 	}

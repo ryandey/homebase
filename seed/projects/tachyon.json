@@ -53,7 +53,8 @@
 						"_key": "tachyon-s-2",
 						"text": "Overview"
 					}
-				]
+				],
+				"tocLabel": "Overview"
 			},
 			{
 				"_type": "block",
@@ -77,7 +78,8 @@
 						"_key": "tachyon-s-6",
 						"text": "The Problem: Reusing a Gaming GPU Without Compromising Privacy"
 					}
-				]
+				],
+				"tocLabel": "The problem"
 			},
 			{
 				"_type": "block",
@@ -113,7 +115,8 @@
 						"_key": "tachyon-s-12",
 						"text": "Split-Plane Architecture: Control on the Home Server, Compute on the Desktop"
 					}
-				]
+				],
+				"tocLabel": "Split-plane architecture"
 			},
 			{
 				"_type": "block",
@@ -209,7 +212,8 @@
 						"_key": "tachyon-s-22",
 						"text": "From 118s to 24s: Fixing the Phase 1 Bottlenecks"
 					}
-				]
+				],
+				"tocLabel": "Phase 1 bottlenecks"
 			},
 			{
 				"_type": "block",
@@ -317,7 +321,8 @@
 						"_key": "tachyon-s-33",
 						"text": "Privacy by Architecture and Cloud Economics"
 					}
-				]
+				],
+				"tocLabel": "Privacy and cloud costs"
 			},
 			{
 				"_type": "block",
@@ -449,7 +454,8 @@
 						"_key": "tachyon-s-51",
 						"text": "Gaming Mode: Reclaiming 32 GB VRAM in Under 3 Seconds"
 					}
-				]
+				],
+				"tocLabel": "Gaming Mode"
 			},
 			{
 				"_type": "block",
@@ -561,7 +567,8 @@
 						"_key": "tachyon-s-67",
 						"text": "Key Decisions and Rejected Alternatives"
 					}
-				]
+				],
+				"tocLabel": "Key decisions"
 			},
 			{
 				"_type": "caseDecisionList",
@@ -609,7 +616,8 @@
 						"_key": "tachyon-s-70",
 						"text": "Non-Obvious Integration Traps"
 					}
-				]
+				],
+				"tocLabel": "Integration traps"
 			},
 			{
 				"_type": "block",

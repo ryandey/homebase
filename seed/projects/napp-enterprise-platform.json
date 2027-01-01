@@ -59,7 +59,8 @@
 						"_key": "napp-1",
 						"text": "Overview"
 					}
-				]
+				],
+				"tocLabel": "Overview"
 			},
 			{
 				"_type": "block",
@@ -108,7 +109,8 @@
 						"_key": "napp-9",
 						"text": "Problem 1: Speeding up a slow internal application"
 					}
-				]
+				],
+				"tocLabel": "Problem 1"
 			},
 			{
 				"_type": "block",
@@ -307,7 +309,8 @@
 						"_key": "napp-40",
 						"text": "Problem 2: Re-Architecting a Single-Tenant Internal App for Multi-IdP B2B Access"
 					}
-				]
+				],
+				"tocLabel": "Problem 2"
 			},
 			{
 				"_type": "block",
@@ -611,7 +614,8 @@
 						"_key": "napp-86",
 						"text": "Security, Ownership & Governance"
 					}
-				]
+				],
+				"tocLabel": "Security and governance"
 			},
 			{
 				"_type": "block",
@@ -716,7 +720,8 @@
 						"_key": "napp-102",
 						"text": "Key Takeaways"
 					}
-				]
+				],
+				"tocLabel": "Key takeaways"
 			},
 			{
 				"_type": "block",
