@@ -287,37 +287,29 @@ function edgeLabelPoint(points, stacked, label) {
 	const horizontal = Math.abs(segment.b.x - segment.a.x) >= Math.abs(segment.b.y - segment.a.y);
 	let lx = (segment.a.x + segment.b.x) / 2;
 	let ly = (segment.a.y + segment.b.y) / 2;
-	if (label === "Tailscale") {
+	if (label === "Gaming Hold") {
+		ly -= stacked ? 28 : 26;
+		if (!stacked) lx -= 8;
+	} else if (label === "Metadata Only") {
+		ly -= stacked ? 28 : 26;
+		if (!stacked) lx += 8;
+	} else if (label === "Private and Idle Hybrid") {
 		if (stacked) {
-			lx = segment.a.x + 62;
-			ly = segment.a.y + 28;
+			lx = Math.min(segment.a.x, segment.b.x) + 78;
+			ly = Math.min(segment.a.y, segment.b.y) + 36;
 		} else {
 			ly -= 28;
 		}
-	} else if (label === "Gaming Hold") {
-		ly -= stacked ? 54 : 26;
-		if (!stacked) lx -= 28;
-	} else if (label === "Metadata Only") {
-		ly -= stacked ? 54 : 26;
-		if (!stacked) lx -= 44;
-	} else if (label === "Private and Idle Hybrid") {
-		if (stacked) {
-			lx = segment.a.x + 54;
-			ly = Math.min(segment.a.y, segment.b.y) + 22;
-		} else {
-			lx -= 64;
-		}
 	} else if (label === "Public Burst Web Only") {
 		if (stacked) {
-			lx = Math.max(segment.a.x, segment.b.x) - 72;
-			ly = Math.max(...points.map((point) => point.y)) - 112;
+			lx = Math.max(...points.map((point) => point.x)) - 86;
+			ly = Math.min(...points.map((point) => point.y)) + 28;
 		} else {
-			lx = segment.a.x + 64;
-			ly = Math.max(segment.a.y, segment.b.y) - 108;
+			ly -= 28;
 		}
 	} else if (label === "Cap or 429 Failover") {
 		if (stacked) {
-			lx = segment.a.x + 50;
+			lx = segment.a.x + 78;
 			ly = (segment.a.y + segment.b.y) / 2;
 		} else {
 			ly -= 26;
@@ -330,53 +322,122 @@ function edgeLabelPoint(points, stacked, label) {
 	return { lx, ly };
 }
 
+function splitPlaneLabel(edge, stacked) {
+	if (stacked) {
+		if (edge.label === "Gaming Hold") return { lx: 92, ly: 604 };
+		if (edge.label === "Metadata Only") return { lx: 236, ly: 604 };
+		if (edge.label === "Private and Idle Hybrid") return { lx: 68, ly: 548 };
+		if (edge.label === "Public Burst Web Only") return { lx: 268, ly: 548 };
+		if (edge.label === "Cap or 429 Failover") return { lx: 214, ly: 1688 };
+		return null;
+	}
+	if (edge.label === "Gaming Hold") return { lx: 430, ly: 444 };
+	if (edge.label === "Metadata Only") return { lx: 612, ly: 444 };
+	if (edge.label === "Public Burst Web Only") return { lx: 408, ly: 640 };
+	return null;
+}
+
+function splitPlaneJog(edge, from, to, icon, stacked) {
+	const start = portPoint(from, edge.fromPort, icon);
+	const end = portPoint(to, edge.toPort, icon);
+	const key = `${edge.from}->${edge.to}`;
+	if (stacked) {
+		if (key === "tailscale->hermes" || key === "tailscale->webui") {
+			return [start, { x: start.x, y: 86 }, { x: -22, y: 86 }, { x: -22, y: 142 }, { x: end.x, y: 142 }, end];
+		}
+		if (key === "hermes->searxng" || key === "webui->searxng") {
+			return [start, { x: start.x, y: 248 }, { x: end.x, y: 248 }, end];
+		}
+		if (key === "hermes->litellm") {
+			return [start, { x: start.x, y: 392 }, { x: end.x, y: 392 }, end];
+		}
+		if (key === "webui->litellm") {
+			return [start, { x: start.x, y: 392 }, { x: end.x, y: 392 }, end];
+		}
+		if (key === "litellm->queue" || key === "litellm->postgres") {
+			return [start, { x: start.x, y: 628 }, { x: end.x, y: 628 }, end];
+		}
+		if (key === "litellm->llamaswap") {
+			return [start, { x: 12, y: start.y }, { x: 12, y: end.y }, end];
+		}
+		if (key === "litellm->vercel") {
+			return [start, { x: 328, y: start.y }, { x: 328, y: end.y }, end];
+		}
+		if (key === "llamaswap->glimmer") {
+			return [start, { x: 100, y: start.y }, { x: 100, y: end.y }, end];
+		}
+		if (key === "llamaswap->qwen") {
+			return [start, { x: 84, y: start.y }, { x: 84, y: end.y }, end];
+		}
+		if (key === "llamaswap->nomic") {
+			return [start, { x: 214, y: start.y }, { x: 214, y: end.y }, end];
+		}
+		return null;
+	}
+	if (key === "tailscale->hermes" || key === "tailscale->webui") {
+		return [start, { x: 140, y: start.y }, { x: 140, y: end.y }, end];
+	}
+	if (key === "hermes->litellm") {
+		return [start, { x: 470, y: start.y }, { x: 470, y: end.y }, end];
+	}
+	if (key === "webui->litellm") {
+		return [start, { x: 470, y: start.y }, { x: 470, y: end.y }, end];
+	}
+	if (key === "litellm->queue" || key === "litellm->postgres") {
+		return [start, { x: start.x, y: 468 }, { x: end.x, y: 468 }, end];
+	}
+	if (key === "litellm->llamaswap") {
+		return [start, { x: 800, y: start.y }, { x: 800, y: end.y }, end];
+	}
+	if (key === "litellm->vercel") {
+		return [start, { x: start.x, y: end.y }, end];
+	}
+	if (key === "llamaswap->glimmer") {
+		return [start, { x: 1000, y: start.y }, { x: 1000, y: end.y }, end];
+	}
+	if (key === "llamaswap->qwen") {
+		return [start, { x: 980, y: start.y }, { x: 980, y: end.y }, end];
+	}
+	return null;
+}
+
 function layoutSplitPlane(svg, id, source, stacked) {
 	const icon = stacked ? 34 : 44;
 	const wrap = stacked ? 15 : 22;
 	const positions = stacked
 		? {
-			client_mesh: { x: 144, y: 36 },
-			ingest: { x: 144, y: 188 },
-			hermes: { x: 52, y: 280 },
-			webui: { x: 236, y: 280 },
-			searxng: { x: 144, y: 388 },
-			router_in: { x: 144, y: 496 },
-			litellm: { x: 144, y: 576 },
-			queue: { x: 36, y: 748 },
-			store: { x: 144, y: 748 },
-			postgres: { x: 252, y: 748 },
-			egress: { x: 144, y: 848 },
-			llamaswap: { x: 144, y: 1044 },
-			models: { x: 144, y: 1144 },
-			gemma: { x: 144, y: 1244 },
-			glimmer: { x: 144, y: 1344 },
-			qwen: { x: 144, y: 1444 },
-			nomic: { x: 144, y: 1544 },
-			hostcli: { x: 144, y: 1644 },
-			vercel: { x: 144, y: 1848 },
-			openrouter: { x: 144, y: 1980 },
+			tailscale: { x: 144, y: 28 },
+			hermes: { x: 48, y: 150 },
+			webui: { x: 240, y: 150 },
+			searxng: { x: 144, y: 286 },
+			litellm: { x: 144, y: 430 },
+			queue: { x: 36, y: 660 },
+			postgres: { x: 252, y: 660 },
+			llamaswap: { x: 144, y: 820 },
+			gemma: { x: 144, y: 950 },
+			glimmer: { x: 144, y: 1070 },
+			qwen: { x: 144, y: 1190 },
+			nomic: { x: 144, y: 1310 },
+			hostcli: { x: 144, y: 1430 },
+			vercel: { x: 144, y: 1600 },
+			openrouter: { x: 144, y: 1740 },
 		}
 		: {
-			client_mesh: { x: 56, y: 210 },
-			ingest: { x: 300, y: 210 },
-			hermes: { x: 410, y: 88 },
-			searxng: { x: 410, y: 210 },
-			webui: { x: 410, y: 332 },
-			router_in: { x: 560, y: 88 },
-			litellm: { x: 640, y: 332 },
-			queue: { x: 360, y: 500 },
-			store: { x: 640, y: 500 },
-			postgres: { x: 760, y: 500 },
-			egress: { x: 920, y: 332 },
-			llamaswap: { x: 1020, y: 88 },
-			nomic: { x: 1020, y: 250 },
-			hostcli: { x: 1020, y: 412 },
-			models: { x: 1188, y: 250 },
-			gemma: { x: 1310, y: 88 },
-			glimmer: { x: 1310, y: 250 },
-			qwen: { x: 1310, y: 412 },
-			vercel: { x: 1080, y: 700 },
-			openrouter: { x: 1300, y: 700 },
+			tailscale: { x: 36, y: 214 },
+			hermes: { x: 200, y: 80 },
+			searxng: { x: 200, y: 220 },
+			webui: { x: 200, y: 360 },
+			litellm: { x: 500, y: 220 },
+			queue: { x: 340, y: 500 },
+			postgres: { x: 660, y: 500 },
+			llamaswap: { x: 860, y: 80 },
+			nomic: { x: 860, y: 240 },
+			hostcli: { x: 860, y: 400 },
+			gemma: { x: 1120, y: 80 },
+			glimmer: { x: 1120, y: 240 },
+			qwen: { x: 1120, y: 400 },
+			vercel: { x: 900, y: 700 },
+			openrouter: { x: 1140, y: 700 },
 		};
 
 	const titles = architectureServiceTitles(source);
@@ -391,27 +452,7 @@ function layoutSplitPlane(svg, id, source, stacked) {
 		const from = nodes[edge.from];
 		const to = nodes[edge.to];
 		if (!from || !to) throw new Error(`Missing layout node for ${edge.from} -> ${edge.to}`);
-		let jog = null;
-		if (stacked && edge.from === "litellm" && edge.to === "egress") {
-			const start = portPoint(from, edge.fromPort, icon);
-			const end = portPoint(to, edge.toPort, icon);
-			jog = [start, { x: 18, y: start.y }, { x: 18, y: end.y }, end];
-		}
-		if (stacked && edge.from === "egress" && edge.to === "vercel") {
-			const start = portPoint(from, edge.fromPort, icon);
-			const end = portPoint(to, edge.toPort, icon);
-			jog = [start, { x: 328, y: start.y }, { x: 328, y: end.y }, end];
-		}
-		if (stacked && edge.from === "llamaswap" && edge.to === "nomic") {
-			const start = portPoint(from, "L", icon);
-			const end = portPoint(to, "L", icon);
-			jog = [start, { x: start.x - 24, y: start.y }, { x: end.x - 24, y: end.y }, end];
-		}
-		if (!stacked && edge.from === "egress" && edge.to === "vercel") {
-			const start = portPoint(from, edge.fromPort, icon);
-			const end = portPoint(to, edge.toPort, icon);
-			jog = [start, { x: start.x, y: end.y }, end];
-		}
+		let jog = splitPlaneJog(edge, from, to, icon, stacked);
 		const points = routeEdge(from, to, edge.fromPort, edge.toPort, jog);
 		const edgeId = `L_${edge.from}_${edge.to}_0`;
 		svg = svg.replace(new RegExp(`(<path d=")[^"]+("[^>]*id="${id}-${edgeId}")`), `$1${pathFromPoints(points)}$2`);
@@ -426,7 +467,8 @@ function layoutSplitPlane(svg, id, source, stacked) {
 				slice = slice.replace(/<polygon points="[^"]+" transform="translate\([^"]+\)"/, `<polygon points="${arrow.points}" transform="translate(${arrow.x},${arrow.y})"`);
 			}
 			if (edge.label) {
-				const { lx, ly } = edgeLabelPoint(points, stacked, edge.label);
+				const placed = splitPlaneLabel(edge, stacked) ?? edgeLabelPoint(points, stacked, edge.label);
+				const { lx, ly } = placed;
 				slice = slice.replace(
 					/<g dy="1em"[^>]*transform="[^"]+"/,
 					`<g dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" transform="translate(${lx}, ${ly})"`,
@@ -484,11 +526,22 @@ function fitArchitectureViewBox(svg) {
 		x2 = Math.max(x2, gx + Number(match[3]) + 8);
 		y2 = Math.max(y2, gy + Number(match[4]) + 8);
 	}
-	for (const match of svg.matchAll(/class="architecture-junction" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"/g)) {
-		x = Math.min(x, Number(match[1]) - 12);
-		y = Math.min(y, Number(match[2]) - 12);
-		x2 = Math.max(x2, Number(match[1]) + 56);
-		y2 = Math.max(y2, Number(match[2]) + 56);
+	for (const match of svg.matchAll(/class="architecture-service[^"]*" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"/g)) {
+		const sx = Number(match[1]);
+		const sy = Number(match[2]);
+		x = Math.min(x, sx - 16);
+		y = Math.min(y, sy - 16);
+		x2 = Math.max(x2, sx + 72);
+		y2 = Math.max(y2, sy + 96);
+	}
+	for (const match of svg.matchAll(/<path d="([^"]+)"[^>]*class="edge/g)) {
+		const nums = [...match[1].matchAll(/-?[\d.]+/g)].map(Number);
+		for (let index = 0; index + 1 < nums.length; index += 2) {
+			x = Math.min(x, nums[index] - 10);
+			y = Math.min(y, nums[index + 1] - 10);
+			x2 = Math.max(x2, nums[index] + 10);
+			y2 = Math.max(y2, nums[index + 1] + 10);
+		}
 	}
 	const edgeBlock = extractGroupBlock(svg, '<g class="architecture-edges">');
 	if (edgeBlock) {
@@ -572,14 +625,16 @@ function accentArchitectureFigure(svg, id) {
 		`id="${id}-service-litellm" class="architecture-service"`,
 		`id="${id}-service-litellm" class="architecture-service accent"`,
 	);
-	svg = svg.replace(
-		`class="edge" id="${id}-L_client_mesh_ingest_0"`,
-		`class="edge accent" id="${id}-L_client_mesh_ingest_0"`,
-	);
-	svg = svg.replace(
-		new RegExp(`(class="edge accent" id="${id}-L_client_mesh_ingest_0"[\\s\\S]*?<polygon[^>]*class=")arrow"`),
-		"$1arrow accent\"",
-	);
+	for (const edgeId of ["L_tailscale_hermes_0", "L_tailscale_webui_0"]) {
+		svg = svg.replace(
+			`class="edge" id="${id}-${edgeId}"`,
+			`class="edge accent" id="${id}-${edgeId}"`,
+		);
+		svg = svg.replace(
+			new RegExp(`(class="edge accent" id="${id}-${edgeId}"[\\s\\S]*?<polygon[^>]*class=")arrow"`),
+			"$1arrow accent\"",
+		);
+	}
 	return svg;
 }
 

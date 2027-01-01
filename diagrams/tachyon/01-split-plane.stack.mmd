@@ -8,24 +8,18 @@ config:
     idealEdgeLengthMultiplier: 2.4
 ---
 architecture-beta
-    junction client_mesh
+    service tailscale(internet)[Tailscale]
 
     group control(server)[Home Server Control Plane]
-    junction ingest in control
     service hermes(server)[Hermes Agent] in control
     service webui(server)[Open WebUI] in control
     service searxng(internet)[SearXNG] in control
-    junction router_in in control
     service litellm(server)[LiteLLM] in control
-    junction store in control
     service queue(disk)[SQLite Queue] in control
     service postgres(database)[Postgres Logs] in control
 
-    junction egress
-
     group desktop(server)[Gaming Desktop RTX 5090]
     service llamaswap(server)[llama-swap] in desktop
-    junction models in desktop
     service gemma(server)[Gemma 4] in desktop
     service glimmer(server)[Muse Glimmer 1.5] in desktop
     service qwen(server)[Qwen4] in desktop
@@ -36,31 +30,24 @@ architecture-beta
     service vercel(cloud)[Vercel AI Gateway] in cloud
     service openrouter(cloud)[OpenRouter] in cloud
 
-    client_mesh:B -[Tailscale]-> T:ingest
-
-    ingest:B --> T:hermes
-    ingest:B --> T:webui
+    tailscale:B --> T:hermes
+    tailscale:B --> T:webui
     hermes:B --> T:searxng
     webui:B --> T:searxng
-    hermes:B --> T:router_in
-    webui:B --> T:router_in
-    router_in:B --> T:litellm
+    hermes:B --> T:litellm
+    webui:B --> T:litellm
 
-    litellm:B --> T:store
-    store:L -[Gaming Hold]-> R:queue
-    store:R -[Metadata Only]-> L:postgres
+    litellm:B -[Gaming Hold]-> T:queue
+    litellm:B -[Metadata Only]-> T:postgres
 
-    litellm:B --> T:egress
-    egress:B -[Private and Idle Hybrid]-> T:llamaswap
-    egress:B -[Public Burst Web Only]-> T:vercel
+    litellm:L -[Private and Idle Hybrid]-> L:llamaswap
+    litellm:R -[Public Burst Web Only]-> R:vercel
 
-    llamaswap:B --> T:models
-    models:B --> T:gemma
-    models:B --> T:glimmer
-    models:B --> T:qwen
-    llamaswap:B --> T:nomic
+    llamaswap:B --> T:gemma
+    llamaswap:L --> L:glimmer
+    llamaswap:L --> L:qwen
+    llamaswap:R --> R:nomic
 
     vercel:B -[Cap or 429 Failover]-> T:openrouter
 
-    align column client_mesh ingest hermes webui searxng router_in litellm store egress llamaswap models gemma glimmer qwen nomic hostcli vercel openrouter
-    align row queue store postgres
+    align column tailscale searxng litellm llamaswap gemma glimmer qwen nomic hostcli vercel openrouter
