@@ -108,41 +108,53 @@ const segments = splitCaseStudyBody(project.data.body, ids);
 					</p>
 				)
 			}
-			<dl class="case-meta">
-				<div>
-					<dt>Organization</dt>
-					<dd {...project.edit.organization}>{project.data.organization}</dd>
-				</div>
-				<div>
-					<dt>Role</dt>
-					<dd {...project.edit.role}>{project.data.role}</dd>
-				</div>
-				<div>
-					<dt>Timeframe</dt>
-					<dd {...project.edit.timeframe}>{project.data.timeframe}</dd>
-				</div>
-				{
-					(safeLiveUrl || safeRepoUrl) && (
-						<div class="case-meta__links">
-							<dt>Links</dt>
-							<dd>
-								{safeLiveUrl && (
-									<a href={safeLiveUrl} target="_blank" rel="noopener noreferrer">
-										Visit live site
-										<span class="sr-only"> (opens in a new tab)</span>
-									</a>
-								)}
-								{safeRepoUrl && (
-									<a href={safeRepoUrl} target="_blank" rel="noopener noreferrer">
-										View source
-										<span class="sr-only"> (opens in a new tab)</span>
-									</a>
-								)}
-							</dd>
-						</div>
-					)
-				}
-			</dl>
+			{
+				(project.data.organization ||
+					project.data.role ||
+					project.data.timeframe ||
+					safeLiveUrl ||
+					safeRepoUrl) && (
+					<dl class="case-meta">
+						{project.data.organization && (
+							<div>
+								<dt>Organization</dt>
+								<dd {...project.edit.organization}>{project.data.organization}</dd>
+							</div>
+						)}
+						{project.data.role && (
+							<div>
+								<dt>Role</dt>
+								<dd {...project.edit.role}>{project.data.role}</dd>
+							</div>
+						)}
+						{project.data.timeframe && (
+							<div>
+								<dt>Timeframe</dt>
+								<dd {...project.edit.timeframe}>{project.data.timeframe}</dd>
+							</div>
+						)}
+						{(safeLiveUrl || safeRepoUrl) && (
+							<div class="case-meta__links">
+								<dt>Links</dt>
+								<dd>
+									{safeLiveUrl && (
+										<a href={safeLiveUrl} target="_blank" rel="noopener noreferrer">
+											Visit live site
+											<span class="sr-only"> (opens in a new tab)</span>
+										</a>
+									)}
+									{safeRepoUrl && (
+										<a href={safeRepoUrl} target="_blank" rel="noopener noreferrer">
+											View source
+											<span class="sr-only"> (opens in a new tab)</span>
+										</a>
+									)}
+								</dd>
+							</div>
+						)}
+					</dl>
+				)
+			}
 		</header>
 
 		{

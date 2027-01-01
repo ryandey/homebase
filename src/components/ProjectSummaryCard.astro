@@ -5,8 +5,8 @@ interface Props {
 	title: string;
 	href: string;
 	summary: string;
-	organization: string;
-	timeframe: string;
+	organization?: string;
+	timeframe?: string;
 	headlineMetric: string;
 	techStack?: string[];
 	featured?: boolean;
@@ -32,6 +32,7 @@ const {
 
 const Heading = `h${headingLevel}` as const;
 const tags = stackPreview(techStack);
+const scope = [organization, timeframe].filter(Boolean).join(" · ");
 ---
 
 <article class:list={["project-card", featured && "project-card--featured"]}>
@@ -40,9 +41,13 @@ const tags = stackPreview(techStack);
 			<Heading class="project-card__title">
 				<a href={href} {...edit?.title}>{title}</a>
 			</Heading>
-			<p class="project-card__scope">
-				{organization} · {timeframe}
-			</p>
+			{
+				scope && (
+					<p class="project-card__scope">
+						{scope}
+					</p>
+				)
+			}
 		</div>
 		<p class="project-card__summary" {...edit?.summary}>{summary}</p>
 		<p class="project-card__metric">{headlineMetric}</p>
