@@ -2417,28 +2417,122 @@
 							]
 						},
 						{
-							"_type": "caseSpecList",
-							"_key": "tachyon-specs-17",
-							"items": [
+							"_type": "block",
+							"_key": "tachyon-b-70",
+							"style": "h3",
+							"children": [
 								{
-									"name": "LiteLLM",
-									"detail": "Acts as the OpenAI-compatible proxy and policy router."
-								},
+									"_type": "span",
+									"_key": "tachyon-s-71",
+									"text": "LiteLLM"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-72",
+							"style": "normal",
+							"children": [
 								{
-									"name": "Hermes Agent",
-									"detail": "Handles multi-client orchestration and delegation."
-								},
+									"_type": "span",
+									"_key": "tachyon-s-73",
+									"text": "Acts as the OpenAI-compatible proxy and policy router."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-74",
+							"style": "h3",
+							"children": [
 								{
-									"name": "Open WebUI",
-									"detail": "Provides direct browser chat."
-								},
+									"_type": "span",
+									"_key": "tachyon-s-75",
+									"text": "Hermes Agent"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-76",
+							"style": "normal",
+							"children": [
 								{
-									"name": "SearXNG",
-									"detail": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
-								},
+									"_type": "span",
+									"_key": "tachyon-s-77",
+									"text": "Handles multi-client orchestration and delegation."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-78",
+							"style": "h3",
+							"children": [
 								{
-									"name": "SQLite gaming queue",
-									"detail": "Holds private jobs whenever the desktop GPU is unavailable."
+									"_type": "span",
+									"_key": "tachyon-s-79",
+									"text": "Open WebUI"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-80",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-81",
+									"text": "Provides direct browser chat."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-82",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-83",
+									"text": "SearXNG"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-84",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-85",
+									"text": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-86",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-87",
+									"text": "SQLite gaming queue"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-88",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-89",
+									"text": "Holds private jobs whenever the desktop GPU is unavailable."
 								}
 							]
 						},
@@ -2525,16 +2619,50 @@
 							]
 						},
 						{
-							"_type": "caseSpecList",
-							"_key": "tachyon-specs-29",
-							"items": [
+							"_type": "block",
+							"_key": "tachyon-b-90",
+							"style": "h3",
+							"children": [
 								{
-									"name": "Moved GPU LLMs to Basalt with NVFP4 quantization",
-									"detail": "Native Blackwell FP4 weights cut footprints by roughly 25%, making room for 4-slot continuous batching, quantized KV caches, NVMe disk KV-cache persistence, dynamic local vision, and speculative decoding."
-								},
+									"_type": "span",
+									"_key": "tachyon-s-91",
+									"text": "Moved GPU LLMs to Basalt with NVFP4 quantization"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-92",
+							"style": "normal",
+							"children": [
 								{
-									"name": "Fanned out public research to cloud workers",
-									"detail": "Hermes multi-agent delegation runs non-sensitive web research concurrently in the cloud while keeping the desktop GPU warm for private code and synthesis."
+									"_type": "span",
+									"_key": "tachyon-s-93",
+									"text": "Native Blackwell FP4 weights cut footprints by roughly 25%, making room for 4-slot continuous batching, quantized KV caches, NVMe disk KV-cache persistence, dynamic local vision, and speculative decoding."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-94",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-95",
+									"text": "Fanned out public research to cloud workers"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-96",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-97",
+									"text": "Hermes multi-agent delegation runs non-sensitive web research concurrently in the cloud while keeping the desktop GPU warm for private code and synthesis."
 								}
 							]
 						},
