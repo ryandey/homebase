@@ -6,13 +6,16 @@ These figures are Mermaid sources rendered to SVG. The page serves the SVG files
 
 - Draw only components, metrics, and flows named in the Tachyon writeup.
 - Do not copy the generated JPEG artwork.
-- Captions come from the writeup figure lines.
+- Captions come from the writeup figure lines. A caption may drop a layout word such as Left or Right when that word is wrong for the stacked drawing.
 
 ## Layout
 
 - Each dense figure has a wide source and a stacked source.
 - Wide layouts are for screens at 640px and up, matching the NAPP diagrams. Stacked layouts are for narrower screens.
 - Labels stay short enough to read at article width. Do not rely on shrinking a wide drawing.
+- Stacked drawings use the phone column width. Rendered stacked labels stay at least 14px at a 390px viewport.
+- Alternatives, such as routing lanes, sit in a group. Do not draw them as a sequence.
+- Captions must stay true for both the wide and stacked layouts. Do not name a side that only exists in one layout.
 
 ## Theme
 

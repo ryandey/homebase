@@ -10,7 +10,7 @@ const puppeteer = join(sourceDir, "puppeteer.json");
 
 mkdirSync(outDir, { recursive: true });
 
-const sources = readdirSync(sourceDir).filter((name) => name.endsWith(".mmd"));
+const sources = readdirSync(sourceDir).filter((name) => name.endsWith(".mmd") && !name.startsWith("_"));
 if (sources.length === 0) throw new Error("No Tachyon Mermaid sources found");
 
 function themeStyle(id) {
@@ -55,7 +55,59 @@ for (const name of sources) {
 			svg = svg.replace("<svg ", `<svg style="max-width:${nativeWidth}px" `);
 		}
 	}
+	if (name === "04-turn.wide.mmd") svg = placeTurnFailoverBelow(svg);
+	const laidOutWidth = svg.match(/viewBox="([^"]+)"/)?.[1]?.split(/\s+/).map(Number)?.[2];
+	if (laidOutWidth) {
+		svg = svg.replace(/max-width:\d+px/, `max-width:${Math.ceil(laidOutWidth)}px`);
+	}
 	svg = svg.replace("</svg>", `${themeStyle(id)}</svg>`);
 	writeFileSync(output, svg);
 	console.log(`rendered ${name}`);
+}
+
+function nodeCenter(svg, key) {
+	const match = svg.match(new RegExp(`flowchart-${key}-\\d+"[^>]*transform="translate\\(([0-9.]+), ([0-9.]+)\\)"`));
+	if (!match) throw new Error(`Missing node ${key}`);
+	return { x: Number(match[1]), y: Number(match[2]) };
+}
+
+function setNodeCenter(svg, key, x, y) {
+	return svg.replace(
+		new RegExp(`(flowchart-${key}-\\d+"[^>]*transform="translate\\()[0-9.]+, [0-9.]+(\\))`),
+		`$1${x}, ${y}$2`,
+	);
+}
+
+function setEdgePath(svg, edgeId, d) {
+	return svg.replace(new RegExp(`(<path d=")[^"]+("[^>]*data-id="${edgeId}")`), `$1${d}$2`);
+}
+
+function placeTurnFailoverBelow(svg) {
+	const triage = nodeCenter(svg, "triage");
+	const fan = nodeCenter(svg, "fan");
+	const vercel = nodeCenter(svg, "vercel");
+	const gap = fan.x - triage.x;
+	const synth = { x: vercel.x + gap, y: vercel.y };
+	const open = { x: vercel.x, y: vercel.y + 118 };
+	const halfW = 84;
+	const halfH = 30.8;
+
+	svg = setNodeCenter(svg, "synth", synth.x, synth.y);
+	svg = setNodeCenter(svg, "open", open.x, open.y);
+	svg = setEdgePath(svg, "L_vercel_synth_0", `M${vercel.x + halfW},${vercel.y}L${synth.x - halfW},${synth.y}`);
+	svg = setEdgePath(svg, "L_vercel_open_0", `M${vercel.x},${vercel.y + halfH}L${open.x},${open.y - halfH}`);
+	svg = setEdgePath(
+		svg,
+		"L_open_synth_0",
+		`M${open.x + halfW},${open.y}L${synth.x},${open.y}L${synth.x},${synth.y + halfH}`,
+	);
+	svg = svg.replace(
+		/(<g class="edgeLabel" transform="translate\()[^)]+(\)"[^>]*>[\s\S]*?data-id="L_vercel_open_0")/,
+		`$1${vercel.x - 78}, ${(vercel.y + open.y) / 2}$2`,
+	);
+
+	const width = Math.ceil(synth.x + halfW + 16);
+	const height = Math.ceil(open.y + halfH + 16);
+	svg = svg.replace(/viewBox="[^"]+"/, `viewBox="4 4 ${width} ${height}"`);
+	return svg;
 }

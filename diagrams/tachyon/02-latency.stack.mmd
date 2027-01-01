@@ -8,6 +8,7 @@ flowchart TB
     fan["Public research runs in parallel"]
     gpu["Desktop GPU stays warm"]
     done["About 94s reclaimed"]
+    fan ~~~ gpu
     fan --> done
     gpu --> done
   end

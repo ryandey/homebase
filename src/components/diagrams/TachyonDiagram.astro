@@ -50,7 +50,7 @@ const figures = {
 		wide: capacityWide,
 		stack: capacityStack,
 		caption:
-			"Left: fitting local slots inside a 28 GB VRAM pool while keeping embeddings in system RAM. Right: the three-tier cost waterfall keeping monthly cloud API spend between $0 and $5.",
+			"Local slots fit inside a 28 GB VRAM pool while embeddings stay in system RAM. The three-tier cost waterfall keeps monthly cloud API spend between $0 and $5.",
 		alt: "A 28 GB VRAM pool holds 4-slot batching and a 4 GB reserve, while Nomic Embed stays in system RAM. Cloud spend steps from the local RTX 5090 to Vercel Hobby at $0, then OpenRouter ZDR at about $1 to $5.",
 	},
 	"tachyon-gaming": {
@@ -89,6 +89,10 @@ if (!figure) {
 		height: auto;
 		margin-inline: auto;
 		overflow: visible;
+	}
+
+	.tachyon-diagram__art--stack :global(svg) {
+		max-width: 100% !important;
 	}
 
 	.tachyon-diagram__art--wide {
