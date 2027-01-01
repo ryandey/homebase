@@ -5,20 +5,23 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 ```bash
 npm run dev              # Start the Astro dev server
 npx emdash types      # Regenerate TypeScript types from a running site
+npm run seed:split    # Write each project from seed/seed.json into seed/projects/
+npm run seed:merge    # Merge seed/projects/*.json back into seed/seed.json
 ```
 
 The admin UI is at `http://localhost:4321/_emdash/admin`.
 
 ## Key Files
 
-| File                     | Purpose                                                                            |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
-| `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
-| `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
-| `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
-| `src/layouts/Base.astro` | Base layout with EmDash wiring (menus, search, page contributions)                 |
-| `src/pages/`             | Astro pages -- all server-rendered                                                 |
+| File                     | Purpose                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                                      |
+| `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                                             |
+| `seed/seed.json`         | Composed schema + content that EmDash reads. Merge rebuilds `content.projects` from `seed/projects/` |
+| `seed/projects/`         | One seed file per project. Edit these in development, then run `npm run seed:merge`                  |
+| `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)                               |
+| `src/layouts/Base.astro` | Base layout with EmDash wiring (menus, search, page contributions)                                   |
+| `src/pages/`             | Astro pages -- all server-rendered                                                                   |
 
 ## Skills
 

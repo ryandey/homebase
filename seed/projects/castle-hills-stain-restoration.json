@@ -1,0 +1,249 @@
+{
+	"id": "castle-hills-stain-restoration",
+	"slug": "castle-hills-stain-restoration",
+	"status": "published",
+	"data": {
+		"title": "Castle Hills Stain & Restoration",
+		"summary": "Production marketing site and interactive ballpark cost estimator for a DFW fence and gate contractor—modernized off Netlify onto Cloudflare Workers with TanStack Start, Vite+, and Turnstile protection.",
+		"tagline": "Local service businesses lose leads when prospective customers have to play phone tag just to get a rough project range. The client needed a fast, mobile-first site that qualified leads automatically without exposing pricing logic or suffering from contact-form spam.",
+		"category": "Client Work",
+		"organization": "Radiata Web LLC",
+		"role": "Founder & Full-Stack Developer",
+		"timeframe": "2025 – 2026",
+		"featured": true,
+		"sort_order": 3,
+		"is_case_study": true,
+		"headline_metric": "100/100 Lighthouse · Edge-deployed estimator on Cloudflare Workers",
+		"metrics": [
+			{
+				"value": "100/100",
+				"label": "Lighthouse performance, accessibility & SEO"
+			},
+			{
+				"value": "WCAG 2.0",
+				"label": "Accessible semantic UI & keyboard flows"
+			},
+			{
+				"value": "Edge SSR",
+				"label": "Migrated from Netlify to Cloudflare Workers"
+			},
+			{
+				"value": "22 PRs",
+				"label": "Shipped during Dec 2026 platform modernization"
+			}
+		],
+		"tech_stack": [
+			"TypeScript",
+			"TanStack Start",
+			"Vite+",
+			"Cloudflare Workers",
+			"Cloudflare Turnstile",
+			"Tailwind CSS",
+			"GitHub Actions"
+		],
+		"live_url": "https://chstainandrestoration.com",
+		"repo_url": "https://github.com/Radiata-Web/castle-hills",
+		"body": [
+			{
+				"_type": "block",
+				"_key": "castle-2",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-1",
+						"text": "Context"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-4",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-3",
+						"text": "Local service businesses lose leads when prospective customers have to play phone tag just to get a rough project range. The client needed a fast, mobile-first site that qualified leads automatically without exposing pricing logic or suffering from contact-form spam."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-6",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-5",
+						"text": "Modernization (Dec 2026)"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-16",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-7",
+						"text": "Migrated the legacy Netlify site to "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-8",
+						"text": "Cloudflare Workers",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-9",
+						"text": " powered by "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-10",
+						"text": "TanStack Start",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-11",
+						"text": " and "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-12",
+						"text": "Vite+",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-13",
+						"text": ", shipping 22 PRs covering edge routing, dependency remediation, and automated "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-14",
+						"text": "GitHub Actions",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-15",
+						"text": " CI/CD."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-18",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-17",
+						"text": "Serverless Cost Estimator"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-22",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-19",
+						"text": "Built a guided, interactive ballpark cost estimator backed by a structured JSON pricing binding, paired with "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-20",
+						"text": "Cloudflare Turnstile",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-21",
+						"text": " bot verification and resilient async email delivery for quote submissions."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-24",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-23",
+						"text": "Performance & Accessibility"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "castle-32",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "castle-25",
+						"text": "Engineered for "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-26",
+						"text": "100/100 Lighthouse",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-27",
+						"text": " scores across Core Web Vitals (LCP, INP, CLS) and "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-28",
+						"text": "WCAG 2.0",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-29",
+						"text": " accessibility—continuing Radiata Web's track record across "
+					},
+					{
+						"_type": "span",
+						"_key": "castle-30",
+						"text": "10+ small-business clients",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "castle-31",
+						"text": "."
+					}
+				]
+			}
+		]
+	}
+}

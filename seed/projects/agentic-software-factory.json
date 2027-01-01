@@ -1,0 +1,206 @@
+{
+	"id": "agentic-software-factory",
+	"slug": "agentic-software-factory",
+	"status": "published",
+	"data": {
+		"title": "Human-in-the-Loop Agentic Software Factory",
+		"summary": "Structured Claude Code workflow that transforms scoped GitHub Issues into validated, review-ready pull requests with automated lint/format hooks, tool-use guardrails, and mandatory human approval gates.",
+		"tagline": "Large internal feature backlogs often stalled between issue triage, repetitive boilerplate scaffolding, and verification setup, while raw unguarded AI coding risked policy drift and inconsistent quality in an enterprise cybersecurity team.",
+		"category": "Developer Tooling",
+		"organization": "Florida Blue",
+		"role": "Creator & Technical Lead",
+		"timeframe": "2026",
+		"featured": true,
+		"sort_order": 2,
+		"is_case_study": true,
+		"headline_metric": "~80 issues processed · 6 large PRs · ~1–2 hr feature turnaround",
+		"metrics": [
+			{
+				"value": "~80",
+				"label": "GitHub issues processed"
+			},
+			{
+				"value": "6",
+				"label": "Large feature pull requests delivered"
+			},
+			{
+				"value": "~1–2 hr",
+				"label": "Turnaround on large scoped features"
+			},
+			{
+				"value": "100%",
+				"label": "Mandatory human PR review enforcement"
+			}
+		],
+		"tech_stack": [
+			"Claude Code",
+			"GitHub Enterprise Cloud",
+			"GitHub Actions",
+			"TypeScript",
+			"Custom Skills & Hooks"
+		],
+		"body": [
+			{
+				"_type": "block",
+				"_key": "factory-2",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-1",
+						"text": "Context"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-4",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-3",
+						"text": "Large internal feature backlogs often stalled between issue triage, repetitive boilerplate scaffolding, and verification setup, while raw unguarded AI coding risked policy drift and inconsistent quality in an enterprise cybersecurity team."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-6",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-5",
+						"text": "System Design"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-10",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-7",
+						"text": "Built a multi-stage human-in-the-loop (HITL) orchestration pipeline using "
+					},
+					{
+						"_type": "span",
+						"_key": "factory-8",
+						"text": "Claude Code",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "factory-9",
+						"text": " that reads structured GitHub Issues and coordinates planning, implementation, testing, and verification steps into review-ready PRs."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-12",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-11",
+						"text": "Guardrails & Quality Controls"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-16",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-13",
+						"text": "Authored reusable custom skills encoding repository conventions, PostTool lint/format hooks to catch style and type issues immediately after edits, tool-use monitoring, and automated validation pipelines—with "
+					},
+					{
+						"_type": "span",
+						"_key": "factory-14",
+						"text": "mandatory human PR review gates",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "factory-15",
+						"text": " before any code merges."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-18",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-17",
+						"text": "Impact & Adoption"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "factory-26",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "factory-19",
+						"text": "Processed "
+					},
+					{
+						"_type": "span",
+						"_key": "factory-20",
+						"text": "~80 issues",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "factory-21",
+						"text": " and delivered "
+					},
+					{
+						"_type": "span",
+						"_key": "factory-22",
+						"text": "6 large PRs",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "factory-23",
+						"text": " with roughly "
+					},
+					{
+						"_type": "span",
+						"_key": "factory-24",
+						"text": "1–2 hour turnaround",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "factory-25",
+						"text": " on large features. Demoed the workflow to engineering management and briefed Director-level leadership on safe enterprise adoption patterns."
+					}
+				]
+			}
+		]
+	}
+}
