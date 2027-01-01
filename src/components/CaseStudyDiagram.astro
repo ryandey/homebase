@@ -29,8 +29,19 @@ const { id, idPrefix } = Astro.props;
 
 <style>
 	.case-diagram {
-		max-width: 48rem;
+		width: 100%;
 		margin-block: var(--spacing-xl);
+		margin-inline: auto;
+	}
+
+	.case-diagram :global(.napp-diagram),
+	.case-diagram :global(.mono-diagram) {
+		max-width: none;
+		width: 100%;
+	}
+
+	.case-diagram :global(.napp-diagram__caption),
+	.case-diagram :global(.mono-diagram__caption) {
 		margin-inline: auto;
 	}
 </style>
