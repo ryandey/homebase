@@ -1,6 +1,7 @@
 ---
 import { getSiteSettings } from "emdash";
 import Base from "../layouts/Base.astro";
+import MediaExpand from "../components/MediaExpand.astro";
 import NappAuthDiagram from "../components/diagrams/NappAuthDiagram.astro";
 import ProjectSummaryCard from "../components/ProjectSummaryCard.astro";
 import {
@@ -89,7 +90,9 @@ const description =
 								headingLevel={3}
 								edit={flagship.edit}
 							>
-								<NappAuthDiagram idPrefix="home-napp-auth" />
+								<MediaExpand label="View larger diagram">
+									<NappAuthDiagram idPrefix="home-napp-auth" />
+								</MediaExpand>
 							</ProjectSummaryCard>
 						)}
 						<div class="work-grid__pair">

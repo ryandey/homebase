@@ -1,0 +1,290 @@
+<dialog
+	class="media-expand-dialog"
+	id="media-expand-dialog"
+	aria-labelledby="media-expand-dialog-title"
+>
+	<div class="media-expand-dialog__bar">
+		<p class="sr-only" id="media-expand-dialog-title">Expanded view</p>
+		<button
+			class="media-expand-dialog__close"
+			type="button"
+			data-media-expand-close
+			aria-label="Close expanded view"
+		>
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				aria-hidden="true"
+			>
+				<path d="M6 6l12 12M18 6L6 18"></path>
+			</svg>
+		</button>
+	</div>
+	<div class="media-expand-dialog__stage" data-media-expand-stage></div>
+</dialog>
+
+<style>
+	.media-expand-dialog {
+		width: min(100vw, 100%);
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: clamp(0.6rem, 1.2vw, 1.25rem);
+		border: 0;
+		background: transparent;
+		color: var(--color-text);
+	}
+
+	.media-expand-dialog::backdrop {
+		background: color-mix(in oklab, var(--color-bg) 94%, transparent);
+	}
+
+	.media-expand-dialog__bar {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 1rem;
+		width: min(100%, 110rem);
+		margin-inline: auto;
+		margin-block-end: 0.65rem;
+	}
+
+	.media-expand-dialog__close {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text);
+		cursor: pointer;
+	}
+
+	.media-expand-dialog__close svg {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.media-expand-dialog__close:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.media-expand-dialog__stage {
+		width: min(100%, 110rem);
+		max-height: calc(100dvh - 4.5rem);
+		margin-inline: auto;
+		overflow: auto;
+		padding: clamp(0.55rem, 0.3rem + 0.8vw, 1rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.media-expand-dialog__stage :global(img),
+	.media-expand-dialog__stage :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+
+	.media-expand-dialog__stage :global(img) {
+		display: block;
+	}
+
+	.media-expand-dialog__stage :global(figure) {
+		margin: 0;
+		width: 100%;
+		max-width: none;
+	}
+
+	.media-expand-dialog__stage :global(figcaption) {
+		margin-block-start: 0.75rem;
+		max-width: 65ch;
+		margin-inline: auto;
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-muted);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.media-expand-dialog[open] .media-expand-dialog__stage {
+			animation: media-expand-in 220ms var(--ease-out);
+		}
+	}
+
+	@keyframes media-expand-in {
+		from {
+			opacity: 0;
+			transform: scale(0.985);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>
+
+<style is:global>
+	img[data-media-expand-bound="true"] {
+		cursor: zoom-in;
+	}
+
+	img[data-media-expand-bound="true"]:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 3px;
+	}
+</style>
+
+<script>
+	const dialog = document.getElementById("media-expand-dialog");
+	const stage = dialog?.querySelector("[data-media-expand-stage]");
+	const title = document.getElementById("media-expand-dialog-title");
+	let lastTrigger: HTMLElement | null = null;
+
+	function uniquifyIds(root: Element, suffix: string) {
+		const idMap = new Map<string, string>();
+		root.querySelectorAll<HTMLElement>("[id]").forEach((element) => {
+			const nextId = `${element.id}${suffix}`;
+			idMap.set(element.id, nextId);
+			element.id = nextId;
+		});
+
+		const rewriteIds = (value: string) =>
+			value
+				.split(/(\s+)/)
+				.map((part) => idMap.get(part) ?? part)
+				.join("");
+
+		const rewriteUrls = (value: string) => {
+			let next = value;
+			for (const [from, to] of idMap) {
+				next = next.replaceAll(`url(#${from})`, `url(#${to})`);
+				next = next.replaceAll(`#${from}`, `#${to}`);
+			}
+			return next;
+		};
+
+		root.querySelectorAll<Element>("*").forEach((element) => {
+			for (const attr of ["aria-labelledby", "aria-describedby"]) {
+				const value = element.getAttribute(attr);
+				if (!value) continue;
+				element.setAttribute(attr, rewriteIds(value));
+			}
+			for (const attr of [
+				"href",
+				"xlink:href",
+				"marker-end",
+				"marker-start",
+				"clip-path",
+				"fill",
+				"stroke",
+			]) {
+				const value = element.getAttribute(attr);
+				if (!value) continue;
+				const rewritten = rewriteUrls(value);
+				if (rewritten !== value) element.setAttribute(attr, rewritten);
+			}
+		});
+	}
+
+	function sourceFromTrigger(trigger: HTMLElement): Element {
+		if (trigger instanceof HTMLImageElement) return trigger;
+		return (
+			trigger.querySelector("figure") ??
+			trigger.querySelector("img") ??
+			trigger.querySelector("svg") ??
+			trigger
+		);
+	}
+
+	function labelFromTrigger(trigger: HTMLElement) {
+		if (trigger instanceof HTMLImageElement) {
+			return trigger.alt.trim() || "Expanded view";
+		}
+		const caption = trigger.querySelector("figcaption")?.textContent?.trim();
+		if (caption) return caption;
+		const labelled = trigger.getAttribute("aria-label")?.trim();
+		return labelled || "Expanded view";
+	}
+
+	function openFrom(trigger: HTMLElement) {
+		if (!(dialog instanceof HTMLDialogElement) || !stage || !title) return;
+		const source = sourceFromTrigger(trigger);
+		const clone = source.cloneNode(true);
+		if (!(clone instanceof Element)) return;
+		uniquifyIds(clone, "-expanded");
+		stage.replaceChildren(clone);
+		title.textContent = labelFromTrigger(trigger);
+		lastTrigger = trigger;
+		dialog.showModal();
+		dialog.querySelector<HTMLButtonElement>("[data-media-expand-close]")?.focus();
+	}
+
+	function closeDialog() {
+		if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
+		dialog.close();
+	}
+
+	function enhanceContentImages() {
+		document
+			.querySelectorAll<HTMLImageElement>(".prose img, .emdash-gallery img")
+			.forEach((image) => {
+				if (image.closest("a, button, [data-media-expand]")) return;
+				if (image.dataset.mediaExpandBound === "true") return;
+				if ((image.getAttribute("alt") ?? "") === "") return;
+				image.dataset.mediaExpandBound = "true";
+				image.tabIndex = 0;
+				image.setAttribute("role", "button");
+				image.setAttribute("aria-haspopup", "dialog");
+			});
+	}
+
+	enhanceContentImages();
+
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+
+		if (target.closest("[data-media-expand-close]")) {
+			closeDialog();
+			return;
+		}
+
+		const trigger = target.closest<HTMLElement>(
+			"[data-media-expand], img[data-media-expand-bound='true']",
+		);
+		if (!trigger) return;
+		event.preventDefault();
+		openFrom(trigger);
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Enter" && event.key !== " ") return;
+		const target = event.target;
+		if (!(target instanceof HTMLElement)) return;
+		if (
+			!target.matches(
+				"[data-media-expand], img[data-media-expand-bound='true']",
+			)
+		) {
+			return;
+		}
+		event.preventDefault();
+		openFrom(target);
+	});
+
+	dialog?.addEventListener("click", (event) => {
+		if (event.target === dialog) closeDialog();
+	});
+
+	dialog?.addEventListener("close", () => {
+		stage?.replaceChildren();
+		lastTrigger?.focus();
+		lastTrigger = null;
+	});
+</script>

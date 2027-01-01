@@ -1,0 +1,37 @@
+---
+interface Props {
+	/** Accessible name for the expand control */
+	label?: string;
+}
+
+/**
+ * Wrap a figure, image, or diagram. The shared dialog in Base.astro
+ * opens the wrapped media. Content images in `.prose` and `.emdash-gallery`
+ * expand on their own when they have alt text and are not inside a link.
+ */
+
+const { label = "View larger" } = Astro.props;
+---
+
+<div
+	class="media-expand"
+	data-media-expand
+	role="button"
+	tabindex="0"
+	aria-haspopup="dialog"
+	aria-label={label}
+>
+	<slot />
+</div>
+
+<style>
+	.media-expand {
+		display: block;
+		cursor: zoom-in;
+	}
+
+	.media-expand:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 4px;
+	}
+</style>
