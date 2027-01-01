@@ -9,9 +9,15 @@ import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CaseCardGrid from "../../components/CaseCardGrid.astro";
 import CaseDecisionList from "../../components/CaseDecisionList.astro";
+import CaseHeading from "../../components/CaseHeading.astro";
 import CaseSpecList from "../../components/CaseSpecList.astro";
+import CaseStudyContents from "../../components/CaseStudyContents.astro";
 import CaseStudyDiagram from "../../components/CaseStudyDiagram.astro";
 import { splitCaseStudyBody } from "../../utils/case-study-body";
+import {
+	caseStudyToc,
+	withCaseStudyHeadingIds,
+} from "../../utils/case-study-toc";
 import { absoluteImageUrl } from "../../utils/media";
 import {
 	diagramIds,
@@ -71,12 +77,18 @@ const seo = getSeoMeta(project, {
 const metrics = project.data.metrics ?? [];
 const stack = project.data.tech_stack ?? [];
 const ids = diagramIds(project.data.diagram_ids);
-const segments = splitCaseStudyBody(project.data.body, ids);
+const headingBody = withCaseStudyHeadingIds(project.data.body);
+const segments = splitCaseStudyBody(headingBody, ids);
+const toc = caseStudyToc(headingBody);
+const hasWideDiagrams = segments.some((segment) => segment.kind === "diagram");
 const caseStudyPortableText = {
 	type: {
 		caseSpecList: CaseSpecList,
 		caseDecisionList: CaseDecisionList,
 		caseCardGrid: CaseCardGrid,
+	},
+	block: {
+		h2: CaseHeading,
 	},
 };
 const isTachyon = slug === "tachyon";
@@ -92,7 +104,13 @@ const isTachyon = slug === "tachyon";
 	type="article"
 	content={{ collection: "projects", id: project.data.id, slug }}
 >
-	<article class:list={["case frame", isTachyon && "case--tachyon"]}>
+	<article
+		class:list={[
+			"case frame",
+			isTachyon && "case--tachyon",
+			hasWideDiagrams && "case--wide-diagrams",
+		]}
+	>
 		<p class="case-back">
 			<a href="/projects" class="arrow-link arrow-link--back">
 				<svg
@@ -181,24 +199,27 @@ const isTachyon = slug === "tachyon";
 			)
 		}
 
-		<div class="case-body" {...project.edit.body}>
-			{
-				segments.map((segment, index) =>
-					segment.kind === "diagram" ? (
-						<CaseStudyDiagram
-							id={segment.id}
-							idPrefix={`${slug}-${segment.id}-${index}`}
-						/>
-					) : (
-						<div class="case-study-prose prose">
-							<PortableText
-								value={segment.blocks}
-								components={caseStudyPortableText}
+		<div class="case-layout">
+			<CaseStudyContents items={toc} />
+			<div class="case-body" {...project.edit.body}>
+				{
+					segments.map((segment, index) =>
+						segment.kind === "diagram" ? (
+							<CaseStudyDiagram
+								id={segment.id}
+								idPrefix={`${slug}-${segment.id}-${index}`}
 							/>
-						</div>
-					),
-				)
-			}
+						) : (
+							<div class="case-study-prose prose">
+								<PortableText
+									value={segment.blocks}
+									components={caseStudyPortableText}
+								/>
+							</div>
+						),
+					)
+				}
+			</div>
 		</div>
 
 		<footer class="case-foot">
@@ -249,10 +270,23 @@ const isTachyon = slug === "tachyon";
 	.case-back,
 	.case-head,
 	.kpi,
-	.case-body,
+	.case-layout,
 	.case-foot {
 		width: min(100%, 72rem);
 		margin-inline: auto;
+	}
+
+	.case-layout {
+		position: relative;
+		margin-block-start: 2.5rem;
+	}
+
+	.case-body {
+		width: 100%;
+	}
+
+	.case-study-prose :global(h2) {
+		scroll-margin-top: 7.75rem;
 	}
 
 	.case-back {
@@ -344,10 +378,6 @@ const isTachyon = slug === "tachyon";
 		color: var(--color-brand);
 	}
 
-	.case-body {
-		margin-block-start: 2.5rem;
-	}
-
 	.case-study-prose {
 		margin-inline: auto;
 		color: var(--color-text-secondary);
@@ -421,6 +451,12 @@ const isTachyon = slug === "tachyon";
 
 		.kpi li:nth-child(odd) {
 			border-inline-end: 1px solid var(--color-border);
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.case:not(.case--wide-diagrams) .case-body {
+			margin-block-start: 0;
 		}
 	}
 

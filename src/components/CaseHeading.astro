@@ -1,0 +1,11 @@
+---
+interface Props {
+	node: {
+		headingId?: string;
+	};
+}
+
+const { node } = Astro.props;
+---
+
+<h2 id={node.headingId}><slot /></h2>
