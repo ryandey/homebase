@@ -5,7 +5,6 @@ import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import MediaExpandDialog from "../components/MediaExpandDialog.astro";
 import { getSocialLinks } from "../utils/social";
 import {
 	CONTACT_EMAIL,
@@ -165,7 +164,6 @@ const personJsonLd = {
 				email={CONTACT_EMAIL}
 			/>
 		</div>
-		<MediaExpandDialog />
 		<EmDashBodyEnd page={pageCtx} />
 
 		<script>

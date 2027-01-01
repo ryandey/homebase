@@ -1,5 +1,4 @@
 ---
-import MediaExpand from "./MediaExpand.astro";
 import MonorepoConvergenceDiagram from "./diagrams/MonorepoConvergenceDiagram.astro";
 import NappAuthDiagram from "./diagrams/NappAuthDiagram.astro";
 import NappPerformanceDiagram from "./diagrams/NappPerformanceDiagram.astro";
@@ -16,21 +15,19 @@ const { id, idPrefix } = Astro.props;
 ---
 
 <div class="case-diagram">
-	<MediaExpand label="View larger diagram">
-		{
-			id === "napp-performance" ? (
-				<NappPerformanceDiagram idPrefix={idPrefix ?? "napp-performance"} />
-			) : id === "uiview-performance" ? (
-				<UiViewPerformanceDiagram idPrefix={idPrefix ?? "uiview-performance"} />
-			) : id === "monorepo-convergence" ? (
-				<MonorepoConvergenceDiagram idPrefix={idPrefix ?? "monorepo-convergence"} />
-			) : id.startsWith("tachyon-") ? (
-				<TachyonDiagram id={id} />
-			) : (
-				<NappAuthDiagram idPrefix={idPrefix ?? "napp-auth"} />
-			)
-		}
-	</MediaExpand>
+	{
+		id === "napp-performance" ? (
+			<NappPerformanceDiagram idPrefix={idPrefix ?? "napp-performance"} />
+		) : id === "uiview-performance" ? (
+			<UiViewPerformanceDiagram idPrefix={idPrefix ?? "uiview-performance"} />
+		) : id === "monorepo-convergence" ? (
+			<MonorepoConvergenceDiagram idPrefix={idPrefix ?? "monorepo-convergence"} />
+		) : id.startsWith("tachyon-") ? (
+			<TachyonDiagram id={id} />
+		) : (
+			<NappAuthDiagram idPrefix={idPrefix ?? "napp-auth"} />
+		)
+	}
 </div>
 
 <style>
