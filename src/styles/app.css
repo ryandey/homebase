@@ -134,6 +134,10 @@
 	margin-bottom: 0.625rem;
 }
 
+.case-study-prose .case-card-grid h3 {
+	margin: 0;
+}
+
 .case-study-prose h4 {
 	font-family: var(--font-sans);
 	font-weight: 600;
@@ -147,7 +151,8 @@
 .case-study-prose ul,
 .case-study-prose ol,
 .case-study-prose .case-specs,
-.case-study-prose .case-decisions {
+.case-study-prose .case-decisions,
+.case-study-prose .case-card-grid {
 	margin-top: 1.125rem;
 }
 

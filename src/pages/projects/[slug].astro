@@ -7,6 +7,7 @@ import {
 } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import CaseCardGrid from "../../components/CaseCardGrid.astro";
 import CaseDecisionList from "../../components/CaseDecisionList.astro";
 import CaseSpecList from "../../components/CaseSpecList.astro";
 import CaseStudyDiagram from "../../components/CaseStudyDiagram.astro";
@@ -75,8 +76,10 @@ const caseStudyPortableText = {
 	type: {
 		caseSpecList: CaseSpecList,
 		caseDecisionList: CaseDecisionList,
+		caseCardGrid: CaseCardGrid,
 	},
 };
+const isTachyon = slug === "tachyon";
 ---
 
 <Base
@@ -89,7 +92,7 @@ const caseStudyPortableText = {
 	type="article"
 	content={{ collection: "projects", id: project.data.id, slug }}
 >
-	<article class="case frame">
+	<article class:list={["case frame", isTachyon && "case--tachyon"]}>
 		<p class="case-back">
 			<a href="/projects" class="arrow-link arrow-link--back">
 				<svg
@@ -331,6 +334,14 @@ const caseStudyPortableText = {
 		font-size: var(--text-ui);
 		line-height: var(--text-ui--line-height);
 		color: var(--color-muted);
+	}
+
+	.case--tachyon .stat {
+		color: var(--color-brand);
+	}
+
+	.case--tachyon :global(.prose ol > li::marker) {
+		color: var(--color-brand);
 	}
 
 	.case-body {

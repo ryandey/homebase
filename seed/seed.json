@@ -2417,122 +2417,28 @@
 							]
 						},
 						{
-							"_type": "block",
-							"_key": "tachyon-b-70",
-							"style": "h3",
-							"children": [
+							"_type": "caseCardGrid",
+							"_key": "tachyon-cards-70",
+							"items": [
 								{
-									"_type": "span",
-									"_key": "tachyon-s-71",
-									"text": "LiteLLM"
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-72",
-							"style": "normal",
-							"children": [
+									"name": "LiteLLM",
+									"detail": "Acts as the OpenAI-compatible proxy and policy router."
+								},
 								{
-									"_type": "span",
-									"_key": "tachyon-s-73",
-									"text": "Acts as the OpenAI-compatible proxy and policy router."
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-74",
-							"style": "h3",
-							"children": [
+									"name": "Hermes Agent",
+									"detail": "Handles multi-client orchestration and delegation."
+								},
 								{
-									"_type": "span",
-									"_key": "tachyon-s-75",
-									"text": "Hermes Agent"
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-76",
-							"style": "normal",
-							"children": [
+									"name": "Open WebUI",
+									"detail": "Provides direct browser chat."
+								},
 								{
-									"_type": "span",
-									"_key": "tachyon-s-77",
-									"text": "Handles multi-client orchestration and delegation."
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-78",
-							"style": "h3",
-							"children": [
+									"name": "SearXNG",
+									"detail": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
+								},
 								{
-									"_type": "span",
-									"_key": "tachyon-s-79",
-									"text": "Open WebUI"
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-80",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"_key": "tachyon-s-81",
-									"text": "Provides direct browser chat."
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-82",
-							"style": "h3",
-							"children": [
-								{
-									"_type": "span",
-									"_key": "tachyon-s-83",
-									"text": "SearXNG"
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-84",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"_key": "tachyon-s-85",
-									"text": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-86",
-							"style": "h3",
-							"children": [
-								{
-									"_type": "span",
-									"_key": "tachyon-s-87",
-									"text": "SQLite gaming queue"
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "tachyon-b-88",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"_key": "tachyon-s-89",
-									"text": "Holds private jobs whenever the desktop GPU is unavailable."
+									"name": "SQLite gaming queue",
+									"detail": "Holds private jobs whenever the desktop GPU is unavailable."
 								}
 							]
 						},
