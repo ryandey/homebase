@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Tailwind 4 type tokens. `@theme inline` binds utilities to the runtime
-  CSS variables emitted by Astro's <Font /> component.
+  Tailwind 4 type tokens. `@theme inline` binds utilities to the Fontsource
+  family names defined in theme.css.
 */
 @theme inline {
 	--font-heading: var(--font-geist-serif), Georgia, "Times New Roman", serif;

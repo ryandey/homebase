@@ -2,7 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
 
@@ -32,35 +32,6 @@ export default defineConfig({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 		}),
-	],
-	fonts: [
-		{
-			provider: fontProviders.fontsource(),
-			name: "Geist Serif",
-			cssVariable: "--font-geist-serif",
-			weights: [400],
-			styles: ["normal"],
-			subsets: ["latin"],
-			fallbacks: ["Georgia", "Times New Roman", "serif"],
-		},
-		{
-			provider: fontProviders.fontsource(),
-			name: "Instrument Sans",
-			cssVariable: "--font-instrument-sans",
-			weights: [400, 500, 600],
-			styles: ["normal", "italic"],
-			subsets: ["latin"],
-			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-		},
-		{
-			provider: fontProviders.fontsource(),
-			name: "Geist Mono",
-			cssVariable: "--font-geist-mono",
-			weights: [400, 500],
-			styles: ["normal"],
-			subsets: ["latin"],
-			fallbacks: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-		},
 	],
 	devToolbar: { enabled: false },
 });

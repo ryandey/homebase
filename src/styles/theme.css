@@ -50,7 +50,10 @@
 		oklch(35% 0.05 274)
 	);
 
-	/* Typography roles — faces loaded in astro.config.mjs */
+	/* Typography roles — faces loaded from Fontsource in Base.astro */
+	--font-geist-serif: "Geist Serif";
+	--font-instrument-sans: "Instrument Sans";
+	--font-geist-mono: "Geist Mono";
 	--font-serif: var(--font-geist-serif), Georgia, "Times New Roman", serif;
 	--font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 	--font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
