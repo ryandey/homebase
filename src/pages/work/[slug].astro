@@ -1,0 +1,5 @@
+---
+const slug = Astro.params.slug;
+if (!slug) return Astro.redirect("/projects", 301);
+return Astro.redirect(`/projects/${slug}`, 301);
+---

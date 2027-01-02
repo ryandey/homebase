@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph phase1["Phase 1: about 118s"]
+    serial["Three research tasks queue on one GPU slot"]
+    swaps["Mid-run model swaps"]
+    serial --> swaps
+  end
+  subgraph phase2["Phase 2: about 24s"]
+    fan["Public research runs in parallel"]
+    gpu["Desktop GPU stays warm"]
+    done["About 94s reclaimed"]
+    fan ~~~ gpu
+    fan --> done
+    gpu --> done
+  end
+  phase1 --> phase2

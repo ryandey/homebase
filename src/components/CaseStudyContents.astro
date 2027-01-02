@@ -1,0 +1,292 @@
+---
+import type { CaseStudyTocItem } from "../utils/case-study-toc";
+
+interface Props {
+	items: CaseStudyTocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<nav class="case-contents" aria-label="Contents" data-case-contents>
+			<div class="case-contents__panel">
+				<button
+					type="button"
+					class="case-contents__toggle"
+					aria-expanded="false"
+					aria-controls="case-contents-list"
+					data-case-contents-toggle
+				>
+					Contents
+				</button>
+				<p class="case-contents__title">Contents</p>
+				<ol class="case-contents__list" id="case-contents-list">
+					{items.map((item) => (
+						<li>
+							<a href={`#${item.id}`}>{item.text}</a>
+						</li>
+					))}
+				</ol>
+			</div>
+		</nav>
+	)
+}
+
+<style>
+	.case-contents {
+		width: 100%;
+		margin-inline: auto;
+		scroll-margin-top: 4.75rem;
+	}
+
+	.case-contents__panel {
+		padding-block: 0.7rem;
+		border-block: 1px solid var(--color-border);
+		background: var(--color-bg);
+	}
+
+	.case-contents__toggle,
+	.case-contents__title {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: var(--text-ui--line-height);
+		color: var(--color-text);
+	}
+
+	.case-contents__toggle {
+		display: none;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.case-contents__title {
+		display: none;
+	}
+
+	.case-contents__list {
+		display: grid;
+		gap: 0.35rem;
+		margin: 0.65rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.case-contents__list a {
+		display: block;
+		color: var(--color-text-secondary);
+		font-size: var(--text-ui);
+		line-height: var(--text-ui--line-height);
+		text-decoration: none;
+	}
+
+	.case-contents__list a:hover,
+	.case-contents__list a:focus-visible {
+		color: var(--color-text);
+	}
+
+	.case-contents__list a[aria-current="location"] {
+		color: var(--color-brand);
+	}
+
+	.case-contents__toggle:focus-visible,
+	.case-contents__list a:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 1279px) {
+		.case-contents {
+			position: sticky;
+			top: 4.15rem;
+			z-index: 15;
+		}
+
+		:global(html.case-contents-ready) .case-contents__toggle {
+			display: block;
+		}
+
+		:global(html.case-contents-ready) .case-contents:not(.is-open) .case-contents__list {
+			display: none;
+		}
+
+		:global(html.case-contents-ready) .case-contents.is-open {
+			position: relative;
+			top: auto;
+		}
+
+		.case-contents__list {
+			max-height: min(50vh, 22rem);
+			overflow: auto;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		:global(.case:not(.case--wide-diagrams)) .case-contents {
+			position: relative;
+			top: auto;
+			right: auto;
+			grid-column: 2;
+			grid-row: 1;
+			width: auto;
+			height: auto;
+			align-self: stretch;
+			margin: 0;
+		}
+
+		:global(.case:not(.case--wide-diagrams)) .case-contents__panel {
+			position: sticky;
+			top: 5.25rem;
+			max-height: calc(100vh - 6.5rem);
+			overflow: auto;
+			padding: 0 0 0 1.25rem;
+			border-block: 0;
+			border-inline-start: 1px solid var(--color-border);
+			background: transparent;
+		}
+
+		:global(.case:not(.case--wide-diagrams)) .case-contents__title {
+			display: block;
+		}
+
+		:global(.case:not(.case--wide-diagrams)) .case-contents__list {
+			margin-top: 0.75rem;
+		}
+	}
+
+	@media (min-width: 1536px) {
+		:global(.case--wide-diagrams) .case-contents {
+			position: relative;
+			top: auto;
+			left: auto;
+			grid-column: 2;
+			grid-row: 1;
+			width: auto;
+			height: auto;
+			align-self: stretch;
+			margin: 0;
+		}
+
+		:global(.case--wide-diagrams) .case-contents__panel {
+			position: sticky;
+			top: 5.25rem;
+			max-height: calc(100vh - 6.5rem);
+			overflow: auto;
+			padding: 0 0 0 1.25rem;
+			border-block: 0;
+			border-inline-start: 1px solid var(--color-border);
+			background: transparent;
+		}
+
+		:global(.case--wide-diagrams) .case-contents__title {
+			display: block;
+		}
+
+		:global(.case--wide-diagrams) .case-contents__list {
+			margin-top: 0.75rem;
+		}
+	}
+
+	@media (max-width: 1535px) {
+		:global(.case--wide-diagrams) .case-contents {
+			position: sticky;
+			top: 4.15rem;
+			z-index: 15;
+		}
+
+		:global(html.case-contents-ready) :global(.case--wide-diagrams) .case-contents__toggle {
+			display: block;
+		}
+
+		:global(html.case-contents-ready)
+			:global(.case--wide-diagrams)
+			.case-contents:not(.is-open)
+			.case-contents__list {
+			display: none;
+		}
+
+		:global(html.case-contents-ready) :global(.case--wide-diagrams) .case-contents.is-open {
+			position: relative;
+			top: auto;
+		}
+
+		:global(.case--wide-diagrams) .case-contents__title {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const root = document.documentElement;
+	const nav = document.querySelector<HTMLElement>("[data-case-contents]");
+	const toggle = document.querySelector<HTMLButtonElement>("[data-case-contents-toggle]");
+	const links = [...document.querySelectorAll<HTMLAnchorElement>(".case-contents__list a")];
+	const headings = links
+		.map((link) => document.getElementById(link.hash.slice(1)))
+		.filter((heading): heading is HTMLElement => Boolean(heading));
+
+	if (nav && toggle && links.length > 0) {
+		root.classList.add("case-contents-ready");
+
+		const setOpen = (open: boolean) => {
+			nav.classList.toggle("is-open", open);
+			toggle.setAttribute("aria-expanded", String(open));
+		};
+
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+		toggle.addEventListener("click", () => {
+			const opening = !nav.classList.contains("is-open");
+			setOpen(opening);
+			if (opening) {
+				nav.scrollIntoView({
+					block: "start",
+					behavior: reduceMotion.matches ? "auto" : "smooth",
+				});
+			}
+		});
+
+		for (const link of links) {
+			link.addEventListener("click", (event) => {
+				const id = link.hash.slice(1);
+				const heading = document.getElementById(id);
+				if (!heading) return;
+				event.preventDefault();
+				setOpen(false);
+				heading.scrollIntoView({
+					block: "start",
+					behavior: reduceMotion.matches ? "auto" : "smooth",
+				});
+				history.pushState(null, "", `#${id}`);
+				setCurrent(id);
+			});
+		}
+
+		const setCurrent = (id: string) => {
+			for (const link of links) {
+				if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
+				else link.removeAttribute("aria-current");
+			}
+		};
+
+		const updateCurrent = () => {
+			const offset = 180;
+			let current = headings[0];
+			for (const heading of headings) {
+				if (heading.getBoundingClientRect().top - offset <= 0) current = heading;
+			}
+			if (current?.id) setCurrent(current.id);
+		};
+
+		updateCurrent();
+		window.addEventListener("scroll", updateCurrent, { passive: true });
+		window.addEventListener("resize", updateCurrent);
+	}
+</script>

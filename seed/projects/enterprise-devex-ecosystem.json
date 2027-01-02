@@ -1,0 +1,421 @@
+{
+	"id": "enterprise-devex-ecosystem",
+	"slug": "enterprise-devex-ecosystem",
+	"status": "published",
+	"data": {
+		"title": "Enterprise DevEx, Monorepo & Security Catalogs",
+		"summary": "Internal developer platform for NAPP, REST View, and UI View: shared design system, combined app repos, and security catalogs. A single monorepo is planned for 2027.",
+		"tagline": "Internal developer platform for NAPP, REST View, and UI View, with a shared design system, combined app repositories, and a monorepo planned for 2027.",
+		"category": "Platform",
+		"organization": "Florida Blue",
+		"role": "Lead Developer & Platform Architect",
+		"timeframe": "2023 – Present",
+		"featured": false,
+		"sort_order": 4,
+		"is_case_study": true,
+		"headline_metric": "6 → 3 combined repos · UI View 93% faster FCP · 300+ MAU catalog",
+		"metrics": [
+			{
+				"value": "6 → 3",
+				"label": "API and UI repos combined per app"
+			},
+			{
+				"value": "93%",
+				"label": "Faster UI View First Contentful Paint (28s → 1.9s)"
+			},
+			{
+				"value": "Up to 50%",
+				"label": "Reduction in duplicated frontend/validation code"
+			},
+			{
+				"value": "300+",
+				"label": "Monthly active users on REST View API catalog"
+			}
+		],
+		"tech_stack": [
+			"Turborepo",
+			"TypeScript",
+			"React",
+			"Tailwind CSS",
+			"Base UI",
+			"tRPC",
+			"Zod",
+			"ServiceNow API",
+			"Splunk",
+			"GitHub Enterprise Cloud",
+			"GHAS"
+		],
+		"body": [
+			{
+				"_type": "block",
+				"_key": "devex-2",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-1",
+						"text": "Monorepo & Shared Design System"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-22",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-3",
+						"text": "NAPP, REST View, and UI View started as "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-4",
+						"text": "6 isolated repositories",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-5",
+						"text": ": an API repo and a UI repo for each app. From "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-6",
+						"text": "May to September",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-7",
+						"text": ", each pair was combined into "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-8",
+						"text": "one repo per app",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-9",
+						"text": ". Bringing those three combined repos into a single monorepo is planned for "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-10",
+						"text": "2027",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-11",
+						"text": "."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-reason",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-reason-1",
+						"text": "The apps share many components, the same design system, and similar conventions, and they use each other’s data, so they are essentially one app that had been split into three."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-stack",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-stack-1",
+						"text": "Alongside that repo work, the apps moved from legacy JavaScript to strict "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-2",
+						"text": "TypeScript",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-3",
+						"text": " with "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-4",
+						"text": "Zod",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-5",
+						"text": " and "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-6",
+						"text": "tRPC",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-7",
+						"text": " end-to-end type safety. A reusable "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-8",
+						"text": "Tailwind CSS + Base UI",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-9",
+						"text": " component library aligned with "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-10",
+						"text": "OWASP Top 10",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-11",
+						"text": " controls reduced duplicated code by "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-12",
+						"text": "up to 50%",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-stack-13",
+						"text": "."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-mono-diagram",
+				"style": "blockquote",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-mono-diagram-text",
+						"text": "[Insert sanitized diagram: monorepo-convergence]"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-24",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-23",
+						"text": "REST View (300+ MAU)"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-28",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-25",
+						"text": "Built an internal enterprise API service catalog surfacing service ownership and LDAP directory metadata alongside self-service access requests that automatically generate "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-26",
+						"text": "ServiceNow",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-27",
+						"text": " tickets routed for Security review and API owner approvals."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-30",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-29",
+						"text": "UI View"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-34",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-31",
+						"text": "Delivered centralized visibility across enterprise UI deployments, user access roles, ownership records, and integrated "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-32",
+						"text": "Splunk",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-33",
+						"text": " vulnerability scan reports. First Contentful Paint on UI View dropped from "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-33b",
+						"text": "28s to 1.9s (a 93% reduction)",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-33c",
+						"text": "."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-uiview-diagram",
+				"style": "blockquote",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-uiview-diagram-text",
+						"text": "[Insert sanitized diagram: uiview-performance]"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-36",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-35",
+						"text": "CI/CD Modernization"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "devex-48",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "devex-37",
+						"text": "Mentored interns and led the Cybersecurity engineering team's migration from GitLab/Jenkins to "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-40",
+						"text": "GitHub Enterprise Cloud",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-41",
+						"text": " with "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-42",
+						"text": "GitHub Actions",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-43",
+						"text": " PR gates, "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-44",
+						"text": "GitHub Advanced Security (GHAS)",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-45",
+						"text": ", and "
+					},
+					{
+						"_type": "span",
+						"_key": "devex-46",
+						"text": "Dependabot",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "devex-47",
+						"text": "."
+					}
+				]
+			}
+		],
+		"diagram_ids": [
+			"monorepo-convergence",
+			"uiview-performance"
+		],
+		"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and application identities."
+	}
+}

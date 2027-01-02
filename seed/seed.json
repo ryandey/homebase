@@ -1,0 +1,3059 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Ryan Dey Portfolio",
+		"description": "Software engineer portfolio — EmDash Cloudflare scaffold customized for Ryan Dey",
+		"author": "Ryan Dey"
+	},
+	"settings": {
+		"title": "Ryan Dey",
+		"tagline": "Senior full-stack and frontend engineer building fast, secure web platforms. Based in Richardson, TX.",
+		"seo": {
+			"titleSeparator": "|"
+		},
+		"social": {
+			"linkedin": "https://linkedin.com/in/ryanpdey",
+			"github": "https://github.com/ryandey",
+			"twitter": "https://x.com/ryanpdey",
+			"instagram": "https://instagram.com/ryanpdey"
+		}
+	},
+	"blockTypes": [
+		{
+			"slug": "portfolio_statement",
+			"label": "Statement",
+			"description": "A large statement with an optional small label beside it. As the first block, it is the page heading. Line breaks are kept.",
+			"icon": "quotes",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "Statement",
+							"type": "text",
+							"required": true,
+							"validation": {
+								"maxLength": 160
+							}
+						},
+						{
+							"slug": "label",
+							"label": "Small label",
+							"type": "string",
+							"validation": {
+								"maxLength": 40
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_selected_work",
+			"label": "Selected work",
+			"description": "Projects with Feature on home page switched on, newest first and up to 12, or the six newest when none are.",
+			"icon": "grid-four",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Selected work",
+							"validation": {
+								"maxLength": 40
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_clients",
+			"label": "Clients",
+			"description": "A line of client names",
+			"icon": "handshake",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Clients",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "clients",
+							"label": "Clients",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 40,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Name",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "portfolio_contact",
+			"label": "Contact details",
+			"description": "A heading, an introduction, a large email link and studio details, followed by the social profiles from Settings. As the first block, it is the page heading.",
+			"icon": "envelope-simple",
+			"category": "Portfolio",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true,
+							"defaultValue": "Get in touch",
+							"validation": {
+								"maxLength": 80
+							}
+						},
+						{
+							"slug": "label",
+							"label": "Small label",
+							"type": "string",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text",
+							"validation": {
+								"maxLength": 400
+							}
+						},
+						{
+							"slug": "email",
+							"label": "Email address",
+							"type": "string",
+							"required": true,
+							"validation": {
+								"maxLength": 254,
+								"pattern": "^[^\\s@:/]+@[^\\s@:/]+\\.[^\\s@:/]+$"
+							}
+						},
+						{
+							"slug": "email_label",
+							"label": "Label above the email in the details",
+							"type": "string",
+							"defaultValue": "Email",
+							"validation": {
+								"maxLength": 40
+							}
+						},
+						{
+							"slug": "details",
+							"label": "Studio details",
+							"type": "repeater",
+							"validation": {
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "text",
+										"label": "Text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "note",
+										"label": "Note (smaller, below the text)",
+										"type": "string"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"description": "Case studies for selected work. Featured projects appear on the homepage; sort_order sets display priority.",
+			"icon": "briefcase",
+			"sortOrder": 1,
+			"admin": {
+				"listColumns": [
+					"category",
+					"featured",
+					"sort_order",
+					"organization"
+				]
+			},
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/projects/{slug}",
+			"routable": true,
+			"titleField": "title",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text",
+					"required": true,
+					"searchable": true,
+					"validation": {
+						"maxLength": 240
+					}
+				},
+				{
+					"slug": "tagline",
+					"label": "Case Study Deck",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "category",
+					"label": "Category",
+					"type": "select",
+					"required": true,
+					"indexed": true,
+					"translatable": false,
+					"validation": {
+						"options": [
+							"Enterprise",
+							"Developer Tooling",
+							"Client Work",
+							"Platform"
+						]
+					}
+				},
+				{
+					"slug": "organization",
+					"label": "Organization",
+					"type": "string",
+					"required": false,
+					"searchable": true
+				},
+				{
+					"slug": "role",
+					"label": "Role",
+					"type": "string",
+					"required": false
+				},
+				{
+					"slug": "timeframe",
+					"label": "Timeframe",
+					"type": "string",
+					"required": false
+				},
+				{
+					"slug": "featured",
+					"label": "Featured on Homepage",
+					"type": "boolean",
+					"required": true,
+					"defaultValue": false,
+					"indexed": true,
+					"translatable": false
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sort Order",
+					"type": "integer",
+					"required": true,
+					"indexed": true,
+					"translatable": false,
+					"validation": {
+						"min": 1
+					}
+				},
+				{
+					"slug": "is_case_study",
+					"label": "Full Case Study",
+					"type": "boolean",
+					"required": true,
+					"defaultValue": true,
+					"translatable": false
+				},
+				{
+					"slug": "sanitization_note",
+					"label": "Sanitization Note",
+					"type": "string"
+				},
+				{
+					"slug": "headline_metric",
+					"label": "Headline Metric",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "metrics",
+					"label": "Key Metrics",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 4,
+						"subFields": [
+							{
+								"slug": "value",
+								"label": "Value",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "label",
+								"label": "Label",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "tech_stack",
+					"label": "Tech Stack",
+					"type": "multiSelect",
+					"required": true,
+					"validation": {
+						"options": [
+							"TypeScript",
+							"React",
+							"MSSQL",
+							"DBML",
+							"Azure Entra ID",
+							"OpenShift (Kubernetes)",
+							"Datadog RUM",
+							"Tailwind CSS",
+							"Base UI",
+							"Claude Code",
+							"GitHub Enterprise Cloud",
+							"GitHub Actions",
+							"Custom Skills & Hooks",
+							"TanStack Start",
+							"Vite+",
+							"Cloudflare Workers",
+							"Cloudflare Turnstile",
+							"Turborepo",
+							"tRPC",
+							"Zod",
+							"ServiceNow API",
+							"Splunk",
+							"GHAS",
+							"Basalt NVFP4",
+							"llama-swap",
+							"llama.cpp",
+							"LiteLLM",
+							"Postgres",
+							"Hermes Agent",
+							"Open WebUI",
+							"SearXNG",
+							"Tailscale",
+							"PowerShell",
+							"SQLite"
+						]
+					}
+				},
+				{
+					"slug": "live_url",
+					"label": "Live URL",
+					"type": "url"
+				},
+				{
+					"slug": "repo_url",
+					"label": "Repository URL",
+					"type": "url"
+				},
+				{
+					"slug": "cover_image",
+					"label": "Cover Image",
+					"type": "image"
+				},
+				{
+					"slug": "diagram_ids",
+					"label": "Embedded Diagram Keys",
+					"type": "json"
+				},
+				{
+					"slug": "body",
+					"label": "Case Study Content",
+					"type": "portableText",
+					"required": true,
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"description": "About, Contact, the home page (slug home, shown at /) and any other page, each at /{slug}.",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "layout",
+					"label": "Layout",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"portfolio_statement",
+							"portfolio_selected_work",
+							"portfolio_clients",
+							"portfolio_contact"
+						],
+						"maxItems": 20
+					}
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"projects"
+			],
+			"terms": [
+				{
+					"slug": "typescript",
+					"label": "TypeScript"
+				},
+				{
+					"slug": "react",
+					"label": "React"
+				},
+				{
+					"slug": "ai",
+					"label": "AI"
+				},
+				{
+					"slug": "web",
+					"label": "Web"
+				},
+				{
+					"slug": "product",
+					"label": "Product"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Projects",
+					"url": "/projects"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/#about"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/#contact"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Get in touch",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/#contact"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"layout": [
+						{
+							"_type": "portfolio_statement",
+							"_version": 1,
+							"_key": "statement",
+							"label": "Software engineer",
+							"text": "Nice to meet you — I'm Ryan Dey."
+						},
+						{
+							"_type": "portfolio_selected_work",
+							"_version": 1,
+							"_key": "selected-work",
+							"heading": "Selected work"
+						},
+						{
+							"_type": "portfolio_contact",
+							"_version": 1,
+							"_key": "contact",
+							"heading": "Let's get in touch",
+							"label": "Contact",
+							"intro": "Engineering conversations and select small-business web builds through Radiata Web.",
+							"email": "ryandeyp@gmail.com",
+							"email_label": "Email",
+							"details": []
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "I'm a software engineer who builds thoughtful interfaces and systems. Design experience informs the craft; AI is part of how I work. Case studies will land here as they're ready."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"layout": [
+						{
+							"_type": "portfolio_contact",
+							"_version": 1,
+							"_key": "contact",
+							"heading": "Let's get in touch",
+							"label": "Contact",
+							"intro": "Email is the best way to reach me.",
+							"email": "ryandeyp@gmail.com",
+							"email_label": "Email",
+							"details": []
+						}
+					]
+				}
+			}
+		],
+		"projects": [
+			{
+				"id": "napp-enterprise-platform",
+				"slug": "napp-enterprise-platform",
+				"status": "published",
+				"data": {
+					"title": "NAPP — New Application Production Pathway",
+					"summary": "Core internal application production workflow platform used across a 12,000+ employee enterprise. Re-architected frontend performance, observability, and multi-tenant B2B federation for affiliate onboarding.",
+					"tagline": "NAPP (New Application Production Pathway) is the core internal workflow platform guiding engineering, security, and governance teams as applications move toward production across a 12,000+ employee organization at Florida Blue.",
+					"category": "Enterprise",
+					"organization": "Florida Blue",
+					"role": "Lead Developer & Acting Product Owner",
+					"timeframe": "2023 – Present",
+					"featured": true,
+					"sort_order": 1,
+					"is_case_study": true,
+					"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and affiliate identities.",
+					"headline_metric": "500+ MAU · SQL pagination & API optimizations · ~20% smaller bundle",
+					"metrics": [
+						{
+							"value": "500+",
+							"label": "Monthly active internal users"
+						},
+						{
+							"value": "SQL",
+							"label": "Pagination, query, and API optimizations"
+						},
+						{
+							"value": "~20%",
+							"label": "Bundle size reduction via code splitting"
+						},
+						{
+							"value": "Jan 2027",
+							"label": "Target multi-IdP B2B affiliate pilot"
+						}
+					],
+					"tech_stack": [
+						"TypeScript",
+						"React",
+						"MSSQL",
+						"DBML",
+						"Azure Entra ID",
+						"OpenShift (Kubernetes)",
+						"Datadog RUM",
+						"Tailwind CSS",
+						"Base UI"
+					],
+					"diagram_ids": [
+						"napp-auth-architecture",
+						"napp-performance"
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "napp-2",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-1",
+									"text": "Overview"
+								}
+							],
+							"tocLabel": "Overview"
+						},
+						{
+							"_type": "block",
+							"_key": "napp-6",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-3",
+									"text": "NAPP (New Application Production Pathway) is the core internal workflow platform guiding engineering, security, and governance teams as applications move toward production across a 12,000+ employee organization at Florida Blue. Serving "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-4",
+									"text": "500+ monthly active users",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-5",
+									"text": ", I lead the platform's architecture and frontend modernization while acting as Product Owner—partnering directly with engineering, identity, and security stakeholders and delivering weekly progress briefings to Director- and Senior Director-level leadership."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-8",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-7",
+									"text": "Over the last two years, the work centered on two high-stakes problems: making an aging, slow internal application fast and observable, and re-architecting its authentication and data model so an external portfolio affiliate company can safely share the same platform."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-10",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-9",
+									"text": "Problem 1: Speeding up a slow internal application"
+								}
+							],
+							"tocLabel": "Problem 1"
+						},
+						{
+							"_type": "block",
+							"_key": "napp-14",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-11",
+									"text": "When I took ownership of the frontend and data layer, NAPP was slowed by unbounded data fetches, expensive queries, and API responses that carried more than each view needed. Oversized client bundles and noisy React re-render cycles made the experience heavier still. Because the platform lacked client-side telemetry, performance regressions were often discovered only after users complained."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-16",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-15",
+									"text": "What we changed"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-19",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-17",
+									"text": "Server-side pagination and SQL optimization: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-18",
+									"text": "Replaced unbounded eager data fetches with indexed, server-side paginated MSSQL queries so initial views only transfer what the user actually needs."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-api",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-api-label",
+									"text": "API optimizations: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-api-text",
+									"text": "Tightened API responses so each view received the data it needed instead of over-fetching related records on first load."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-24",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-20",
+									"text": "Bundle splitting and render hygiene: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-21",
+									"text": "Introduced route- and feature-level dynamic imports to cut client bundle size by "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-22",
+									"text": "~20%",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-23",
+									"text": " (December 2026), and cleaned up unnecessary React effects and memoization boundaries to stabilize interactive tables and forms."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-31",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-25",
+									"text": "Real User Monitoring: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-26",
+									"text": "Instrumented "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-27",
+									"text": "Datadog",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-28",
+									"text": " and "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-29",
+									"text": "Datadog RUM",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-30",
+									"text": " across the application so API latency, render timing, and client errors are measured continuously in production rather than guessed locally."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-33",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-32",
+									"text": "Outcome"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-37",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-34",
+									"text": "Initial views got faster because queries were optimized, results were paginated on the server, and API payloads were reduced to what each screen actually needed."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-39",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-38",
+									"text": "[Insert sanitized diagram: napp-performance]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-41",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-40",
+									"text": "Problem 2: Re-Architecting a Single-Tenant Internal App for Multi-IdP B2B Access"
+								}
+							],
+							"tocLabel": "Problem 2"
+						},
+						{
+							"_type": "block",
+							"_key": "napp-49",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-42",
+									"text": "NAPP was originally built strictly for internal employees running inside "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-43",
+									"text": "OpenShift (Kubernetes)",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-44",
+									"text": ". Identity assumptions were baked into every layer: an internal enterprise IdP gateway ("
+								},
+								{
+									"_type": "span",
+									"_key": "napp-45",
+									"text": "Ping IG",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-46",
+									"text": ") injected internal JWTs, roles were hardcoded around internal org assumptions, and database tables keyed user records directly to internal "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-47",
+									"text": "employee IDs",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-48",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-59",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-50",
+									"text": "When business leadership scoped onboarding "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-51",
+									"text": "a portfolio affiliate company",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-52",
+									"text": " (starting with a "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-53",
+									"text": "<10-user pilot",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-54",
+									"text": " targeting "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-55",
+									"text": "January 2027",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-56",
+									"text": " and scaling toward "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-57",
+									"text": "20–300+ MAU",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-58",
+									"text": "), those legacy assumptions became hard blockers: external affiliate users have no Florida Blue employee ID, authenticate through a different identity provider, and must never see data outside their tenant boundary."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-61",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-60",
+									"text": "Architectural approach"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-66",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-62",
+									"text": "Multi-IdP token passthrough: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-63",
+									"text": "Extended the authentication layer so internal users continue authenticating through the enterprise IdP gateway while affiliate users authenticate via multitenant "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-64",
+									"text": "Azure Entra ID",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-65",
+									"text": " token passthrough."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-69",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-67",
+									"text": "Centralized RBAC and role mapping: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-68",
+									"text": "Replaced scattered, hardcoded role checks with a centralized Role-Based Access Control (RBAC) mapping layer that normalizes claims from both identity providers into consistent application permissions."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-78",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-70",
+									"text": "Tenant-isolated data model in DBML & MSSQL: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-71",
+									"text": "Modeled normalized "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-72",
+									"text": "MSSQL",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-73",
+									"text": " schemas in "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-74",
+									"text": "DBML",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-75",
+									"text": " introducing explicit tenant boundaries keyed by composite primary keys ("
+								},
+								{
+									"_type": "span",
+									"_key": "napp-76",
+									"text": "email + tenant_id",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-77",
+									"text": ")."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-83",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-79",
+									"text": "Incremental migration without a big-bang cutover: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-80",
+									"text": "Designed the schema transition so existing employee-ID records and new "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-81",
+									"text": "email + tenant_id",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-82",
+									"text": " identities coexist cleanly during rollout—eliminating downtime risk for the 500+ active internal users already relying on NAPP daily."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-85",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-84",
+									"text": "[Insert Sanitized SVG Diagram 1 here: NappAuthDiagram.astro]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-87",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-86",
+									"text": "Security, Ownership & Governance"
+								}
+							],
+							"tocLabel": "Security and governance"
+						},
+						{
+							"_type": "block",
+							"_key": "napp-89",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-88",
+									"text": "Operating inside Cybersecurity meant every architectural choice had to stand up to security review by default:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "napp-97",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-90",
+									"text": "Standardized UI primitives using "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-91",
+									"text": "Tailwind CSS",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-92",
+									"text": " and "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-93",
+									"text": "Base UI",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-94",
+									"text": " aligned with "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-95",
+									"text": "OWASP Top 10",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-96",
+									"text": " controls."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-99",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-98",
+									"text": "Maintained transparent weekly delivery and risk briefings with Director and Senior Director stakeholders across identity, infrastructure, and product teams."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-101",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-100",
+									"text": "Kept strict separation of tenant context at the query and authorization layers so multi-tenant isolation does not depend solely on frontend filtering."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-103",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-102",
+									"text": "Key Takeaways"
+								}
+							],
+							"tocLabel": "Key takeaways"
+						},
+						{
+							"_type": "block",
+							"_key": "napp-106",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-104",
+									"text": "Measure before tuning: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-105",
+									"text": "Adding Datadog RUM alongside SQL and bundle fixes turned performance from a one-off cleanup into an ongoing engineering metric."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "napp-111",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "napp-107",
+									"text": "Decouple identity keys early: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-108",
+									"text": "Basing core tables on org-specific identifiers (like internal employee IDs) works until the first B2B partner arrives; composite "
+								},
+								{
+									"_type": "span",
+									"_key": "napp-109",
+									"text": "(email, tenant_id)",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "napp-110",
+									"text": " keys and centralized RBAC create a clean, incremental path to multi-tenancy."
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "agentic-software-factory",
+				"slug": "agentic-software-factory",
+				"status": "published",
+				"data": {
+					"title": "Human-in-the-Loop Agentic Software Factory",
+					"summary": "Structured Claude Code workflow that transforms scoped GitHub Issues into validated, review-ready pull requests with automated lint/format hooks, tool-use guardrails, and mandatory human approval gates.",
+					"tagline": "Large internal feature backlogs often stalled between issue triage, repetitive boilerplate scaffolding, and verification setup, while raw unguarded AI coding risked policy drift and inconsistent quality in an enterprise cybersecurity team.",
+					"category": "Developer Tooling",
+					"organization": "Florida Blue",
+					"role": "Creator & Technical Lead",
+					"timeframe": "2026",
+					"featured": true,
+					"sort_order": 2,
+					"is_case_study": true,
+					"headline_metric": "~80 issues processed · 6 large PRs · ~1–2 hr feature turnaround",
+					"metrics": [
+						{
+							"value": "~80",
+							"label": "GitHub issues processed"
+						},
+						{
+							"value": "6",
+							"label": "Large feature pull requests delivered"
+						},
+						{
+							"value": "~1–2 hr",
+							"label": "Turnaround on large scoped features"
+						},
+						{
+							"value": "100%",
+							"label": "Mandatory human PR review enforcement"
+						}
+					],
+					"tech_stack": [
+						"Claude Code",
+						"GitHub Enterprise Cloud",
+						"GitHub Actions",
+						"TypeScript",
+						"Custom Skills & Hooks"
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "factory-2",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-1",
+									"text": "Context"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-3",
+									"text": "Large internal feature backlogs often stalled between issue triage, repetitive boilerplate scaffolding, and verification setup, while raw unguarded AI coding risked policy drift and inconsistent quality in an enterprise cybersecurity team."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-6",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-5",
+									"text": "System Design"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-10",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-7",
+									"text": "Built a multi-stage human-in-the-loop (HITL) orchestration pipeline using "
+								},
+								{
+									"_type": "span",
+									"_key": "factory-8",
+									"text": "Claude Code",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "factory-9",
+									"text": " that reads structured GitHub Issues and coordinates planning, implementation, testing, and verification steps into review-ready PRs."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-12",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-11",
+									"text": "Guardrails & Quality Controls"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-16",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-13",
+									"text": "Authored reusable custom skills encoding repository conventions, PostTool lint/format hooks to catch style and type issues immediately after edits, tool-use monitoring, and automated validation pipelines—with "
+								},
+								{
+									"_type": "span",
+									"_key": "factory-14",
+									"text": "mandatory human PR review gates",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "factory-15",
+									"text": " before any code merges."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-18",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-17",
+									"text": "Impact & Adoption"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "factory-26",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "factory-19",
+									"text": "Processed "
+								},
+								{
+									"_type": "span",
+									"_key": "factory-20",
+									"text": "~80 issues",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "factory-21",
+									"text": " and delivered "
+								},
+								{
+									"_type": "span",
+									"_key": "factory-22",
+									"text": "6 large PRs",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "factory-23",
+									"text": " with roughly "
+								},
+								{
+									"_type": "span",
+									"_key": "factory-24",
+									"text": "1–2 hour turnaround",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "factory-25",
+									"text": " on large features. Demoed the workflow to engineering management and briefed Director-level leadership on safe enterprise adoption patterns."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "castle-hills-stain-restoration",
+				"slug": "castle-hills-stain-restoration",
+				"status": "published",
+				"data": {
+					"title": "Castle Hills Stain & Restoration",
+					"summary": "Production marketing site and interactive ballpark cost estimator for a DFW fence and gate contractor—modernized off Netlify onto Cloudflare Workers with TanStack Start, Vite+, and Turnstile protection.",
+					"tagline": "Local service businesses lose leads when prospective customers have to play phone tag just to get a rough project range. The client needed a fast, mobile-first site that qualified leads automatically without exposing pricing logic or suffering from contact-form spam.",
+					"category": "Client Work",
+					"organization": "Radiata Web LLC",
+					"role": "Founder & Full-Stack Developer",
+					"timeframe": "2025 – 2026",
+					"featured": true,
+					"sort_order": 3,
+					"is_case_study": true,
+					"headline_metric": "100/100 Lighthouse · Edge-deployed estimator on Cloudflare Workers",
+					"metrics": [
+						{
+							"value": "100/100",
+							"label": "Lighthouse performance, accessibility & SEO"
+						},
+						{
+							"value": "WCAG 2.0",
+							"label": "Accessible semantic UI & keyboard flows"
+						},
+						{
+							"value": "Edge SSR",
+							"label": "Migrated from Netlify to Cloudflare Workers"
+						},
+						{
+							"value": "22 PRs",
+							"label": "Shipped during Dec 2026 platform modernization"
+						}
+					],
+					"tech_stack": [
+						"TypeScript",
+						"TanStack Start",
+						"Vite+",
+						"Cloudflare Workers",
+						"Cloudflare Turnstile",
+						"Tailwind CSS",
+						"GitHub Actions"
+					],
+					"live_url": "https://chstainandrestoration.com",
+					"repo_url": "https://github.com/Radiata-Web/castle-hills",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "castle-2",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-1",
+									"text": "Context"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-3",
+									"text": "Local service businesses lose leads when prospective customers have to play phone tag just to get a rough project range. The client needed a fast, mobile-first site that qualified leads automatically without exposing pricing logic or suffering from contact-form spam."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-6",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-5",
+									"text": "Modernization (Dec 2026)"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-16",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-7",
+									"text": "Migrated the legacy Netlify site to "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-8",
+									"text": "Cloudflare Workers",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-9",
+									"text": " powered by "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-10",
+									"text": "TanStack Start",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-11",
+									"text": " and "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-12",
+									"text": "Vite+",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-13",
+									"text": ", shipping 22 PRs covering edge routing, dependency remediation, and automated "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-14",
+									"text": "GitHub Actions",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-15",
+									"text": " CI/CD."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-18",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-17",
+									"text": "Serverless Cost Estimator"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-22",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-19",
+									"text": "Built a guided, interactive ballpark cost estimator backed by a structured JSON pricing binding, paired with "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-20",
+									"text": "Cloudflare Turnstile",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-21",
+									"text": " bot verification and resilient async email delivery for quote submissions."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-24",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-23",
+									"text": "Performance & Accessibility"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "castle-32",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "castle-25",
+									"text": "Engineered for "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-26",
+									"text": "100/100 Lighthouse",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-27",
+									"text": " scores across Core Web Vitals (LCP, INP, CLS) and "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-28",
+									"text": "WCAG 2.0",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-29",
+									"text": " accessibility—continuing Radiata Web's track record across "
+								},
+								{
+									"_type": "span",
+									"_key": "castle-30",
+									"text": "10+ small-business clients",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "castle-31",
+									"text": "."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "enterprise-devex-ecosystem",
+				"slug": "enterprise-devex-ecosystem",
+				"status": "published",
+				"data": {
+					"title": "Enterprise DevEx, Monorepo & Security Catalogs",
+					"summary": "Internal developer platform for NAPP, REST View, and UI View: shared design system, combined app repos, and security catalogs. A single monorepo is planned for 2027.",
+					"tagline": "Internal developer platform for NAPP, REST View, and UI View, with a shared design system, combined app repositories, and a monorepo planned for 2027.",
+					"category": "Platform",
+					"organization": "Florida Blue",
+					"role": "Lead Developer & Platform Architect",
+					"timeframe": "2023 – Present",
+					"featured": false,
+					"sort_order": 4,
+					"is_case_study": true,
+					"headline_metric": "6 → 3 combined repos · UI View 93% faster FCP · 300+ MAU catalog",
+					"metrics": [
+						{
+							"value": "6 → 3",
+							"label": "API and UI repos combined per app"
+						},
+						{
+							"value": "93%",
+							"label": "Faster UI View First Contentful Paint (28s → 1.9s)"
+						},
+						{
+							"value": "Up to 50%",
+							"label": "Reduction in duplicated frontend/validation code"
+						},
+						{
+							"value": "300+",
+							"label": "Monthly active users on REST View API catalog"
+						}
+					],
+					"tech_stack": [
+						"Turborepo",
+						"TypeScript",
+						"React",
+						"Tailwind CSS",
+						"Base UI",
+						"tRPC",
+						"Zod",
+						"ServiceNow API",
+						"Splunk",
+						"GitHub Enterprise Cloud",
+						"GHAS"
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "devex-2",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-1",
+									"text": "Monorepo & Shared Design System"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-22",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-3",
+									"text": "NAPP, REST View, and UI View started as "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-4",
+									"text": "6 isolated repositories",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-5",
+									"text": ": an API repo and a UI repo for each app. From "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-6",
+									"text": "May to September",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-7",
+									"text": ", each pair was combined into "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-8",
+									"text": "one repo per app",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-9",
+									"text": ". Bringing those three combined repos into a single monorepo is planned for "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-10",
+									"text": "2027",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-11",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-reason",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-reason-1",
+									"text": "The apps share many components, the same design system, and similar conventions, and they use each other’s data, so they are essentially one app that had been split into three."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-stack",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-stack-1",
+									"text": "Alongside that repo work, the apps moved from legacy JavaScript to strict "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-2",
+									"text": "TypeScript",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-3",
+									"text": " with "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-4",
+									"text": "Zod",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-5",
+									"text": " and "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-6",
+									"text": "tRPC",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-7",
+									"text": " end-to-end type safety. A reusable "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-8",
+									"text": "Tailwind CSS + Base UI",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-9",
+									"text": " component library aligned with "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-10",
+									"text": "OWASP Top 10",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-11",
+									"text": " controls reduced duplicated code by "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-12",
+									"text": "up to 50%",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-stack-13",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-mono-diagram",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-mono-diagram-text",
+									"text": "[Insert sanitized diagram: monorepo-convergence]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-24",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-23",
+									"text": "REST View (300+ MAU)"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-28",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-25",
+									"text": "Built an internal enterprise API service catalog surfacing service ownership and LDAP directory metadata alongside self-service access requests that automatically generate "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-26",
+									"text": "ServiceNow",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-27",
+									"text": " tickets routed for Security review and API owner approvals."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-30",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-29",
+									"text": "UI View"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-34",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-31",
+									"text": "Delivered centralized visibility across enterprise UI deployments, user access roles, ownership records, and integrated "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-32",
+									"text": "Splunk",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-33",
+									"text": " vulnerability scan reports. First Contentful Paint on UI View dropped from "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-33b",
+									"text": "28s to 1.9s (a 93% reduction)",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-33c",
+									"text": "."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-uiview-diagram",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-uiview-diagram-text",
+									"text": "[Insert sanitized diagram: uiview-performance]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-36",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-35",
+									"text": "CI/CD Modernization"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "devex-48",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "devex-37",
+									"text": "Mentored interns and led the Cybersecurity engineering team's migration from GitLab/Jenkins to "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-40",
+									"text": "GitHub Enterprise Cloud",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-41",
+									"text": " with "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-42",
+									"text": "GitHub Actions",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-43",
+									"text": " PR gates, "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-44",
+									"text": "GitHub Advanced Security (GHAS)",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-45",
+									"text": ", and "
+								},
+								{
+									"_type": "span",
+									"_key": "devex-46",
+									"text": "Dependabot",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "devex-47",
+									"text": "."
+								}
+							]
+						}
+					],
+					"diagram_ids": [
+						"monorepo-convergence",
+						"uiview-performance"
+					],
+					"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and application identities."
+				}
+			},
+			{
+				"id": "tachyon",
+				"slug": "tachyon",
+				"status": "published",
+				"data": {
+					"title": "Tachyon: A Split-Plane Personal AI Platform on Existing Hardware",
+					"summary": "A split-plane personal AI platform on existing hardware: a fast, private agent stack reachable from laptop, tablet, and phone, without a dedicated GPU server or sending sensitive context to third-party APIs.",
+					"tagline": "I wanted a fast, private AI agent stack reachable from my laptop, tablet, and phone without buying a dedicated GPU server or sending sensitive context to third-party APIs.",
+					"category": "Platform",
+					"featured": false,
+					"sort_order": 5,
+					"is_case_study": true,
+					"headline_metric": "~4.9x faster multi-step workflows · <3s VRAM reclaim · $0 to $5/mo cloud API spend",
+					"metrics": [
+						{
+							"value": "~4.9x",
+							"label": "Faster multi-step workflows, down from ~118s to ~24s"
+						},
+						{
+							"value": "<3s",
+							"label": "Full VRAM reclaim"
+						},
+						{
+							"value": "$0 to $5/mo",
+							"label": "Cloud API spend"
+						},
+						{
+							"value": "Zero",
+							"label": "Public exposure"
+						}
+					],
+					"tech_stack": [
+						"Basalt NVFP4",
+						"llama-swap",
+						"llama.cpp",
+						"LiteLLM",
+						"Postgres",
+						"Hermes Agent",
+						"Open WebUI",
+						"SearXNG",
+						"Tailscale",
+						"PowerShell",
+						"SQLite"
+					],
+					"body": [
+						{
+							"_type": "block",
+							"_key": "tachyon-b-1",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-2",
+									"text": "Overview"
+								}
+							],
+							"tocLabel": "Overview"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-4",
+									"text": "I wanted a fast, private AI agent stack reachable from my laptop, tablet, and phone without buying a dedicated GPU server or sending sensitive context to third-party APIs. Tachyon runs on a Windows gaming desktop with an RTX 5090, 32 GB VRAM, and 64 GB RAM, plus an always-on Unraid home server. It splits the workload across those two machines I already owned, cutting multi-step agent latency from ~118s to ~24s, keeping cloud API spend between $0 and $5 a month, and releasing 100% of the GPU for gaming in under 3 seconds."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-5",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-6",
+									"text": "The Problem: Reusing a Gaming GPU Without Compromising Privacy"
+								}
+							],
+							"tocLabel": "The problem"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-7",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-8",
+									"text": "Most self-hosted AI setups force an ugly trade-off. Either you spend $4,000+ on dedicated GPU hardware that sits idle half the day, or you send personal data to cloud APIs and watch agent loops burn through credits."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-9",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-10",
+									"text": "I already had an RTX 5090 gaming desktop and an always-on Unraid home server. The goal was turning them into one dependable system under three constraints: personal email, financial context, and proprietary code stay strictly local; launching a game automatically reclaims all 32 GB of VRAM without breaking active workflows; and the same agent stays reachable from my MacBook, iPad, and iPhone through Discord DM or the Hermes app, alongside Open WebUI for browser chat and a local Claude Code CLI on the desktop for repository work."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-11",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-12",
+									"text": "Split-Plane Architecture: Control on the Home Server, Compute on the Desktop"
+								}
+							],
+							"tocLabel": "Split-plane architecture"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-13",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-14",
+									"text": "Tachyon separates always-on orchestration from ephemeral GPU compute over a private Tailscale mesh configured with tagged devices and explicit zero-trust ACL policies. Only explicitly authorized device tags can reach the control plane or the inference node, and nothing is exposed to the public internet."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-15",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-16",
+									"text": "The home server runs the always-on control plane, hosting five containerized services on an isolated localhost Docker network behind Tailscale HTTPS:"
+								}
+							]
+						},
+						{
+							"_type": "caseCardGrid",
+							"_key": "tachyon-cards-70",
+							"items": [
+								{
+									"name": "LiteLLM",
+									"detail": "Acts as the OpenAI-compatible proxy and policy router."
+								},
+								{
+									"name": "Hermes Agent",
+									"detail": "Handles multi-client orchestration and delegation."
+								},
+								{
+									"name": "Open WebUI",
+									"detail": "Provides direct browser chat."
+								},
+								{
+									"name": "SearXNG",
+									"detail": "Runs shared self-hosted metasearch backing both Hermes and Open WebUI."
+								},
+								{
+									"name": "SQLite gaming queue",
+									"detail": "Holds private jobs whenever the desktop GPU is unavailable."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-18",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-19",
+									"text": "The gaming desktop operates as an ephemeral GPU worker over authenticated Tailscale transport. llama-swap manages a 28 GB VRAM pool, reserving 4 GB for Windows, triple-monitor display overhead, and CUDA."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-1",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-1-span",
+									"text": "[Insert sanitized diagram: tachyon-split-plane]"
+								}
+							]
+						},
+						{
+							"_type": "caseSpecList",
+							"_key": "tachyon-specs-20",
+							"items": [
+								{
+									"name": "Fast Triage & Default Router",
+									"detail": "Gemma 4 MoE on Basalt. High throughput, built-in vision, speculative decoding, and 4-slot batching handle quick tool routing without tying up the GPU."
+								},
+								{
+									"name": "Local Coding & Synthesis",
+									"detail": "Muse Glimmer 1.5 on Basalt. Strong local coding quality with dynamic vision, speculative decoding, and 4-slot batching for concurrent turns."
+								},
+								{
+									"name": "Deep Reasoning",
+									"detail": "Qwen4 MoE on Basalt. Higher-capacity reasoning model loaded on demand when the default router needs deeper multi-step analysis."
+								},
+								{
+									"name": "Embeddings",
+									"detail": "Nomic Embed on CPU-pinned llama.cpp. Pinned permanently to system RAM so retrieval never evicts an active LLM or triggers a GPU swap."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-21",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-22",
+									"text": "From 118s to 24s: Fixing the Phase 1 Bottlenecks"
+								}
+							],
+							"tocLabel": "Phase 1 bottlenecks"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-23",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-24",
+									"text": "Phase 1 ran 100% locally on llama.cpp serving 4-bit GGUF models one at a time. Single-turn chat felt fine, but a representative 5-step agent workflow covering three web research subtasks, code synthesis, and a final summary took ~118 seconds."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-25",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-26",
+									"text": "Profiling exposed three bottlenecks: the three research subtasks queued serially behind a single GPU slot, swapping between fast, coding, and reasoning models added ~12s per cold load plus full KV-cache recomputation, and default client configs clamped effective context to 65K tokens without end-to-end local vision."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-27",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-28",
+									"text": "Phase 2 fixed the latency from both sides:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-90",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-91",
+									"text": "Moved GPU LLMs to Basalt with NVFP4 quantization"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-92",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-93",
+									"text": "Native Blackwell FP4 weights cut footprints by roughly 25%, making room for 4-slot continuous batching, quantized KV caches, NVMe disk KV-cache persistence, dynamic local vision, and speculative decoding."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-94",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-95",
+									"text": "Fanned out public research to cloud workers"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-96",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-97",
+									"text": "Hermes multi-agent delegation runs non-sensitive web research concurrently in the cloud while keeping the desktop GPU warm for private code and synthesis."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-30",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-31",
+									"text": "The same 5-step workflow dropped from ~118s to ~24s, roughly 4.9x faster, reclaiming about 94 seconds per run."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-2",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-2-span",
+									"text": "[Insert sanitized diagram: tachyon-latency]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-32",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-33",
+									"text": "Privacy by Architecture and Cloud Economics"
+								}
+							],
+							"tocLabel": "Privacy and cloud costs"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-34",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-35",
+									"text": "Prompt instructions are a weak security control. Tachyon enforces data boundaries inside LiteLLM routing rules, subagent tool caps, and storage settings instead:"
+								}
+							]
+						},
+						{
+							"_type": "caseSpecList",
+							"_key": "tachyon-specs-36",
+							"items": [
+								{
+									"name": "Private lane",
+									"detail": "Fail-closed by design. Sensitive coding, personal context, and deep reasoning stay locked to the gaming desktop with cloud fallbacks disabled. If the GPU is busy gaming, requests queue locally rather than spilling to external APIs."
+								},
+								{
+									"name": "Hybrid lane",
+									"detail": "Local-first for general web tasks. Requests run on the desktop GPU when idle and spill automatically to cloud workers during Gaming Mode or downtime, capped strictly to public web tools."
+								},
+								{
+									"name": "Cloud lane",
+									"detail": "Public parallel fan-out for non-sensitive bursts. Workloads dispatch to Nemotron Lightning for fast web work, DeepSeek Flash for 1M-context code bursts, and Nemotron Super VL for 1M-context multimodal research."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-37",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-38",
+									"text": "Three structural guardrails back those lanes. Delegated cloud subagents cannot inherit private MCP tools like Gmail and are restricted strictly to web search. The Copilot Money MCP server runs exclusively inside the local Claude Code CLI on the desktop, unreachable from the home server or Hermes. LiteLLM writes usage logs to Postgres in metadata-only mode, recording token counts, latency, model, and spend with zero prompt or completion text stored."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-3",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-3-span",
+									"text": "[Insert sanitized diagram: tachyon-privacy]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-39",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-40",
+									"text": "Cloud bursts pass through a three-tier waterfall that keeps 90%+ of token volume off paid APIs:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-41",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-42",
+									"text": "Local RTX 5090: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-43",
+									"text": "Zero API fees, only marginal electricity over idle. It handles all private and idle hybrid traffic. Running a workstation GPU is not literally free on a power bill, but reusing hardware already on the desk avoids both recurring token fees and a dedicated server purchase."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-44",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-45",
+									"text": "Vercel AI Gateway Hobby Tier: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-46",
+									"text": "Free at $0/mo via the $5 per 30-day credit, with prompt-training opt-out enabled. The account stays strictly card-free, since adding a card permanently forfeits the free Hobby credit. At low per-million-token Nemotron rates, that credit covers roughly 30M to 80M tokens per month."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-47",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-48",
+									"text": "OpenRouter Zero Data Retention Overflow: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-49",
+									"text": "Roughly $1 to $5/mo prepaid, used only when Vercel hits its free cap or rate-limits. It adds zero token markup beyond a small funding fee, enforces strict Zero Data Retention at both the account and per-request levels, and handles low-cost DeepSeek Flash overflow for 1M-context bursts."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-4",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-4-span",
+									"text": "[Insert sanitized diagram: tachyon-turn]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-5",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-5-span",
+									"text": "[Insert sanitized diagram: tachyon-capacity]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-50",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-51",
+									"text": "Gaming Mode: Reclaiming 32 GB VRAM in Under 3 Seconds"
+								}
+							],
+							"tocLabel": "Gaming Mode"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-52",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-53",
+									"text": "A lightweight PowerShell watcher on the gaming desktop coordinates GPU handoff across four states:"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-54",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-55",
+									"text": "Normal: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-56",
+									"text": "Basalt serves local models while the watcher polls for running game processes."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-57",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-58",
+									"text": "Graceful Drain: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-59",
+									"text": "Completes in under 3 seconds. On game launch, the watcher flushes active KV caches to NVMe disk, unloads the 28 GB pool via llama-swap, and signals Gaming Mode to the home server."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-60",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-61",
+									"text": "Gaming Active: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-62",
+									"text": "Games get 100% of the 32 GB VRAM with zero inference stutter. Hybrid traffic spills to cloud workers, while private jobs park in the SQLite queue behind a virtual key scoped strictly to private routes."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-63",
+							"style": "normal",
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-64",
+									"text": "Warm Recovery: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-65",
+									"text": "On game exit, the watcher signals idle state. The queue replays held private jobs, Basalt restores KV caches from NVMe without cold prefill latency, and finished answers return to the active client."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-fig-6",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-fig-6-span",
+									"text": "[Insert sanitized diagram: tachyon-gaming]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-66",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-67",
+									"text": "Key Decisions and Rejected Alternatives"
+								}
+							],
+							"tocLabel": "Key decisions"
+						},
+						{
+							"_type": "caseDecisionList",
+							"_key": "tachyon-decisions-68",
+							"items": [
+								{
+									"name": "Inference Engine",
+									"choice": "Basalt NVFP4 for LLMs + CPU-pinned llama.cpp for embeddings",
+									"rejected": "Rejected llama.cpp GGUF for LLMs due to single-slot contention, larger footprints, and ~12s cold swaps."
+								},
+								{
+									"name": "Local Fast Model",
+									"choice": "Gemma 4 26B MoE",
+									"rejected": "Rejected Gemma 4 31B Dense: roughly 3x slower with too little VRAM headroom for 4 concurrent long-context slots."
+								},
+								{
+									"name": "Default Orchestrator",
+									"choice": "Gemma 4 MoE as default router",
+									"rejected": "Rejected defaulting to the heavier reasoning model; single-slot concurrency slowed down routine routing and simple tool calls."
+								},
+								{
+									"name": "Cloud Gateways",
+									"choice": "Vercel AI Gateway Hobby -> OpenRouter ZDR",
+									"rejected": "Rejected Groq Free over tight agent-loop rate limits, along with Cloudflare Workers AI and hosted BYOK setups."
+								},
+								{
+									"name": "Windows VRAM Release",
+									"choice": "NVMe KV-cache flush + explicit llama-swap unload",
+									"rejected": "Rejected Basalt's built-in Windows sleep and memory-caching modes after unreliable VRAM release during gaming."
+								},
+								{
+									"name": "Agent Surface Area",
+									"choice": "Single Hermes instance + local Claude Code CLI",
+									"rejected": "Rejected extra harnesses like OpenCode, OpenClaw, and pi, plus iMessage, Obsidian sync, and a second Claude Code container to keep maintenance and security surface small."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-69",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-70",
+									"text": "Non-Obvious Integration Traps"
+								}
+							],
+							"tocLabel": "Integration traps"
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-71",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-72",
+									"text": "Silent 65K context clamping across proxy layers: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-73",
+									"text": "Even with 128K+ local models loaded, Hermes initially capped usable context at 65K tokens. Fixing it required aligning context and vision metadata across both LiteLLM and per-model provider profiles, since global defaults reset when switching models, and lowering the default output-token reservation so it stopped quietly halving the usable input window."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-74",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-75",
+									"text": "Provider cooldown blast radius: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-76",
+									"text": "Long default gateway cooldowns in LiteLLM can turn a brief free-tier rate limit into a 30-minute subagent stall. Dropping the cooldown window to 5 minutes keeps transient limits from blocking recovery."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-77",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-78",
+									"text": "Unattended code-execution guards: ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "tachyon-s-79",
+									"text": "Hermes intentionally blocks local code execution inside background delegation callbacks as a built-in safety control against unattended arbitrary script runs. It looks like a broken tool call until you trace the security boundary."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tachyon-b-80",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tachyon-s-81",
+									"text": "Tachyon works day to day because the architecture bends around real hardware and privacy limits instead of pretending a home desktop is a cloud cluster. Most of the payoff came from the boundaries: zero-trust Tailscale tags, fail-closed routing, isolated toolsets, deterministic 3-second VRAM reclamation, and a cloud burst path that stays card-free until it actually needs to overflow."
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,684 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import NappAuthDiagram from "../components/diagrams/NappAuthDiagram.astro";
+import ProjectSummaryCard from "../components/ProjectSummaryCard.astro";
+import {
+	CONTACT_EMAIL,
+	GITHUB_URL,
+	LINKEDIN_URL,
+	SITE_NAME,
+} from "../utils/site";
+import { getFeaturedProjects, getSortedProjects, projectHref } from "../utils/projects";
+import { getTurnstileSiteKey } from "../utils/contact";
+
+const [settings, projectsResult] = await Promise.all([
+	getSiteSettings(),
+	getSortedProjects(),
+]);
+const turnstileSiteKey = getTurnstileSiteKey();
+const contactStatus = Astro.url.searchParams.get("contact");
+if (projectsResult.error) throw projectsResult.error;
+if (Astro.cache?.enabled) Astro.cache.set(projectsResult.cacheHint);
+
+const featured = getFeaturedProjects(projectsResult.entries, 3);
+const flagship = featured[0];
+const paired = featured.slice(1);
+const siteTitle = settings?.title || SITE_NAME;
+const description =
+	"I’m Ryan Dey, a senior full-stack and frontend engineer at Florida Blue leading internal cybersecurity web platforms, design systems, and human-in-the-loop developer tooling. Based in Richardson, TX.";
+---
+
+<Base
+	title={siteTitle}
+	pageTitle="Ryan Dey | Software Engineer Portfolio"
+	description={description}
+	canonical={new URL("/", Astro.site?.origin ?? Astro.url.origin).href}
+>
+	<section class="hero atmosphere-dots">
+		<div class="frame hero__inner">
+			<h1 class="hero__title">
+				I build fast, secure web platforms and modern frontend architectures.
+			</h1>
+			<p class="hero__lead">
+				I’m Ryan Dey, a senior full-stack and frontend engineer at Florida Blue
+				leading internal cybersecurity web platforms, design systems, and
+				human-in-the-loop developer tooling. Based in Richardson, TX.
+			</p>
+			<div class="hero__actions">
+				<a class="btn" href="#work">View selected work</a>
+				<a class="btn btn--ghost" href="#contact">Get in touch</a>
+				<a class="hero__social" href={GITHUB_URL} rel="me noreferrer">GitHub</a>
+				<a class="hero__social" href={LINKEDIN_URL} rel="me noreferrer">LinkedIn</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-band" id="work" aria-labelledby="work-heading">
+		<div class="frame">
+			<div class="section__head">
+				<h2 id="work-heading">Selected work</h2>
+				<a href="/projects" class="arrow-link section__more">
+					View all projects
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M4 12h16M13 5l7 7-7 7"></path>
+					</svg>
+				</a>
+			</div>
+			{
+				featured.length > 0 ? (
+					<div class="work-grid">
+						{flagship && (
+							<ProjectSummaryCard
+								title={flagship.data.title}
+								href={projectHref(flagship)}
+								summary={flagship.data.summary}
+								organization={flagship.data.organization}
+								timeframe={flagship.data.timeframe}
+								headlineMetric={flagship.data.headline_metric}
+								techStack={flagship.data.tech_stack}
+								featured
+								headingLevel={3}
+								edit={flagship.edit}
+							>
+								<NappAuthDiagram idPrefix="home-napp-auth" />
+							</ProjectSummaryCard>
+						)}
+						<div class="work-grid__pair">
+							{paired.map((project) => (
+								<ProjectSummaryCard
+									title={project.data.title}
+									href={projectHref(project)}
+									summary={project.data.summary}
+									organization={project.data.organization}
+									timeframe={project.data.timeframe}
+									headlineMetric={project.data.headline_metric}
+									techStack={project.data.tech_stack}
+									headingLevel={3}
+									edit={project.edit}
+								/>
+							))}
+						</div>
+					</div>
+				) : (
+					<p class="section__empty">Featured case studies will appear here.</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="focus-heading">
+		<div class="frame">
+			<h2 id="focus-heading">What I focus on</h2>
+			<div class="focus-grid">
+				<article>
+					<h3>Frontend Performance & Architecture</h3>
+					<p>
+						Turning slow legacy web apps into fast, predictable TypeScript
+						codebases. From cutting UI View First Contentful Paint by 93% and
+						speeding up NAPP with SQL, pagination, and API work, to combining six
+						app repos into three, with one monorepo planned for 2027.
+					</p>
+				</article>
+				<article>
+					<h3>Security-First Full-Stack Systems</h3>
+					<p>
+						Designing multi-tenant data models, centralized RBAC, and federated
+						authentication flows (Azure Entra ID, enterprise IdP gateways) with
+						OWASP Top 10 controls and Datadog RUM observability built in from day
+						one.
+					</p>
+				</article>
+				<article>
+					<h3>Developer Experience & Agentic Tooling</h3>
+					<p>
+						Building practical human-in-the-loop engineering workflows with
+						Claude Code, automated validation pipelines, and internal API/UI
+						catalogs.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-band" id="about" aria-labelledby="about-heading">
+		<div class="frame about">
+			<h2 id="about-heading">About</h2>
+			<div class="about__prose">
+				<p>
+					I’m a Software Engineer in Cybersecurity at Florida Blue, where I
+					serve as Lead Developer and Acting Product Owner for internal web
+					platforms used across a 12,000+ employee organization. My day-to-day
+					sits at the intersection of frontend craft, backend data architecture,
+					and security—taking complex enterprise workflows and making them
+					genuinely fast and intuitive to use.
+				</p>
+				<p>
+					Outside of enterprise engineering, I run Radiata Web LLC, a part-time
+					freelance practice where I’ve built fast, accessible sites for 10+
+					small businesses on Cloudflare Workers and modern TypeScript stacks. I
+					hold a B.S. in Information Systems from the University of North
+					Florida and am currently completing my CompTIA Security+ (SY0-701)
+					certification.
+				</p>
+			</div>
+			<ol class="timeline">
+				<li>
+					<p class="timeline__dates">2023 – Present</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							Software Engineer, Cybersecurity
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>Florida Blue
+							</span>
+						</p>
+						<p class="timeline__meta">Lead Developer & Acting Product Owner</p>
+					</div>
+				</li>
+				<li>
+					<p class="timeline__dates">2021 – Present</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							Founder & Freelance Web Developer
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>Radiata Web LLC
+							</span>
+						</p>
+						<p class="timeline__meta">Part-Time</p>
+					</div>
+				</li>
+				<li>
+					<p class="timeline__dates">2021 – 2023</p>
+					<div class="timeline__body">
+						<p class="timeline__role">
+							IT System Analyst
+							<span class="timeline__org">
+								<span class="timeline__dot"> · </span>University of North Florida
+							</span>
+						</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="section" id="contact" aria-labelledby="contact-heading">
+		<div class="frame contact-home">
+			<div class="contact-home__copy">
+				<h2 id="contact-heading">Get in touch</h2>
+				<p class="contact-home__lead">
+					Engineering conversations and select small-business web builds through
+					Radiata Web.
+				</p>
+				<p class="contact-home__email">
+					<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+					<button type="button" class="copy-email" data-copy-email={CONTACT_EMAIL}>
+						Copy email
+					</button>
+				</p>
+				<ul class="contact-home__social">
+					<li><a href={GITHUB_URL} rel="me noreferrer">GitHub</a></li>
+					<li><a href={LINKEDIN_URL} rel="me noreferrer">LinkedIn</a></li>
+				</ul>
+				<p class="contact-home__location">Richardson, TX</p>
+			</div>
+			<form
+				class="contact-form"
+				method="post"
+				action="/api/contact"
+				data-contact-form
+			>
+				<div class="contact-form__field">
+					<label for="contact-name">Name</label>
+					<input
+						id="contact-name"
+						name="name"
+						type="text"
+						autocomplete="name"
+						maxlength="80"
+						required
+					/>
+				</div>
+				<div class="contact-form__field">
+					<label for="contact-email">Email</label>
+					<input
+						id="contact-email"
+						name="email"
+						type="email"
+						autocomplete="email"
+						maxlength="120"
+						required
+					/>
+				</div>
+				<div class="contact-form__field">
+					<label for="contact-message">Message</label>
+					<textarea
+						id="contact-message"
+						name="message"
+						rows="5"
+						maxlength="4000"
+						required></textarea>
+				</div>
+				<div class="contact-form__hp" aria-hidden="true">
+					<label for="contact-website">Website</label>
+					<input
+						id="contact-website"
+						name="website"
+						type="text"
+						tabindex="-1"
+						autocomplete="off"
+					/>
+				</div>
+				{
+					turnstileSiteKey && (
+						<div
+							class="cf-turnstile"
+							data-sitekey={turnstileSiteKey}
+							data-action="contact"
+							data-theme="auto"
+						/>
+					)
+				}
+				<button class="btn" type="submit">Send message</button>
+				<p
+					class="contact-form__status"
+					data-contact-status
+					role="status"
+					aria-live="polite"
+				>
+					{
+						contactStatus === "sent"
+							? "Message sent."
+							: contactStatus === "error"
+								? "Message could not be sent. Try again or email Ryan directly."
+								: ""
+					}
+				</p>
+			</form>
+		</div>
+	</section>
+</Base>
+
+{
+	turnstileSiteKey && (
+		<script
+			src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+			async
+			defer
+		/>
+	)
+}
+
+<script>
+	const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+	copyButton?.addEventListener("click", async () => {
+		const email = copyButton.dataset.copyEmail;
+		if (!email) return;
+		try {
+			await navigator.clipboard.writeText(email);
+			copyButton.textContent = "Copied";
+			window.setTimeout(() => {
+				copyButton.textContent = "Copy email";
+			}, 1600);
+		} catch {
+			copyButton.textContent = "Copy failed";
+		}
+	});
+
+	const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+	const status = document.querySelector<HTMLElement>("[data-contact-status]");
+	form?.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (!form.reportValidity()) return;
+		const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		if (submit) submit.disabled = true;
+		if (status) status.textContent = "Sending…";
+		try {
+			const response = await fetch(form.action, {
+				method: "POST",
+				body: new FormData(form),
+				headers: {
+					Accept: "application/json",
+					"X-Requested-With": "fetch",
+				},
+			});
+			const payload = (await response.json()) as { ok?: boolean; error?: string };
+			if (!response.ok || !payload.ok) {
+				if (status) {
+					status.textContent =
+						payload.error || "Message could not be sent. Try again.";
+				}
+				window.turnstile?.reset?.();
+				return;
+			}
+			form.reset();
+			if (status) status.textContent = "Message sent.";
+			window.turnstile?.reset?.();
+		} catch {
+			if (status) {
+				status.textContent = "Message could not be sent. Try again.";
+			}
+			window.turnstile?.reset?.();
+		} finally {
+			if (submit) submit.disabled = false;
+		}
+	});
+</script>
+
+<style>
+	.hero {
+		padding-block: clamp(4rem, 3rem + 6vw, 6.5rem) clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+	}
+
+	.hero__inner {
+		max-width: 48rem;
+	}
+
+	.hero__title {
+		font-size: var(--text-display);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-display--line-height);
+		letter-spacing: var(--text-display--letter-spacing);
+	}
+
+	.hero__lead {
+		margin-block-start: 1.25rem;
+		max-width: 60ch;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
+		color: var(--color-text-secondary);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-block-start: 2rem;
+	}
+
+	.hero__social {
+		font-size: var(--text-ui);
+		font-weight: 500;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.hero__social:is(:hover, :focus-visible) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.section {
+		padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+	}
+
+	.section h2 {
+		font-size: var(--text-section);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-section--line-height);
+		letter-spacing: var(--text-section--letter-spacing);
+	}
+
+	.section__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		margin-block-end: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.section__more {
+		font-size: var(--text-ui);
+	}
+
+	.section__empty {
+		color: var(--color-text-secondary);
+	}
+
+	.work-grid {
+		display: grid;
+		gap: var(--spacing-lg);
+	}
+
+	.work-grid__pair {
+		display: grid;
+		gap: var(--spacing-lg);
+	}
+
+	.focus-grid {
+		display: grid;
+		gap: var(--spacing-xl);
+		margin-block-start: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.focus-grid h3 {
+		font-size: var(--text-card-title);
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--text-card-title--line-height);
+		letter-spacing: var(--text-card-title--letter-spacing);
+	}
+
+	.focus-grid p {
+		margin-block-start: 0.75rem;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.about h2 {
+		margin-block-end: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.about__prose {
+		max-width: 65ch;
+		display: grid;
+		gap: 1.125rem;
+		font-size: var(--text-prose);
+		line-height: var(--text-prose--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.timeline {
+		margin-block-start: 2.25rem;
+		list-style: none;
+		max-width: 48rem;
+	}
+
+	.timeline li {
+		display: grid;
+		grid-template-columns: minmax(7.25rem, 8.5rem) minmax(0, 1fr);
+		gap: 0.35rem 1.25rem;
+		align-items: baseline;
+		padding-block: 1.15rem;
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.timeline li:last-child {
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.timeline__dates {
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
+	}
+
+	.timeline__role {
+		font-size: var(--text-body);
+		font-weight: 500;
+		line-height: var(--text-body--line-height);
+		color: var(--color-text);
+	}
+
+	.timeline__org {
+		font-weight: 400;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 639px) {
+		.timeline__dot {
+			display: none;
+		}
+
+		.timeline__org {
+			display: block;
+		}
+	}
+
+	.timeline__meta {
+		margin-block-start: 0.15rem;
+		font-size: var(--text-ui);
+		line-height: var(--text-ui--line-height);
+		color: var(--color-muted);
+	}
+
+	.contact-home {
+		display: grid;
+		gap: 2.5rem;
+	}
+
+	.contact-home__lead {
+		margin-block-start: 1rem;
+		max-width: 55ch;
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		color: var(--color-text-secondary);
+	}
+
+	.contact-home__email {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-block-start: 1.5rem;
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-home__email a {
+		color: var(--color-text);
+	}
+
+	.copy-email {
+		padding: 0.35rem 0.7rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: transparent;
+		font-size: var(--text-ui);
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.contact-home__social {
+		display: flex;
+		gap: 1rem;
+		margin-block-start: 1rem;
+		list-style: none;
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-home__social a {
+		text-decoration: none;
+	}
+
+	.contact-home__social a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+
+	.contact-home__location {
+		margin-block-start: 1rem;
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		color: var(--color-muted);
+	}
+
+	.contact-form {
+		display: grid;
+		gap: 1rem;
+		max-width: 32rem;
+	}
+
+	.contact-form__field {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.contact-form label {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.contact-form input,
+	.contact-form textarea {
+		width: 100%;
+		padding: 0.7rem 0.8rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font: inherit;
+		font-size: var(--text-body);
+	}
+
+	.contact-form__hp {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.contact-form {
+		position: relative;
+	}
+
+	.contact-form__status {
+		min-height: 1.4em;
+		font-size: var(--text-ui);
+		color: var(--color-text-secondary);
+	}
+
+	.contact-form .btn:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+		box-shadow: none;
+		translate: none;
+	}
+
+	@media (min-width: 768px) {
+		.work-grid__pair,
+		.focus-grid,
+		.contact-home {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.focus-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.timeline li {
+			grid-template-columns: 8.75rem minmax(0, 1fr);
+			gap: 0.35rem 1.75rem;
+		}
+	}
+</style>

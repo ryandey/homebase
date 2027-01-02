@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph pool["28 GB VRAM pool"]
+    slots["4-slot batching"]
+    reserve["4 GB reserved"]
+    slots ~~~ reserve
+  end
+  embed["Nomic Embed stays in system RAM"]
+  subgraph cost["Cloud spend: $0 to $5 a month"]
+    local["Local RTX 5090"] --> hobby["Vercel Hobby: $0"]
+    hobby --> zor["OpenRouter ZDR overflow"]
+  end
+  pool ~~~ embed ~~~ cost

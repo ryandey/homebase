@@ -1,0 +1,292 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { PRIMARY_NAV, SITE_NAME, isCurrentNav } from "../utils/site";
+
+interface Props {
+	siteTitle?: string;
+	isLoggedIn?: boolean;
+}
+
+const { siteTitle = SITE_NAME, isLoggedIn = false } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<header class="site-header">
+	<div class="frame">
+		<div class="site-header__bar">
+			<a
+				href="/"
+				class="site-brand"
+				aria-label={`${siteTitle} — home`}
+				aria-current={currentPath === "/" ? "page" : undefined}
+			>
+				<img
+					src="/logos/logo-dark.svg"
+					alt=""
+					width={30}
+					height={30}
+					class="site-brand__mark site-brand__mark--dark"
+					aria-hidden="true"
+				/>
+				<img
+					src="/logos/logo-light.svg"
+					alt=""
+					width={30}
+					height={30}
+					class="site-brand__mark site-brand__mark--light"
+					aria-hidden="true"
+				/>
+				<span class="site-brand__wordmark">{siteTitle}</span>
+			</a>
+
+			<div class="site-header__end">
+				<nav class="site-nav site-nav--desktop" aria-label="Main">
+					<ul>
+						{
+							PRIMARY_NAV.map((item) => (
+								<li>
+									<a
+										href={item.href}
+										aria-current={
+											isCurrentNav(item.href, Astro.url) ? "page" : undefined
+										}
+									>
+										{item.label}
+									</a>
+								</li>
+							))
+						}
+						{
+							isLoggedIn && (
+								<li>
+									<a href="/_emdash/admin" class="site-nav__admin">
+										Admin
+									</a>
+								</li>
+							)
+						}
+					</ul>
+				</nav>
+				<ThemeToggle />
+				<button
+					type="button"
+					class="site-nav-toggle"
+					data-nav-toggle
+					aria-expanded="false"
+					aria-controls="site-nav-panel"
+					aria-label="Open menu"
+				>
+					<span class="site-nav-toggle__bars" aria-hidden="true"></span>
+				</button>
+			</div>
+		</div>
+
+		<div class="site-nav-panel" id="site-nav-panel" hidden data-nav-panel>
+			<nav class="site-nav site-nav--mobile" aria-label="Main">
+				<ul>
+					{
+						PRIMARY_NAV.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									aria-current={
+										isCurrentNav(item.href, Astro.url) ? "page" : undefined
+									}
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+					{
+						isLoggedIn && (
+							<li>
+								<a href="/_emdash/admin" class="site-nav__admin">
+									Admin
+								</a>
+							</li>
+						)
+					}
+				</ul>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+	const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
+
+	function setOpen(open: boolean) {
+		if (!toggle || !panel) return;
+		toggle.setAttribute("aria-expanded", String(open));
+		toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+		panel.hidden = !open;
+		document.documentElement.classList.toggle("nav-open", open);
+	}
+
+	toggle?.addEventListener("click", () => {
+		setOpen(toggle.getAttribute("aria-expanded") !== "true");
+	});
+
+	panel?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => setOpen(false));
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") setOpen(false);
+	});
+
+	window.addEventListener("resize", () => {
+		if (window.matchMedia("(min-width: 768px)").matches) setOpen(false);
+	});
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: color-mix(in oklab, var(--color-bg) 82%, transparent);
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.site-header__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-md) var(--spacing-xl);
+		padding-block: 0.9rem;
+	}
+
+	.site-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+		font-family: var(--font-heading);
+		font-size: 1.25rem;
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		line-height: var(--leading-snug);
+		letter-spacing: -0.015em;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.site-brand__wordmark {
+		font-family: var(--font-heading);
+		font-size: 1.25rem;
+		font-weight: 400;
+		font-style: normal;
+		font-synthesis: none;
+		letter-spacing: -0.015em;
+	}
+
+	.site-header__end {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.site-nav ul {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 2.25rem);
+		list-style: none;
+	}
+
+	.site-nav a {
+		display: inline-block;
+		padding-block: 0.25rem;
+		font-family: var(--font-body);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.site-nav .site-nav__admin {
+		color: var(--color-muted);
+	}
+
+	.site-nav-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.site-nav-toggle__bars,
+	.site-nav-toggle__bars::before,
+	.site-nav-toggle__bars::after {
+		display: block;
+		width: 0.95rem;
+		height: 1.5px;
+		background: var(--color-text);
+		border-radius: 1px;
+	}
+
+	.site-nav-toggle__bars {
+		position: relative;
+	}
+
+	.site-nav-toggle__bars::before,
+	.site-nav-toggle__bars::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+	}
+
+	.site-nav-toggle__bars::before {
+		top: -5px;
+	}
+
+	.site-nav-toggle__bars::after {
+		top: 5px;
+	}
+
+	.site-nav-panel {
+		padding-block: 0 1rem;
+	}
+
+	.site-nav--mobile ul {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.35rem;
+	}
+
+	.site-nav--mobile a {
+		padding-block: 0.55rem;
+		font-size: 1rem;
+	}
+
+	@media (max-width: 767px) {
+		.site-nav--desktop {
+			display: none;
+		}
+
+		.site-nav-toggle {
+			display: inline-flex;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.site-nav-panel {
+			display: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.site-nav a[aria-current="page"] {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
+	}
+</style>

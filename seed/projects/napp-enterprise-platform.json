@@ -1,0 +1,785 @@
+{
+	"id": "napp-enterprise-platform",
+	"slug": "napp-enterprise-platform",
+	"status": "published",
+	"data": {
+		"title": "NAPP — New Application Production Pathway",
+		"summary": "Core internal application production workflow platform used across a 12,000+ employee enterprise. Re-architected frontend performance, observability, and multi-tenant B2B federation for affiliate onboarding.",
+		"tagline": "NAPP (New Application Production Pathway) is the core internal workflow platform guiding engineering, security, and governance teams as applications move toward production across a 12,000+ employee organization at Florida Blue.",
+		"category": "Enterprise",
+		"organization": "Florida Blue",
+		"role": "Lead Developer & Acting Product Owner",
+		"timeframe": "2023 – Present",
+		"featured": true,
+		"sort_order": 1,
+		"is_case_study": true,
+		"sanitization_note": "Architectural diagrams and descriptions below are sanitized to omit internal URLs, schemas, credentials, and affiliate identities.",
+		"headline_metric": "500+ MAU · SQL pagination & API optimizations · ~20% smaller bundle",
+		"metrics": [
+			{
+				"value": "500+",
+				"label": "Monthly active internal users"
+			},
+			{
+				"value": "SQL",
+				"label": "Pagination, query, and API optimizations"
+			},
+			{
+				"value": "~20%",
+				"label": "Bundle size reduction via code splitting"
+			},
+			{
+				"value": "Jan 2027",
+				"label": "Target multi-IdP B2B affiliate pilot"
+			}
+		],
+		"tech_stack": [
+			"TypeScript",
+			"React",
+			"MSSQL",
+			"DBML",
+			"Azure Entra ID",
+			"OpenShift (Kubernetes)",
+			"Datadog RUM",
+			"Tailwind CSS",
+			"Base UI"
+		],
+		"diagram_ids": [
+			"napp-auth-architecture",
+			"napp-performance"
+		],
+		"body": [
+			{
+				"_type": "block",
+				"_key": "napp-2",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-1",
+						"text": "Overview"
+					}
+				],
+				"tocLabel": "Overview"
+			},
+			{
+				"_type": "block",
+				"_key": "napp-6",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-3",
+						"text": "NAPP (New Application Production Pathway) is the core internal workflow platform guiding engineering, security, and governance teams as applications move toward production across a 12,000+ employee organization at Florida Blue. Serving "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-4",
+						"text": "500+ monthly active users",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-5",
+						"text": ", I lead the platform's architecture and frontend modernization while acting as Product Owner—partnering directly with engineering, identity, and security stakeholders and delivering weekly progress briefings to Director- and Senior Director-level leadership."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-8",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-7",
+						"text": "Over the last two years, the work centered on two high-stakes problems: making an aging, slow internal application fast and observable, and re-architecting its authentication and data model so an external portfolio affiliate company can safely share the same platform."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-10",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-9",
+						"text": "Problem 1: Speeding up a slow internal application"
+					}
+				],
+				"tocLabel": "Problem 1"
+			},
+			{
+				"_type": "block",
+				"_key": "napp-14",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-11",
+						"text": "When I took ownership of the frontend and data layer, NAPP was slowed by unbounded data fetches, expensive queries, and API responses that carried more than each view needed. Oversized client bundles and noisy React re-render cycles made the experience heavier still. Because the platform lacked client-side telemetry, performance regressions were often discovered only after users complained."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-16",
+				"style": "h3",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-15",
+						"text": "What we changed"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-19",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-17",
+						"text": "Server-side pagination and SQL optimization: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-18",
+						"text": "Replaced unbounded eager data fetches with indexed, server-side paginated MSSQL queries so initial views only transfer what the user actually needs."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-api",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-api-label",
+						"text": "API optimizations: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-api-text",
+						"text": "Tightened API responses so each view received the data it needed instead of over-fetching related records on first load."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-24",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-20",
+						"text": "Bundle splitting and render hygiene: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-21",
+						"text": "Introduced route- and feature-level dynamic imports to cut client bundle size by "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-22",
+						"text": "~20%",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-23",
+						"text": " (December 2026), and cleaned up unnecessary React effects and memoization boundaries to stabilize interactive tables and forms."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-31",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-25",
+						"text": "Real User Monitoring: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-26",
+						"text": "Instrumented "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-27",
+						"text": "Datadog",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-28",
+						"text": " and "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-29",
+						"text": "Datadog RUM",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-30",
+						"text": " across the application so API latency, render timing, and client errors are measured continuously in production rather than guessed locally."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-33",
+				"style": "h3",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-32",
+						"text": "Outcome"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-37",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-34",
+						"text": "Initial views got faster because queries were optimized, results were paginated on the server, and API payloads were reduced to what each screen actually needed."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-39",
+				"style": "blockquote",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-38",
+						"text": "[Insert sanitized diagram: napp-performance]"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-41",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-40",
+						"text": "Problem 2: Re-Architecting a Single-Tenant Internal App for Multi-IdP B2B Access"
+					}
+				],
+				"tocLabel": "Problem 2"
+			},
+			{
+				"_type": "block",
+				"_key": "napp-49",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-42",
+						"text": "NAPP was originally built strictly for internal employees running inside "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-43",
+						"text": "OpenShift (Kubernetes)",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-44",
+						"text": ". Identity assumptions were baked into every layer: an internal enterprise IdP gateway ("
+					},
+					{
+						"_type": "span",
+						"_key": "napp-45",
+						"text": "Ping IG",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-46",
+						"text": ") injected internal JWTs, roles were hardcoded around internal org assumptions, and database tables keyed user records directly to internal "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-47",
+						"text": "employee IDs",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-48",
+						"text": "."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-59",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-50",
+						"text": "When business leadership scoped onboarding "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-51",
+						"text": "a portfolio affiliate company",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-52",
+						"text": " (starting with a "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-53",
+						"text": "<10-user pilot",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-54",
+						"text": " targeting "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-55",
+						"text": "January 2027",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-56",
+						"text": " and scaling toward "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-57",
+						"text": "20–300+ MAU",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-58",
+						"text": "), those legacy assumptions became hard blockers: external affiliate users have no Florida Blue employee ID, authenticate through a different identity provider, and must never see data outside their tenant boundary."
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-61",
+				"style": "h3",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-60",
+						"text": "Architectural approach"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-66",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-62",
+						"text": "Multi-IdP token passthrough: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-63",
+						"text": "Extended the authentication layer so internal users continue authenticating through the enterprise IdP gateway while affiliate users authenticate via multitenant "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-64",
+						"text": "Azure Entra ID",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-65",
+						"text": " token passthrough."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-69",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-67",
+						"text": "Centralized RBAC and role mapping: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-68",
+						"text": "Replaced scattered, hardcoded role checks with a centralized Role-Based Access Control (RBAC) mapping layer that normalizes claims from both identity providers into consistent application permissions."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-78",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-70",
+						"text": "Tenant-isolated data model in DBML & MSSQL: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-71",
+						"text": "Modeled normalized "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-72",
+						"text": "MSSQL",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-73",
+						"text": " schemas in "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-74",
+						"text": "DBML",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-75",
+						"text": " introducing explicit tenant boundaries keyed by composite primary keys ("
+					},
+					{
+						"_type": "span",
+						"_key": "napp-76",
+						"text": "email + tenant_id",
+						"marks": [
+							"code"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-77",
+						"text": ")."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-83",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-79",
+						"text": "Incremental migration without a big-bang cutover: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-80",
+						"text": "Designed the schema transition so existing employee-ID records and new "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-81",
+						"text": "email + tenant_id",
+						"marks": [
+							"code"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-82",
+						"text": " identities coexist cleanly during rollout—eliminating downtime risk for the 500+ active internal users already relying on NAPP daily."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-85",
+				"style": "blockquote",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-84",
+						"text": "[Insert Sanitized SVG Diagram 1 here: NappAuthDiagram.astro]"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-87",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-86",
+						"text": "Security, Ownership & Governance"
+					}
+				],
+				"tocLabel": "Security and governance"
+			},
+			{
+				"_type": "block",
+				"_key": "napp-89",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-88",
+						"text": "Operating inside Cybersecurity meant every architectural choice had to stand up to security review by default:"
+					}
+				]
+			},
+			{
+				"_type": "block",
+				"_key": "napp-97",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-90",
+						"text": "Standardized UI primitives using "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-91",
+						"text": "Tailwind CSS",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-92",
+						"text": " and "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-93",
+						"text": "Base UI",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-94",
+						"text": " aligned with "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-95",
+						"text": "OWASP Top 10",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-96",
+						"text": " controls."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-99",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-98",
+						"text": "Maintained transparent weekly delivery and risk briefings with Director and Senior Director stakeholders across identity, infrastructure, and product teams."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-101",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-100",
+						"text": "Kept strict separation of tenant context at the query and authorization layers so multi-tenant isolation does not depend solely on frontend filtering."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-103",
+				"style": "h2",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-102",
+						"text": "Key Takeaways"
+					}
+				],
+				"tocLabel": "Key takeaways"
+			},
+			{
+				"_type": "block",
+				"_key": "napp-106",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-104",
+						"text": "Measure before tuning: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-105",
+						"text": "Adding Datadog RUM alongside SQL and bundle fixes turned performance from a one-off cleanup into an ongoing engineering metric."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			},
+			{
+				"_type": "block",
+				"_key": "napp-111",
+				"style": "normal",
+				"children": [
+					{
+						"_type": "span",
+						"_key": "napp-107",
+						"text": "Decouple identity keys early: ",
+						"marks": [
+							"strong"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-108",
+						"text": "Basing core tables on org-specific identifiers (like internal employee IDs) works until the first B2B partner arrives; composite "
+					},
+					{
+						"_type": "span",
+						"_key": "napp-109",
+						"text": "(email, tenant_id)",
+						"marks": [
+							"code"
+						]
+					},
+					{
+						"_type": "span",
+						"_key": "napp-110",
+						"text": " keys and centralized RBAC create a clean, incremental path to multi-tenancy."
+					}
+				],
+				"listItem": "bullet",
+				"level": 1
+			}
+		]
+	}
+}

@@ -1,0 +1,73 @@
+---
+interface SpecItem {
+	name?: string;
+	detail?: string;
+}
+
+interface Props {
+	node: {
+		items?: SpecItem[];
+	};
+}
+
+const { node } = Astro.props;
+const items = Array.isArray(node.items)
+	? node.items.filter((item) => item && (item.name || item.detail))
+	: [];
+---
+
+{
+	items.length > 0 && (
+		<dl class="case-specs">
+			{items.map((item) => (
+				<div class="case-specs__row">
+					{item.name && <dt>{item.name}</dt>}
+					{item.detail && <dd>{item.detail}</dd>}
+				</div>
+			))}
+		</dl>
+	)
+}
+
+<style>
+	.case-specs {
+		max-width: var(--measure);
+		margin: 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.case-specs__row {
+		display: grid;
+		gap: 0.3rem 1.25rem;
+		padding: 0.9rem 1.05rem;
+	}
+
+	.case-specs__row + .case-specs__row {
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.case-specs dt {
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: var(--text-ui--line-height);
+		color: var(--color-text);
+	}
+
+	.case-specs dd {
+		margin: 0;
+		color: var(--color-text-secondary);
+	}
+
+	@media (min-width: 640px) {
+		.case-specs__row {
+			grid-template-columns: minmax(8.5rem, 13.5rem) minmax(0, 1fr);
+			align-items: start;
+		}
+
+		.case-specs dt {
+			padding-block-start: 0.1rem;
+		}
+	}
+</style>

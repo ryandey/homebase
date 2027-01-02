@@ -1,0 +1,59 @@
+---
+config:
+  architecture:
+    padding: 26
+    iconSize: 44
+    fontSize: 16
+    nodeSeparation: 46
+    idealEdgeLengthMultiplier: 1.35
+---
+architecture-beta
+    service tailscale(internet)[Tailscale]
+
+    group control(server)[Home Server Control Plane]
+    service hermes(server)[Hermes Agent] in control
+    service webui(server)[Open WebUI] in control
+    service searxng(internet)[SearXNG] in control
+    service litellm(server)[LiteLLM] in control
+    service queue(disk)[SQLite Queue] in control
+    service postgres(database)[Postgres Logs] in control
+
+    group desktop(server)[Gaming Desktop RTX 5090]
+    service llamaswap(server)[llama-swap] in desktop
+    service gemma(server)[Gemma 4] in desktop
+    service glimmer(server)[Muse Glimmer 1.5] in desktop
+    service qwen(server)[Qwen4] in desktop
+    service nomic(disk)[Nomic Embed] in desktop
+    service hostcli(server)[Claude Code] in desktop
+
+    group cloud(cloud)[External Cloud Gateways]
+    service vercel(cloud)[Vercel AI Gateway] in cloud
+    service openrouter(cloud)[OpenRouter] in cloud
+
+    tailscale:R --> L:hermes
+    tailscale:R --> L:webui
+    hermes:B --> T:searxng
+    webui:T --> B:searxng
+    hermes:R --> L:litellm
+    webui:R --> L:litellm
+
+    litellm:B -[Gaming Hold]-> T:queue
+    litellm:B -[Metadata Only]-> T:postgres
+
+    litellm:R -[Private and Idle Hybrid]-> L:llamaswap
+    litellm:B -[Public Burst Web Only]-> L:vercel
+
+    llamaswap:R --> L:gemma
+    llamaswap:R --> L:glimmer
+    llamaswap:R --> L:qwen
+    llamaswap:B --> T:nomic
+
+    vercel:R -[Cap or 429 Failover]-> L:openrouter
+
+    align column hermes searxng webui
+    align row tailscale searxng litellm
+    align row queue postgres
+    align column llamaswap nomic hostcli
+    align column gemma glimmer qwen
+    align row llamaswap gemma
+    align row vercel openrouter
