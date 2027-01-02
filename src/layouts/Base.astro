@@ -433,14 +433,6 @@ const personJsonLd = {
 					transition: scale var(--duration-media) var(--ease-out);
 				}
 
-				.media::after {
-					content: "";
-					position: absolute;
-					inset: 0;
-					box-shadow: inset 0 0 0 1px var(--color-image-outline);
-					pointer-events: none;
-				}
-
 				:is(a:hover, a:focus-visible) .media img,
 				.media-group:is(:hover, :has(a:focus-visible)) .media img {
 					scale: 1.03;
